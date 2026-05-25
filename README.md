@@ -16,9 +16,14 @@ npm run dev
 Build und Preview (optional):
 
 ```bash
-npm run build
-npm run preview
+npm run build           # erzeugt dist/ (mehrere Dateien, für Hosting)
+npm run build:single    # erzeugt dist-single/index.html (alles in einer Datei)
+npm run preview         # lokaler Test-Server vom Production-Build
+npm run typecheck       # nur TypeScript prüfen, ohne Build
 ```
+
+**Online verfügbar machen / Link teilen** → siehe [DEPLOY.md](DEPLOY.md).
+Drei Wege ohne und mit Account: Single-HTML verteilen, Drag-Drop auf Netlify, oder GitHub Pages mit Auto-Deploy.
 
 ## Steuerung
 
@@ -50,7 +55,7 @@ npm run preview
 
 ## Assets ersetzen
 
-Drei Bilder unter `public/assets/`:
+Drei Bilder unter `src/assets/`:
 
 | Datei            | Inhalt                                              |
 |------------------|-----------------------------------------------------|
@@ -58,10 +63,13 @@ Drei Bilder unter `public/assets/`:
 | `tessa.jpg`      | Tessa (Leonberger, groß, plüschig)                  |
 | `fufu.jpg`       | Fufu (Akita-Inu-Mischling)                          |
 
-Alle drei sind optional. Wenn die Dateien fehlen, schaltet die Engine auf einen
-CSS-Pixel-Fallback um (gradientes Hintergrundszenario + Buchstaben-Portraits).
-Die Bilder werden mit `image-rendering: pixelated` und einem Kontrast/Sättigungs-
-Filter dargestellt, sodass sie nach 16-Farben-Anmutung aussehen, nicht roh.
+Einfach überschreiben — Vite bündelt sie beim nächsten Build neu ein (im
+Single-File-Modus als base64-Inline-Daten).
+
+Wenn die Dateien fehlen, schaltet die Engine auf einen CSS-Pixel-Fallback um
+(gradientes Hintergrundszenario + Buchstaben-Portraits). Die Bilder werden mit
+`image-rendering: pixelated` und einem Kontrast/Sättigungs-Filter dargestellt,
+sodass sie nach 16-Farben-Anmutung aussehen, nicht roh.
 
 ## Struktur
 
@@ -70,7 +78,8 @@ package.json
 vite.config.ts
 tsconfig.json
 index.html
-public/assets/{scene,tessa,fufu}.jpg
+netlify.toml                   Netlify-Build-Config (optional)
+.github/workflows/deploy.yml   GitHub-Pages-Auto-Deploy bei git push
 src/
   main.tsx
   App.tsx
@@ -79,6 +88,8 @@ src/
   engine.ts       resolve(action, state), Bell-Duell, Quest-Check, applyResult
   gameData.ts     Hotspots, Items, 24 Bell-Duelle, Kombis, Random Events
   types.ts        GameState, Hotspot, ComboDef, BellDuelPair, …
+  assets.ts       import-Wrapper für Bilder (für Single-File-Inline)
+  assets/{scene,tessa,fufu}.jpg
   components/
     Scene.tsx
     VerbBar.tsx
