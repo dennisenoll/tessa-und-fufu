@@ -58,19 +58,18 @@ export const ITEMS: Record<string, InventoryItem> = {
   },
   kotbeutel: {
     id: 'kotbeutel',
-    name: 'Kotbeutel',
+    name: 'Kotbeutel (halb vergessen)',
     glyph: 'KB',
     color: '#3a6b3a',
-    description:
-      'Halb vergessener Kotbeutel. Er ist da. Er ist leer. Er ist Symbol.',
+    description: 'Er ist da. Er ist leer. Er ist Symbol.',
   },
   stock: {
     id: 'stock',
-    name: 'Phil. Stock',
+    name: 'Philosophischer Stock',
     glyph: 'ST',
     color: '#7a5230',
     description:
-      'Philosophischer Stock. Nicht jeder Stock ist ein Sinnangebot. Dieser vielleicht doch.',
+      'Nicht jeder Stock ist ein Sinnangebot. Dieser vielleicht doch.',
   },
   socke: {
     id: 'socke',
@@ -89,19 +88,19 @@ export const ITEMS: Record<string, InventoryItem> = {
   },
   mopsorden: {
     id: 'mopsorden',
-    name: 'Mopsorden',
+    name: 'Mopsorden der feuchten Aussprache',
     glyph: 'MO',
     color: '#d2b04a',
     description:
-      'Mopsorden der feuchten Aussprache. Wird dir verliehen für siegreiches Bellen gegen einen heiseren Adel.',
+      'Wird dir verliehen für siegreiches Bellen gegen einen heiseren Adel.',
   },
   'stock-socken-hybrid': {
     id: 'stock-socken-hybrid',
-    name: 'Stock-Socke-Hybrid',
+    name: 'Stock-Socken-Hybrid',
     glyph: 'HY',
     color: '#8b6f7a',
     description:
-      'Stock-Socken-Hybrid. Eine Konstruktion, die nur in einem Hundekopf Sinn ergibt. Also Sinn.',
+      'Eine Konstruktion, die nur in einem Hundekopf Sinn ergibt. Also Sinn.',
   },
 };
 

@@ -197,3 +197,150 @@ export interface GameState {
 
   showCredits: boolean;
 }
+
+// =====================================================================
+// V2: Level- und Sprite-Schemas (Phase 1, noch nicht integriert)
+// =====================================================================
+
+export interface Point {
+  x: number;
+  y: number;
+}
+
+export type Polygon = Point[];
+
+export interface OccluderDefinition {
+  id: string;
+  polygon: Polygon;
+  baselineY: number;
+}
+
+export interface DepthAnchors {
+  nearY: number;
+  farY: number;
+  nearScale: number;
+  farScale: number;
+}
+
+export interface HotspotDefinition {
+  id: string;
+  name: string;
+  polygon?: Polygon;
+  rect?: { x: number; y: number; w: number; h: number };
+  interactAt?: Point;
+  visibleIf?: string;
+}
+
+export interface PropDefinition {
+  id: string;
+  asset: string;
+  position: Point;
+  visibleIf?: string;
+  anchor?: 'bottom' | 'center';
+  baselineY?: number;
+}
+
+export interface NPCEventDefinition {
+  id: string;
+  spriteAsset: string;
+  spawnPoint: Point;
+  exitPoint: Point;
+  pauseAt?: Point;
+  pauseDurationMs?: number;
+  speed: number;
+  hitbox?: { w: number; h: number };
+  speech?: { trigger: 'spawn' | 'pause' | 'click'; text: string }[];
+  guaranteed?: boolean;
+  weight?: number;
+  availableIf?: string;
+  onComplete?: string;
+}
+
+export interface SceneExitDefinition {
+  id: string;
+  targetSceneId: string;
+  triggerHotspotId: string;
+  enterDogPosition: Point;
+}
+
+export interface QuestHookDefinition {
+  id: string;
+  trigger: 'enter' | 'leave' | 'flag';
+  flagName?: string;
+  onFire: 'spawn-npc' | 'set-flag' | 'narration' | 'end-game';
+  params?: Record<string, string | number | boolean>;
+}
+
+export interface SceneAssets {
+  background: string;
+  foregroundOcclusion?: string;
+  gateClosed?: string;
+  gateOpen?: string;
+  ambient?: string[];
+}
+
+export interface SceneDefinition {
+  id: string;
+  title: string;
+  assets: SceneAssets;
+  size: { width: number; height: number; aspect: string };
+  walkboxes: Polygon[];
+  blockedAreas: Polygon[];
+  occluders: OccluderDefinition[];
+  depth: DepthAnchors;
+  dogStartPositions: Record<DogId, Point>;
+  hotspots: HotspotDefinition[];
+  props: PropDefinition[];
+  npcEvents: NPCEventDefinition[];
+  exits: SceneExitDefinition[];
+  musicTheme: 'default' | 'outro' | 'röchelieu';
+  questHooks: QuestHookDefinition[];
+}
+
+export type DogAnimState =
+  | 'idle'
+  | 'walk-left'
+  | 'walk-right'
+  | 'walk-up'
+  | 'walk-down'
+  | 'bark';
+
+export interface DogState {
+  position: Point;
+  direction: 'left' | 'right' | 'up' | 'down';
+  animState: DogAnimState;
+  walkPath: Point[] | null;
+  walkTarget: PendingAction | null;
+}
+
+export interface NPCRuntime {
+  eventId: string;
+  position: Point;
+  startedAt: number;
+  phase: 'walking-in' | 'paused' | 'walking-out' | 'finished';
+  speechVisible: boolean;
+  speechText?: string;
+}
+
+export interface SceneRuntimeState {
+  sceneId: string;
+  tessa: DogState;
+  fufu: DogState;
+  npcsActive: NPCRuntime[];
+  hotspotFlags: Record<string, Record<string, boolean | number>>;
+  propsVisible: Record<string, boolean>;
+  gateOpen: boolean;
+}
+
+export interface AssetManifestEntry {
+  key: string;
+  path: string;
+  kind: 'background' | 'npc-sprite' | 'item-icon' | 'prop' | 'fx' | 'occlusion';
+  required: boolean;
+  fallback?: 'svg-placeholder' | 'hide';
+}
+
+export interface AssetManifest {
+  scene: string;
+  entries: AssetManifestEntry[];
+}

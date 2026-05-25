@@ -561,3 +561,201 @@ Bonus für ein noch schöneres Ergebnis:
 - Konami-Code, HUNDAUFLEGEN, Bergvogelfedern-Easter-Egg
 - WebAudio-Chiptune-Loop
 - Bell-Duell-Mechanik mit Würde-Orbs
+
+---
+
+## 15. ChatGPT-Schärfungen (verbindlich für V2)
+
+Diese Punkte stammen aus einem Cross-AI-Review und ersetzen / präzisieren
+frühere Sektionen, wo sich Konflikte ergeben.
+
+### 15.1 Keine Text-Behauptung darf als Event gelten
+
+Wenn ein Random Event sagt „Seniorin mit Dackel kommt vorbei", müssen
+beide tatsächlich als sichtbare Sprites mit Spawnpunkt, Laufpfad,
+Tiefenskalierung, Z-Index, Sprechblase und Interaktions-Hitbox
+erscheinen. Gilt analog für **alle** 10 NPCs.
+
+### 15.2 NPC-Animation: mindestens 2-4 Frames
+
+Ein einzelnes statisches PNG, das durchs Bild gleitet, ist nur Fallback,
+nicht Zielqualität. Zielqualität:
+- Hunde-NPCs: walk-Cycle (2-4 Frames) + bark/knurr-Pose
+- Radfahrer: Fahrbewegung + Klingelpose
+- Passant: walk + idle + cup-drop-Pose
+- Taube: hop + idle
+- Röchelieu: wheeze + bark + boss-entrance
+
+Bei Asset-Knappheit fällt der NPC zurück auf 1-Frame-Slide, das ist aber
+visuell gekennzeichnet.
+
+### 15.3 Tessa & Fufu permanent sichtbar
+
+Beide Hunde sind permanent als Spielfiguren in der Szene, nicht nur als
+Portrait-Thumbnail in der UI. Der aktive Hund reagiert auf Klicks und
+läuft zum Ziel. Der inaktive Hund bleibt sichtbar an seiner letzten
+Position (oder folgt mit Versatz, später konfigurierbar). Beide haben
+Idle, Walk in 4 Richtungen und Bark.
+
+### 15.4 Erweiterbare Level-Engine, nicht einmalige Szene
+
+Statt die Parkplatz-Szene direkt in React-Komponenten zu hardcoden:
+
+```
+src/levels/
+  parkplatz/
+    level.ts        Re-Export aller Definitionen
+    assets.ts       Asset-Manifest pro Szene
+    hotspots.ts     12 Hotspots als HotspotDefinition[]
+    events.ts       10 NPC-Events als NPCEventDefinition[]
+    quest.ts        Quest-Steps für diese Szene
+    occluders.ts    Vordergrund-Maskenpunkte
+    walkbox.ts      Polygon + Tiefenskalierungs-Anker
+```
+
+Schema in `src/types.ts`:
+
+```ts
+interface SceneDefinition {
+  id: string;
+  title: string;
+  assets: SceneAssets;
+  size: { width: number; height: number; aspect: string };
+  walkboxes: Polygon[];
+  blockedAreas: Polygon[];
+  occluders: OccluderDefinition[];
+  depth: { nearY: number; farY: number; nearScale: number; farScale: number };
+  dogStartPositions: Record<'tessa' | 'fufu', Point>;
+  hotspots: HotspotDefinition[];
+  props: PropDefinition[];
+  npcEvents: NPCEventDefinition[];
+  exits: SceneExitDefinition[];
+  musicTheme: string;
+  questHooks: QuestHookDefinition[];
+}
+```
+
+### 15.5 Koordinaten in Prozent, nicht in Pixeln
+
+Hotspots, Walkboxen, Spawnpunkte, Exitpunkte, Anker — alles als Prozent
+relativ zur Szenengröße. Macht Hintergrund-Austausch trivial. Skalierung
+und Renderung übersetzen erst beim Rendern in Pixel.
+
+### 15.6 AssetManifest mit Validierung
+
+`src/scene/AssetManifest.ts` führt eine vollständige Liste erwarteter
+Assets pro Szene. Beim App-Start prüft sie, was fehlt, und gibt im Dev-
+Modus eine klare Liste aus (Console + Overlay). Fehlende Assets bekommen
+Fallbacks (z.B. SVG-Platzhalter), aber der Dev-Modus zeigt klar an: „4
+Assets fehlen, läuft im Fallback-Modus".
+
+### 15.7 Occlusion / Foreground-Layer
+
+Hunde und NPCs müssen hinter Vordergrundobjekten teilweise verschwinden
+können (Pfeiler, Bank, Torflügel, Treppengeländer). Zwei Mechanismen
+kombiniert:
+
+- **Baseline-Y-Sortierung:** Sprites mit niedrigerem Bottom-Y werden
+  unter Sprites mit höherem Bottom-Y gerendert (sortierter
+  Render-Pass)
+- **Foreground-Mask:** `scene-foreground-occlusion.png` als transparente
+  Vordergrund-Maske über allen Sprites. Maske bedeckt z.B. den vorderen
+  Teil der Bank, die Pfeiler-Vorderseiten, das Treppengeländer.
+
+### 15.8 Tor als veränderbares Objekt
+
+Röchelieus Auftritt erfordert ein animierbares Tor. Zwei Optionen:
+- **Variante A:** `gate-left.png` + `gate-right.png` als separate
+  Sprites mit Open-Animation (Rotate-Transform)
+- **Variante B:** Zwei Hintergrund-Versionen: `scene-bg-gate-closed.png`
+  und `scene-bg-gate-open.png`, Crossfade im richtigen Moment
+
+Default-Empfehlung: Variante A, weil pixelgenaue Ausrichtung der zwei
+Torflügel über Transform sauberer ist als Bild-Crossfade.
+
+### 15.9 Ergänzte Assets
+
+Über die in §4.1-4.20 genannten Assets hinaus brauchen wir:
+
+- `item-knochen.png` (für eventuellen Inventar-State vor Game-End)
+- `prop-knochen.png` (256×256, RGBA, glitzernd, auf Wiese sichtbar)
+- `prop-kaffeebecher-dropped.png` (umgekippter Becher auf Asphalt)
+- `prop-mysterioese-socke.png` (am Mülleimer-Fuß sichtbar bevor genommen)
+- `fx-flauschwiese.png` ODER CSS/SVG-Flausch-Overlay (Wiese nach Fell-Kombi)
+- `fx-puddle-reflection.png` (Pfützen-Wellen-Animation)
+- `scene-foreground-occlusion.png` (siehe §15.7)
+- **optional:** `gate-left.png`, `gate-right.png` (siehe §15.8)
+- **optional:** `scene-bg-night.png` für späte Tagesphase
+
+### 15.10 Inventar ohne Abkürzungen
+
+Vollständige Namen, immer:
+- „Philosophischer Stock" statt „Phil. Stock"
+- „Mopsorden der feuchten Aussprache" statt „Mopsorden"
+- „Kotbeutel (halb vergessen)" statt „Kotbeutel"
+- „Stock-Socken-Hybrid" statt „Stock-Socke-Hybrid"
+
+Keine 2-Buchstaben-Glyphen (FE, BL, …) mehr in den Slots. Stattdessen
+echtes Item-Icon-PNG, mit SVG-Buchstaben-Fallback nur falls PNG fehlt.
+
+### 15.11 Hotspot-/Walkbox-Editor als Pflichtfeature
+
+Nicht optional, sondern eingebaut:
+- **Strg+H:** Hotspots-Outlines dauerhaft sichtbar
+- **Strg+W:** Walkbox-Polygon sichtbar
+- **Strg+O:** Occluder-Polygone sichtbar
+- **Strg+E:** Edit-Modus: Drag/Resize von Hotspots, Walkbox, Occluders
+- **Strg+S:** Aktuelle Koordinaten als JSON/TypeScript in Clipboard
+
+Macht das Neukalibrieren bei jedem Szenen-Wechsel trivial.
+
+### 15.12 Strikte Phase-1-Grenze
+
+Phase 1 endet mit einem nachweisbaren Zwischenstand:
+- LevelDefinition-Schema in types.ts
+- `parkplatz/`-Level mit aktuellem Inhalt aus gameData.ts
+- Walkbox + Tiefenskalierung funktional
+- Tessa/Fufu als SVG-Platzhalter sichtbar und laufend
+- NPC/Event-System mit SVG-Platzhalter-Sprites
+- Hotspot-/Walkbox-Editor
+- AssetManifest mit Console-Output
+- Inventar mit Vollnamen + Item-Icon-Komponente (PNG mit SVG-Fallback)
+
+Dann **STOPP**, Statusbericht an User mit Screenshot/Tunnel-URL.
+Erst danach Phase 2 (echte Assets) und 3 (Integration).
+
+### 15.13 GameState global, SceneRuntimeState pro Szene
+
+Trennen, damit Level 2 später nicht ein Spaghetti-Anbau wird:
+
+- **Global:** Inventory, Achievements, globale Questflags, Active Dog,
+  Bell-Duels-Won-Counter, Audio-State
+- **Pro Szene** (namespaced, z.B. `parkplatz.taubeAbgelenkt`):
+  Hotspot-Zustände, NPC-Spawns, lokale Props, gelöste Szenen-Events
+
+### 15.14 AI-Bildprompts: operationale Stilbeschreibung
+
+Statt „painted by Peter Chan" lieber operationalisierte Merkmale:
+„90s VGA hand-painted cartoon adventure background, exaggerated tilted
+perspective, saturated 32-color palette, strong black outlines on all
+objects, flat block shadows (no gradients), whimsical over-detailed
+props". Die Künstler-Namen funktionieren bei Midjourney manchmal, sind
+aber nicht reproduzierbar und können bei DALL-E zu Output-Verweigerung
+führen. Die Prompts in §4.1-4.20 sollten entsprechend angepasst werden
+bevor du sie verwendest.
+
+### 15.15 Sprite-Identität für Tessa und Fufu
+
+Prozedurale SVG-Hunde sind Phase-1-tauglich als Bewegungs-Platzhalter,
+aber für Identität (sodass Tessa nach Leonberger und Fufu nach Akita
+aussieht) reicht das nicht. Optionen für Phase 4 (Polish):
+
+- **Option A:** Du lieferst Referenzbilder aus 3 Perspektiven (Seite,
+  Front, von hinten) je Hund, ich übersetze in detailliertere SVG
+- **Option B:** Du generierst ein KI-Sprite-Sheet je Hund (vier
+  Richtungen × idle + walk + bark) basierend auf dem Foto
+- **Option C:** Wir akzeptieren die prozedurale SVG-Variante als
+  „stilisiert genug" für das Spielgefühl und bleiben dabei
+
+Default ist C (für Speed), Upgrade auf B optional wenn die SVG-Hunde
+visuell nicht überzeugen.

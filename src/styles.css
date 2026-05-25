@@ -313,14 +313,14 @@ body {
 }
 
 .inv-name {
-  font-size: 12px;
-  line-height: 1.05;
+  font-size: 11px;
+  line-height: 1.1;
   word-break: break-word;
   hyphens: auto;
   max-width: 100%;
   overflow: hidden;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
 }
 

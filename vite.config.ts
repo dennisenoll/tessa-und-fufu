@@ -10,6 +10,13 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5173,
       open: true,
+      host: true,
+      allowedHosts: true,
+    },
+    preview: {
+      port: 4173,
+      host: true,
+      allowedHosts: true,
     },
     build: {
       outDir: isSingle ? 'dist-single' : 'dist',
