@@ -1,0 +1,597 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Scene } from './components/Scene';
+import { VerbBar } from './components/VerbBar';
+import { Inventory } from './components/Inventory';
+import { DialogBox } from './components/DialogBox';
+import { BellDuel } from './components/BellDuel';
+import { Toast } from './components/Toast';
+import { EndCredits } from './components/EndCredits';
+import { Portraits } from './components/Portraits';
+import {
+  actionSentence,
+  answerDuel,
+  applyResult,
+  buildDuel,
+  checkQuestProgress,
+  createInitialState,
+  resolve,
+} from './engine';
+import {
+  ACHIEVEMENT_LABELS,
+  FUFU_FLAUSCH_COMMENT,
+  PASSANT_DIALOG,
+  RANDOM_EVENTS,
+} from './gameData';
+import { DogId, GameState, PendingAction, Verb } from './types';
+import { audio } from './audio';
+
+function questHint(state: GameState): string {
+  if (state.gameEnded) return 'Geschafft. Schwanz hoch.';
+  if (state.questStage === 0)
+    return 'Ziel: Warum ist die Wiese heute so flauschig?';
+  if (state.questStage === 1)
+    return 'Die Wiese hat sich verändert. Bleib in der Nähe.';
+  if (state.questStage === 2) {
+    const remaining: string[] = [];
+    if (!state.passantTalkedRight) remaining.push('Rede mit Passant');
+    if (!state.taubeDistracted) remaining.push('Lenke die Taube ab');
+    if (!state.normalDuelWon) remaining.push('Gewinne ein Bell-Duell');
+    if (!state.stockSockeCombined) remaining.push('Kombiniere Socke + Stock');
+    return remaining.length === 0
+      ? 'Alles bereit. Etwas naht.'
+      : 'Knochen-Suche: ' + remaining.join(' · ');
+  }
+  if (state.questStage === 3) return 'Stell dich Röchelieu am Tor.';
+  if (state.questStage === 4) return 'Der Knochen wartet auf der Wiese.';
+  return '';
+}
+
+export function App() {
+  const [state, setState] = useState<GameState>(createInitialState);
+  const [glitter, setGlitter] = useState(false);
+  const [hoverTarget, setHoverTarget] = useState<{
+    id: string;
+    kind: 'item' | 'hotspot';
+  } | null>(null);
+  const [passantResponse, setPassantResponse] = useState<string | null>(null);
+  const audioStartedRef = useRef(false);
+  const stateRef = useRef(state);
+  stateRef.current = state;
+
+  const startAudioIfNeeded = () => {
+    if (audioStartedRef.current) return;
+    audioStartedRef.current = true;
+    audio.start();
+    audio.setMusicOn(stateRef.current.musicOn);
+  };
+
+  const actionLine = useMemo(() => {
+    const verb = state.pending?.verb ?? state.selectedVerb;
+    const pending = state.pending;
+    if (verb === 'use' || verb === 'combine') {
+      if (pending?.primary) {
+        return actionSentence(verb, pending.primary, hoverTarget?.id);
+      }
+      return actionSentence(verb, hoverTarget?.id, undefined);
+    }
+    if (verb) {
+      return actionSentence(verb, hoverTarget?.id, undefined);
+    }
+    if (hoverTarget) {
+      return actionSentence('look', hoverTarget.id, undefined);
+    }
+    return 'Geh hin und schnüffel.';
+  }, [state.pending, state.selectedVerb, hoverTarget]);
+
+  const executeAction = (action: PendingAction) => {
+    const currentState = stateRef.current;
+    const result = resolve(action, currentState);
+    let next = applyResult(currentState, result);
+    next = { ...next, pending: null, selectedVerb: null };
+
+    if (result.startDuel) {
+      next = { ...next, duel: buildDuel(result.startDuel) };
+      if (result.startDuel === 'röchelieu') {
+        audio.setRöchelieuMode(true);
+      }
+    }
+
+    if (result.startDialog === 'passant') {
+      next = { ...next, passantDialogOpen: true };
+      setPassantResponse(null);
+    }
+
+    if (result.glitter) {
+      setGlitter(true);
+      setTimeout(() => setGlitter(false), 2200);
+    }
+
+    if (
+      action.verb === 'use' &&
+      currentState.questStage === 0 &&
+      ((action.primary === 'tessa-fell' && action.secondary === 'wiese') ||
+        (action.primary === 'wiese' && action.secondary === 'tessa-fell'))
+    ) {
+      next = { ...next, nextRandomEventAt: Date.now() + 4500 };
+      setTimeout(() => {
+        setState((s) => ({
+          ...s,
+          narration: FUFU_FLAUSCH_COMMENT,
+          narrationSpeaker: 'fufu',
+        }));
+      }, 2800);
+    }
+
+    if (
+      action.verb === 'use' &&
+      currentState.questStage === 1 &&
+      ((action.primary === 'becher' && action.secondary === 'pfütze') ||
+        (action.primary === 'pfütze' && action.secondary === 'becher'))
+    ) {
+      next = { ...next, nextRandomEventAt: Date.now() + 20000 };
+      setTimeout(() => {
+        setState((s) => {
+          if (s.taubeDistracted || s.gameEnded) return s;
+          if (s.currentRandomEvent) return s;
+          return {
+            ...s,
+            currentRandomEvent: {
+              id: 'taube',
+              startedAt: Date.now(),
+              ttl: 999999,
+              hotspotId: 'taube',
+            },
+            narration:
+              'Eine Taube setzt sich mitten auf den Weg. Sie wartet. Auf was, sagt sie nicht.',
+            narrationSpeaker: 'narrator',
+          };
+        });
+      }, 7000);
+    }
+
+    if (
+      next.taubeDistracted &&
+      next.currentRandomEvent?.id === 'taube'
+    ) {
+      next = { ...next, currentRandomEvent: null, nextRandomEventAt: Date.now() + 8000 };
+    }
+
+    const progress = checkQuestProgress(next);
+    if (progress) {
+      next = { ...next, ...progress };
+    }
+
+    if (result.endGame) {
+      audio.resetMode();
+      audio.startOutro();
+      setGlitter(true);
+      setTimeout(() => {
+        setState((s) => ({ ...s, showCredits: true }));
+      }, 4500);
+    }
+
+    setState(next);
+    if (result.sfx) audio.playSFX(result.sfx);
+  };
+
+  const handleVerbSelect = (v: Verb) => {
+    if (state.duel || state.passantDialogOpen || state.showCredits || state.gameEnded)
+      return;
+    startAudioIfNeeded();
+    audio.playSFX('click');
+    setState((s) => ({ ...s, selectedVerb: v, pending: null }));
+  };
+
+  const handleTargetClick = (id: string, kind: 'item' | 'hotspot') => {
+    if (state.duel || state.passantDialogOpen || state.showCredits || state.gameEnded)
+      return;
+    startAudioIfNeeded();
+    const verb = state.pending?.verb ?? state.selectedVerb;
+
+    if (!verb) {
+      if (kind === 'hotspot') {
+        executeAction({ verb: 'look', primary: id, primaryKind: 'hotspot' });
+      } else {
+        executeAction({ verb: 'look', primary: id, primaryKind: 'item' });
+      }
+      return;
+    }
+
+    if (verb === 'use' || verb === 'combine') {
+      if (!state.pending) {
+        if (verb === 'combine' && kind !== 'item') {
+          setState((s) => ({
+            ...s,
+            narration: 'Kombiniere zwei Inventarstücke, keine Welten.',
+            narrationSpeaker: 'narrator',
+          }));
+          return;
+        }
+        setState((s) => ({
+          ...s,
+          pending: { verb, primary: id, primaryKind: kind },
+        }));
+      } else {
+        if (verb === 'combine' && kind !== 'item') {
+          setState((s) => ({
+            ...s,
+            narration: 'Auch das zweite Stück gehört ins Inventar.',
+            narrationSpeaker: 'narrator',
+          }));
+          return;
+        }
+        executeAction({
+          ...state.pending,
+          secondary: id,
+          secondaryKind: kind,
+        });
+      }
+      return;
+    }
+
+    executeAction({ verb, primary: id, primaryKind: kind });
+  };
+
+  const handleHotspotClick = (id: string) => handleTargetClick(id, 'hotspot');
+  const handleItemClick = (id: string) => handleTargetClick(id, 'item');
+
+  const handleDuelAnswer = (idx: number) => {
+    const current = stateRef.current;
+    if (!current.duel) return;
+    const { newDuel, correct } = answerDuel(current, idx);
+    audio.playSFX(correct ? 'hit' : 'fail');
+    if (
+      newDuel.opponent === 'röchelieu' &&
+      !newDuel.finished &&
+      newDuel.currentIndex % 2 === 1
+    ) {
+      audio.playSFX('röchel');
+    }
+
+    let next: GameState = { ...current, duel: newDuel };
+    if (!correct) {
+      next = { ...next, dignityLostTotal: next.dignityLostTotal + 1 };
+    }
+
+    if (newDuel.finished === 'win') {
+      next = { ...next, bellDuelsWon: next.bellDuelsWon + 1 };
+      if (
+        newDuel.perfect &&
+        !next.achievementsUnlocked.includes('würde-verteidigt')
+      ) {
+        next = {
+          ...next,
+          achievementsUnlocked: [
+            ...next.achievementsUnlocked,
+            'würde-verteidigt',
+          ],
+          toast: {
+            id: Date.now() + Math.random(),
+            text: ACHIEVEMENT_LABELS['würde-verteidigt'],
+          },
+        };
+      }
+
+      if (newDuel.opponent === 'röchelieu') {
+        const newAchievements = [...next.achievementsUnlocked];
+        if (!newAchievements.includes('röchelieu-überröchelt'))
+          newAchievements.push('röchelieu-überröchelt');
+        if (!newAchievements.includes('tor-zur-welt'))
+          newAchievements.push('tor-zur-welt');
+        next = {
+          ...next,
+          röchelieuDefeated: true,
+          knochenVisible: true,
+          questStage: 4,
+          inventory: next.inventory.includes('mopsorden')
+            ? next.inventory
+            : [...next.inventory, 'mopsorden'],
+          achievementsUnlocked: newAchievements,
+          currentRandomEvent: null,
+          narration:
+            'Khrrr... Bravo. Möget ihr nie heiser werden. Röchelieu zieht durch das Tor zurück. Hinter ihm: ein Glitzern auf der Wiese.',
+          narrationSpeaker: 'narrator',
+          toast: {
+            id: Date.now() + Math.random() + 1,
+            text: ACHIEVEMENT_LABELS['röchelieu-überröchelt'],
+          },
+        };
+        audio.setRöchelieuMode(false);
+        setGlitter(true);
+        setTimeout(() => setGlitter(false), 2500);
+      } else {
+        next = {
+          ...next,
+          normalDuelWon: true,
+          currentRandomEvent: null,
+          narration:
+            'Der Gegner zieht ab. Du bleibst stehen. Der Tag macht weiter.',
+          narrationSpeaker: 'narrator',
+        };
+      }
+    }
+
+    setState(next);
+  };
+
+  const handleDuelClose = () => {
+    audio.setRöchelieuMode(false);
+    setState((s) => {
+      let next: GameState = { ...s, duel: null };
+      const progress = checkQuestProgress(next);
+      if (progress) next = { ...next, ...progress };
+      return next;
+    });
+  };
+
+  const handleDuelRetry = () => {
+    setState((s) => {
+      if (!s.duel) return s;
+      return { ...s, duel: buildDuel(s.duel.opponent) };
+    });
+  };
+
+  const handleDialogSelect = (idx: number) => {
+    audio.playSFX('click');
+    const opt = PASSANT_DIALOG[idx];
+    setPassantResponse(opt.response);
+    if (opt.correct) {
+      setState((s) => ({ ...s, passantTalkedRight: true }));
+    }
+  };
+
+  const handleDialogDismiss = () => {
+    setPassantResponse(null);
+    setState((s) => {
+      let next: GameState = { ...s, passantDialogOpen: false };
+      const progress = checkQuestProgress(next);
+      if (progress) next = { ...next, ...progress };
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const s = stateRef.current;
+      if (s.gameEnded || s.duel || s.passantDialogOpen) return;
+
+      if (s.currentRandomEvent) {
+        const ev = s.currentRandomEvent;
+        if (Date.now() - ev.startedAt > ev.ttl) {
+          setState((st) => ({
+            ...st,
+            currentRandomEvent: null,
+            nextRandomEventAt:
+              Date.now() + 18000 + Math.random() * 18000,
+          }));
+        }
+        return;
+      }
+
+      if (Date.now() < s.nextRandomEventAt) return;
+
+      const available = RANDOM_EVENTS.filter((e) => e.available(s));
+      if (available.length === 0) {
+        setState((st) => ({
+          ...st,
+          nextRandomEventAt: Date.now() + 12000,
+        }));
+        return;
+      }
+      const total = available.reduce((sum, e) => sum + e.weight, 0);
+      let r = Math.random() * total;
+      let chosen = available[0];
+      for (const e of available) {
+        r -= e.weight;
+        if (r <= 0) {
+          chosen = e;
+          break;
+        }
+      }
+
+      const update = chosen.onTrigger(s);
+      setState((st) => {
+        let next: GameState = { ...st, ...update } as GameState;
+        if (update.addItem && !next.inventory.includes(update.addItem)) {
+          next = { ...next, inventory: [...next.inventory, update.addItem] };
+        }
+        if (update.narration) {
+          next = {
+            ...next,
+            narration: update.narration,
+            narrationSpeaker: 'narrator',
+          };
+        }
+        if (update.achievement) {
+          if (!next.achievementsUnlocked.includes(update.achievement)) {
+            next = {
+              ...next,
+              achievementsUnlocked: [
+                ...next.achievementsUnlocked,
+                update.achievement,
+              ],
+              toast: {
+                id: Date.now() + Math.random(),
+                text:
+                  ACHIEVEMENT_LABELS[update.achievement] ?? update.achievement,
+              },
+            };
+          }
+        }
+        return next;
+      });
+    }, 500);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setState((s) =>
+        s.bergvogelfedernShown ? s : { ...s, bergvogelfedernShown: true },
+      );
+      setTimeout(
+        () =>
+          setState((s) =>
+            s.bergvogelfedernShown ? { ...s, bergvogelfedernShown: false } : s,
+          ),
+        90,
+      );
+    }, 5 * 60 * 1000);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    const konami = [
+      'ArrowUp',
+      'ArrowUp',
+      'ArrowDown',
+      'ArrowDown',
+      'ArrowLeft',
+      'ArrowRight',
+      'ArrowLeft',
+      'ArrowRight',
+      'b',
+      'a',
+    ];
+    let konamiPos = 0;
+    let typed = '';
+    const handler = (e: KeyboardEvent) => {
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      const expected = konami[konamiPos];
+      const matches =
+        expected === key ||
+        (expected.length === 1 && expected.toLowerCase() === key);
+      if (matches) {
+        konamiPos++;
+        if (konamiPos === konami.length) {
+          setState((s) => ({ ...s, konamiActive: true }));
+          setTimeout(
+            () => setState((s) => ({ ...s, konamiActive: false })),
+            5000,
+          );
+          konamiPos = 0;
+        }
+      } else {
+        konamiPos =
+          (konami[0] === e.key ||
+            konami[0].toLowerCase() === key)
+            ? 1
+            : 0;
+      }
+      if (e.key.length === 1) {
+        typed = (typed + e.key.toUpperCase()).slice(-20);
+        if (typed.includes('HUNDAUFLEGEN')) {
+          setState((s) => {
+            if (s.hundAuflegenTriggered) return s;
+            const list = s.achievementsUnlocked.includes('hund-auflegen')
+              ? s.achievementsUnlocked
+              : [...s.achievementsUnlocked, 'hund-auflegen'];
+            return {
+              ...s,
+              hundAuflegenTriggered: true,
+              narration: 'Wuff. Hund. Auflegen.',
+              narrationSpeaker: 'tessa',
+              achievementsUnlocked: list,
+              toast: {
+                id: Date.now() + Math.random(),
+                text: ACHIEVEMENT_LABELS['hund-auflegen'],
+              },
+            };
+          });
+          typed = '';
+        }
+      }
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, []);
+
+  useEffect(() => {
+    if (!state.toast) return;
+    const myId = state.toast.id;
+    const t = setTimeout(() => {
+      setState((s) => (s.toast?.id === myId ? { ...s, toast: null } : s));
+    }, 3000);
+    return () => clearTimeout(t);
+  }, [state.toast?.id]);
+
+  const handleSwitchDog = (d: DogId) => {
+    audio.playSFX('click');
+    setState((s) => ({ ...s, activeDog: d }));
+  };
+
+  const handleToggleMusic = () => {
+    const newOn = !state.musicOn;
+    audio.setMusicOn(newOn);
+    setState((s) => ({ ...s, musicOn: newOn }));
+  };
+
+  const handleToggleFullscreen = () => {
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    } else {
+      document.documentElement.requestFullscreen();
+    }
+  };
+
+  return (
+    <div className="game-shell" onClick={startAudioIfNeeded}>
+      <div className="scene-wrap">
+        <Scene
+          state={state}
+          glitter={glitter}
+          onHotspotClick={handleHotspotClick}
+          onHotspotHover={(id) =>
+            setHoverTarget(id ? { id, kind: 'hotspot' } : null)
+          }
+        />
+      </div>
+      <div className="action-line-wrap">
+        <div className="action-line">{actionLine}</div>
+      </div>
+      <div className="bottom-row">
+        <VerbBar
+          selected={state.pending?.verb ?? state.selectedVerb ?? null}
+          onSelect={handleVerbSelect}
+          activeDog={state.activeDog}
+        />
+        <Inventory
+          inventory={state.inventory}
+          onItemClick={handleItemClick}
+          onItemHover={(id) =>
+            setHoverTarget(id ? { id, kind: 'item' } : null)
+          }
+          selected={null}
+          pendingPrimary={state.pending?.primary ?? null}
+        />
+        <Portraits
+          active={state.activeDog}
+          musicOn={state.musicOn}
+          onSwitch={handleSwitchDog}
+          onToggleMusic={handleToggleMusic}
+          onToggleFullscreen={handleToggleFullscreen}
+          questHint={questHint(state)}
+        />
+      </div>
+      {state.duel && (
+        <BellDuel
+          duel={state.duel}
+          activeDog={state.activeDog}
+          onAnswer={handleDuelAnswer}
+          onClose={handleDuelClose}
+          onRetry={handleDuelRetry}
+        />
+      )}
+      <DialogBox
+        open={state.passantDialogOpen}
+        onSelect={handleDialogSelect}
+        responseLine={passantResponse}
+        onDismiss={handleDialogDismiss}
+      />
+      <Toast toast={state.toast} />
+      {state.showCredits && (
+        <EndCredits state={state} onClose={() => window.location.reload()} />
+      )}
+    </div>
+  );
+}

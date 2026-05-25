@@ -1,0 +1,199 @@
+export type DogId = 'tessa' | 'fufu';
+
+export type Verb =
+  | 'look'
+  | 'take'
+  | 'use'
+  | 'talk'
+  | 'sniff'
+  | 'bark'
+  | 'combine'
+  | 'gaze'
+  | 'judge';
+
+export interface InventoryItem {
+  id: string;
+  name: string;
+  glyph: string;
+  color: string;
+  description: string;
+}
+
+export interface Hotspot {
+  id: string;
+  name: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  visibleIf?: (s: GameState) => boolean;
+  look?: string;
+  sniff?: string;
+  sniffStages?: string[];
+  bark?: string;
+  talk?: string;
+  gaze?: string;
+  judge?: string;
+  take?: { itemId: string; narration: string };
+  defaultUse?: string;
+}
+
+export interface ComboEffect {
+  removeItems?: string[];
+  addItems?: string[];
+  setFlag?: Partial<GameState>;
+  achievement?: string;
+  questAdvance?: number;
+  glitter?: boolean;
+  startDuel?: 'normal' | 'röchelieu' | 'dackel';
+  startDialog?: 'passant';
+  endGame?: boolean;
+  toast?: string;
+}
+
+export interface ComboDef {
+  a: string;
+  b: string;
+  result: string;
+  effect?: ComboEffect;
+  requiresDog?: DogId;
+}
+
+export interface BellDuelPair {
+  provocation: string;
+  correctCounter: string;
+  difficulty: 'easy' | 'rhyme' | 'boss';
+}
+
+export interface BellDuelState {
+  opponent: 'normal' | 'röchelieu' | 'dackel';
+  opponentName: string;
+  pairs: BellDuelPair[];
+  currentIndex: number;
+  playerDignity: number;
+  opponentDignity: number;
+  options: string[];
+  correctIndex: number;
+  perfect: boolean;
+  finished: 'win' | 'lose' | null;
+  closingLine?: string;
+}
+
+export interface PassantDialogOption {
+  label: string;
+  speaker: 'tessa' | 'fufu' | 'narrator';
+  response: string;
+  correct?: boolean;
+}
+
+export interface RandomEvent {
+  id: string;
+  weight: number;
+  guaranteed?: boolean;
+  available: (s: GameState) => boolean;
+  onTrigger: (s: GameState) => Partial<GameState> & {
+    narration?: string;
+    addItem?: string;
+    toast?: string;
+    achievement?: string;
+  };
+  spriteLabel?: string;
+}
+
+export type SFX =
+  | 'click'
+  | 'bark-tessa'
+  | 'bark-fufu'
+  | 'pickup'
+  | 'success'
+  | 'fail'
+  | 'hit'
+  | 'röchel';
+
+export interface ActionResult {
+  narration?: string;
+  toast?: string;
+  achievement?: string;
+  addItem?: string;
+  removeItem?: string;
+  removeItems?: string[];
+  addItems?: string[];
+  sfx?: SFX;
+  startDuel?: 'normal' | 'röchelieu' | 'dackel';
+  startDialog?: 'passant';
+  glitter?: boolean;
+  questAdvance?: number;
+  setFlag?: Partial<GameState>;
+  endGame?: boolean;
+}
+
+export interface PendingAction {
+  verb: Verb;
+  primary?: string;
+  primaryKind?: 'item' | 'hotspot';
+  secondary?: string;
+  secondaryKind?: 'item' | 'hotspot';
+}
+
+export interface ToastNotification {
+  id: number;
+  text: string;
+}
+
+export interface RandomEventState {
+  id: string;
+  startedAt: number;
+  ttl: number;
+  hotspotId?: string;
+}
+
+export interface GameState {
+  activeDog: DogId;
+  inventory: string[];
+  selectedVerb: Verb | null;
+  pending: PendingAction | null;
+  actionLine: string;
+  narration: string | null;
+  narrationSpeaker: 'tessa' | 'fufu' | 'narrator' | 'system' | null;
+
+  questStage: number;
+  passantTalkedRight: boolean;
+  taubeDistracted: boolean;
+  normalDuelWon: boolean;
+  stockSockeCombined: boolean;
+  röchelieuActive: boolean;
+  röchelieuDefeated: boolean;
+  knochenVisible: boolean;
+  gameEnded: boolean;
+
+  fluffLevel: number;
+  fellWieseCount: number;
+  pfützeSniffCount: number;
+
+  sniffedObjects: string[];
+  uselessCombos: number;
+  bellDuelsWon: number;
+  dignityLostTotal: number;
+
+  hotspotFlags: Record<string, Record<string, boolean | number>>;
+
+  achievementsUnlocked: string[];
+  toast: ToastNotification | null;
+
+  duel: BellDuelState | null;
+  passantDialogOpen: boolean;
+
+  currentRandomEvent: RandomEventState | null;
+  nextRandomEventAt: number;
+
+  musicOn: boolean;
+  audioStarted: boolean;
+
+  konamiActive: boolean;
+  bergvogelfedernShown: boolean;
+  hundAuflegenTriggered: boolean;
+
+  startTime: number;
+
+  showCredits: boolean;
+}

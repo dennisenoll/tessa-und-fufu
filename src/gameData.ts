@@ -1,0 +1,889 @@
+import {
+  BellDuelPair,
+  ComboDef,
+  Hotspot,
+  InventoryItem,
+  PassantDialogOption,
+  RandomEvent,
+  Verb,
+  GameState,
+} from './types';
+
+export const VERB_LABELS: Record<Verb, string> = {
+  look: 'Schau an',
+  take: 'Nimm',
+  use: 'Benutze',
+  talk: 'Rede mit',
+  sniff: 'Schnüffle an',
+  bark: 'Bellen',
+  combine: 'Kombiniere',
+  gaze: 'Maj. Blicken',
+  judge: 'Urteilen',
+};
+
+export const VERB_ORDER: Verb[] = [
+  'look',
+  'take',
+  'use',
+  'talk',
+  'sniff',
+  'bark',
+  'combine',
+  'gaze',
+  'judge',
+];
+
+export const ITEMS: Record<string, InventoryItem> = {
+  'tessa-fell': {
+    id: 'tessa-fell',
+    name: 'Tessa-Fell',
+    glyph: 'FE',
+    color: '#c69152',
+    description:
+      'Ein konzeptionelles Stück Plüschigkeit. Wirkt auf Wiesen, Mülleimer und Hosenbeine erstaunlich stark.',
+  },
+  'fufu-blick': {
+    id: 'fufu-blick',
+    name: 'Fufu-Blick',
+    glyph: 'BL',
+    color: '#d9c9a3',
+    description: 'Ein Blick. Aristokratisch. Trocken. Beendet Diskussionen, bevor sie beginnen.',
+  },
+  leckerli: {
+    id: 'leckerli',
+    name: 'Leckerli',
+    glyph: 'LK',
+    color: '#a3691e',
+    description: 'Ein Stück getrocknetes Etwas. Funktioniert in 87% aller diplomatischen Lagen.',
+  },
+  kotbeutel: {
+    id: 'kotbeutel',
+    name: 'Kotbeutel',
+    glyph: 'KB',
+    color: '#3a6b3a',
+    description:
+      'Halb vergessener Kotbeutel. Er ist da. Er ist leer. Er ist Symbol.',
+  },
+  stock: {
+    id: 'stock',
+    name: 'Phil. Stock',
+    glyph: 'ST',
+    color: '#7a5230',
+    description:
+      'Philosophischer Stock. Nicht jeder Stock ist ein Sinnangebot. Dieser vielleicht doch.',
+  },
+  socke: {
+    id: 'socke',
+    name: 'Mysteriöse Socke',
+    glyph: 'SO',
+    color: '#7a7ab0',
+    description:
+      'Eine einsame Socke. Niemand hat sie verloren, und doch ist sie hier. Verdächtig.',
+  },
+  becher: {
+    id: 'becher',
+    name: 'Kaffeebecher',
+    glyph: 'BE',
+    color: '#bd5b3f',
+    description: 'Noch lauwarm. Geruch: Hafer, Hoffnung, Hetze.',
+  },
+  mopsorden: {
+    id: 'mopsorden',
+    name: 'Mopsorden',
+    glyph: 'MO',
+    color: '#d2b04a',
+    description:
+      'Mopsorden der feuchten Aussprache. Wird dir verliehen für siegreiches Bellen gegen einen heiseren Adel.',
+  },
+  'stock-socken-hybrid': {
+    id: 'stock-socken-hybrid',
+    name: 'Stock-Socke-Hybrid',
+    glyph: 'HY',
+    color: '#8b6f7a',
+    description:
+      'Stock-Socken-Hybrid. Eine Konstruktion, die nur in einem Hundekopf Sinn ergibt. Also Sinn.',
+  },
+};
+
+export const STARTING_INVENTORY: string[] = [
+  'tessa-fell',
+  'fufu-blick',
+  'leckerli',
+  'kotbeutel',
+  'stock',
+];
+
+export const HOTSPOTS: Hotspot[] = [
+  {
+    id: 'wiese',
+    name: 'Wiese',
+    x: 2,
+    y: 55,
+    w: 32,
+    h: 38,
+    look: 'Eine Wiese. Biologisch betrachtet Gras. Emotional betrachtet eine Einladung zur Eskalation.',
+    sniff:
+      'Du erkennst drei Hunde, zwei Enten und eine Entscheidung, die jemand bereut.',
+    bark: 'Die Wiese rauscht. Vielleicht zustimmend. Schwer zu sagen.',
+    gaze: 'Tessa blickt majestätisch. Die Wiese fühlt sich kurz wertgeschätzt.',
+    judge: 'Fufu urteilt: zu grün. Zu ehrlich. Zu sehr Wiese.',
+  },
+  {
+    id: 'bank',
+    name: 'Bank',
+    x: 5,
+    y: 47,
+    w: 14,
+    h: 10,
+    look: 'Eine Bank. Für Menschen ein Sitzmöbel. Für Hunde eine Pinnwand aus Gerüchen.',
+    sniff: 'Hier saß jemand mit Käsebrötchen und ungelösten Problemen.',
+    bark: 'Die Bank antwortet mit der Würde des Unbewegten.',
+    judge: 'Fufu urteilt: stabil. Untätig. Vorbildlich.',
+  },
+  {
+    id: 'müll',
+    name: 'Mülleimer',
+    x: 80,
+    y: 50,
+    w: 8,
+    h: 22,
+    look: 'Ein Tempel der verbotenen Aromen.',
+    sniff: 'Du siehst kurz den Quellcode des Universums.',
+    bark: 'Der Mülleimer brummt zurück. Bauchig. Beleidigt.',
+  },
+  {
+    id: 'tor',
+    name: 'Tor',
+    x: 42,
+    y: 22,
+    w: 18,
+    h: 55,
+    look: 'Schmiedeeisen. Ornament. Grenze. Symbol. Heute geschlossen.',
+    bark: 'Das Tor bellt nicht zurück. Vorerst.',
+    sniff: 'Es riecht nach Park, Geschichte und einer leisen Drohung.',
+  },
+  {
+    id: 'pfeiler',
+    name: 'Sandstein-Pfeiler',
+    x: 33,
+    y: 20,
+    w: 8,
+    h: 55,
+    look: 'Ein Sandsteinpfeiler. Älter als jeder anwesende Hund. Wahrscheinlich auch klüger.',
+    bark: 'Der Pfeiler ignoriert dich mit der Geduld eines Jahrhunderts.',
+    sniff: 'Drei Generationen Hund haben hier ihren Standpunkt hinterlassen.',
+  },
+  {
+    id: 'tafel',
+    name: 'Info-Tafel',
+    x: 33,
+    y: 40,
+    w: 7,
+    h: 11,
+    look: 'Eine Info-Tafel mit verblasster Schrift. Sinngemäß: alles erlaubt, wenn niemand zusieht.',
+    sniff: 'Sie riecht nach Papier, Klebstoff und kommunalem Pflichtgefühl.',
+  },
+  {
+    id: 'haus',
+    name: 'Häuschen',
+    x: 62,
+    y: 14,
+    w: 22,
+    h: 52,
+    look: 'Ein gelbes Häuschen mit grünen Fensterläden. Es wirkt, als hätte es alles gesehen und nichts weitererzählt.',
+    bark: 'Aus dem Häuschen bellt nichts zurück. Verdächtig.',
+  },
+  {
+    id: 'treppe',
+    name: 'Treppe',
+    x: 85,
+    y: 44,
+    w: 13,
+    h: 40,
+    look: 'Eine Treppe mit Geländer. Hochgehen wäre eine Möglichkeit. Unten bleiben auch.',
+    sniff: 'Hier wurden Schuhe getragen, die müde waren, bevor sie ankamen.',
+    bark: 'Die Treppe bleibt Stufe für Stufe Treppe.',
+  },
+  {
+    id: 'laterne',
+    name: 'Laterne',
+    x: 71,
+    y: 6,
+    w: 6,
+    h: 38,
+    look: 'Eine Laterne. Nachts erhellt sie das, was tagsüber niemand sehen wollte.',
+    bark: 'Die Laterne summt höflich, sagt aber nichts.',
+  },
+  {
+    id: 'pfütze',
+    name: 'Pfütze',
+    x: 30,
+    y: 86,
+    w: 18,
+    h: 9,
+    look: 'Eine Pfütze. Sie spiegelt mehr, als sie sollte.',
+    sniff: 'Du riechst Regen, Asphalt und etwas Unausgesprochenes.',
+    sniffStages: [
+      'Du riechst Regen, Asphalt und etwas Unausgesprochenes.',
+      'Du riechst die gleiche Mischung, etwas hängender. Wie ein Gedanke, der sich noch nicht entschieden hat.',
+      'Die Pfütze flüstert: Auch das Festhalten ist nur eine Form des Trinkens.',
+    ],
+    bark: 'Die Pfütze antwortet in Wellenringen. Sehr poetisch.',
+  },
+  {
+    id: 'fahrradstaender',
+    name: 'Fahrradständer',
+    x: 53,
+    y: 60,
+    w: 9,
+    h: 22,
+    look: 'Ein leerer Fahrradständer. Räder kommen, Räder gehen, der Ständer bleibt.',
+    sniff: 'Nach Metall, Regen und der Resignation eines verlorenen Rades.',
+    bark: 'Echo bellt zurück. Du bist nicht allein. Oder doch. Schwer zu sagen.',
+  },
+  {
+    id: 'schild',
+    name: 'Schild',
+    x: 18,
+    y: 70,
+    w: 13,
+    h: 9,
+    look: 'Hier steht: "Hunde dürfen hier nur philosophisch bellen."',
+    sniff: 'Es riecht nach Tinte, Witterung und gemeintem Ernst.',
+    bark: 'Du bellst kurz im Modus Spätstoa. Das Schild nickt.',
+  },
+];
+
+export const DYNAMIC_HOTSPOTS: Record<string, Hotspot> = {
+  passant: {
+    id: 'passant',
+    name: 'Passant',
+    x: 60,
+    y: 70,
+    w: 8,
+    h: 22,
+    look: 'Ein Passant. Halbentkoffeinisiert, gehverloren, wohlmeinend.',
+    talk: '__open_passant_dialog__',
+    bark: 'Der Passant nickt höflich, als sei das eine Sprache, die er versteht.',
+    sniff: 'Hafer-Latte, Bürostuhl, ungeklärte Verwandtschaft.',
+  },
+  taube: {
+    id: 'taube',
+    name: 'Taube',
+    x: 45,
+    y: 78,
+    w: 7,
+    h: 9,
+    look: 'Die Taube blinzelt nicht. Sie weiß zu viel.',
+    talk: 'Die Taube blinzelt nicht. Sie weiß zu viel.',
+    bark: 'Die Taube weicht exakt null Zentimeter zurück.',
+    sniff: 'Sie riecht nach Brötchenresten und stiller Überlegenheit.',
+    judge: 'Fufu urteilt: hat Recht. Vermutlich in allem.',
+  },
+  'anderer-hund': {
+    id: 'anderer-hund',
+    name: 'Fremder Hund',
+    x: 22,
+    y: 65,
+    w: 9,
+    h: 18,
+    look: 'Ein mittelgroßer Mischling. Hält sich für interessanter, als er ist.',
+    bark: 'Der fremde Hund hebt das Kinn. Es geht los.',
+    sniff: 'Trockenfutter, Mineralwasser, Selbstbild.',
+    judge: 'Fufu urteilt: solide Provokation. Nicht ganz erstklassig.',
+  },
+  dackel: {
+    id: 'dackel',
+    name: 'Dackel',
+    x: 67,
+    y: 68,
+    w: 7,
+    h: 14,
+    look: 'Ein Dackel, lang wie ein Argument.',
+    bark: 'Der Dackel knurrt. Er kennt das Spiel.',
+    sniff: 'Erdgeruch, Wurst, alte Beleidigung.',
+  },
+  röchelieu: {
+    id: 'röchelieu',
+    name: 'Röchelieu',
+    x: 47,
+    y: 50,
+    w: 9,
+    h: 22,
+    look: 'Röchelieu. Mops. Heiser. Hofduellant. Khrrr.',
+    talk: 'Khrrr... Sprecht nicht. Bellt. Wenn ihr es noch könnt.',
+    bark: 'Röchelieu hebt eine Augenbraue. Das Duell beginnt.',
+    sniff: 'Veilchenpastillen, Stoßgebete, alte Familienwappen.',
+  },
+  knochen: {
+    id: 'knochen',
+    name: 'Knochen',
+    x: 18,
+    y: 70,
+    w: 8,
+    h: 8,
+    look: 'Der Knochen der kontemplativen Gassirunde. Glitzernd. Würdig. Bereit.',
+    take: {
+      itemId: '__end__',
+      narration:
+        'Du nimmst den Knochen. Er fühlt sich an wie ein Schlusswort, das man nicht aussprechen muss.',
+    },
+    sniff: 'Er riecht nach Erde, Jahrzehnten und dem stillen Versprechen, dass etwas wartet.',
+  },
+};
+
+export const COMBOS: ComboDef[] = [
+  {
+    a: 'tessa-fell',
+    b: 'wiese',
+    result:
+      'Die Wiese wird zur Flauschwiese. Ein Passant bleibt stehen: "Ich weiß nicht warum, aber ich fühle mich plötzlich therapiert."',
+    effect: {
+      questAdvance: 1,
+      achievement: 'fell-mit-wiese',
+      glitter: true,
+      setFlag: { fluffLevel: 30 },
+    },
+  },
+  {
+    a: 'leckerli',
+    b: 'passant',
+    result: 'Der Passant ist beleidigt. Er ist nicht der Hund.',
+  },
+  {
+    a: 'kotbeutel',
+    b: 'pfütze',
+    result: 'Nicht alles lässt sich eintüten.',
+  },
+  {
+    a: 'fufu-blick',
+    b: 'anderer-hund',
+    result: 'Fufu fixiert ihn. Der fremde Hund nimmt die Herausforderung an.',
+    effect: { startDuel: 'normal' },
+  },
+  {
+    a: 'fufu-blick',
+    b: 'dackel',
+    result: 'Fufu fixiert den Dackel. Der Dackel macht sich länger.',
+    effect: { startDuel: 'dackel' },
+  },
+  {
+    a: 'tessa-fell',
+    b: 'pfütze',
+    result: 'Eine hydrodynamische Katastrophe in Zeitlupe.',
+  },
+  {
+    a: 'stock',
+    b: 'wiese',
+    result: 'Der Stock liegt da, als hätte er bereits alles gesagt.',
+  },
+  {
+    a: 'stock',
+    b: 'taube',
+    result:
+      'Die Taube hält den Stock für ein schlechtes Argument. Aber sie wackelt einmal mit dem Kopf und gibt den Weg frei.',
+    effect: {
+      setFlag: { taubeDistracted: true },
+    },
+  },
+  {
+    a: 'socke',
+    b: 'stock',
+    result: 'Eine Konstruktion, die nur in einem Hundekopf Sinn ergibt. Also Sinn.',
+    effect: {
+      removeItems: ['socke', 'stock'],
+      addItems: ['stock-socken-hybrid'],
+      setFlag: { stockSockeCombined: true },
+    },
+  },
+  {
+    a: 'becher',
+    b: 'müll',
+    result: 'Endlich Heimkehr.',
+  },
+  {
+    a: 'leckerli',
+    b: 'röchelieu',
+    result:
+      'Röchelieu schnaubt: "Khrrr... Bestechung ist unter meinem Stand. Reicht es noch?"',
+  },
+  {
+    a: 'fufu-blick',
+    b: 'müll',
+    result: 'Der Mülleimer entschuldigt sich für Inhalt und Existenz.',
+    effect: { achievement: 'müll-entschuldigt', toast: 'Mülleimer entschuldigt sich.' },
+    requiresDog: 'fufu',
+  },
+  {
+    a: 'leckerli',
+    b: 'taube',
+    result: 'Die Taube nimmt es als selbstverständlich. Wie alles.',
+    effect: {
+      removeItems: ['leckerli'],
+      setFlag: { taubeDistracted: true },
+    },
+  },
+  {
+    a: 'becher',
+    b: 'pfütze',
+    result:
+      'In der Reflexion erscheint die Silhouette eines Knochens. Der Erzähler räuspert sich: "Der legendäre Knochen von Kassel."',
+    effect: { questAdvance: 1 },
+  },
+  {
+    a: 'tessa-fell',
+    b: 'müll',
+    result: 'Der Mülleimer wird flauschig. Eine Beleidigung für beide Seiten.',
+  },
+  {
+    a: 'tessa-fell',
+    b: 'bank',
+    result:
+      'Die Bank wird zur Flauschbank. Eine Seniorin setzt sich, steht wieder auf, sagt: "Nein, das ist mir zu intim."',
+  },
+  {
+    a: 'fufu-blick',
+    b: 'taube',
+    result: 'Die Taube erwidert den Blick. Du verlierst ein leises Duell.',
+  },
+  {
+    a: 'stock',
+    b: 'müll',
+    result: 'Der Stock landet im Mülleimer. Nicht jeder Wurf will gewinnen.',
+  },
+  {
+    a: 'stock',
+    b: 'pfütze',
+    result: 'Plotsch. Der Stock dümpelt. Wie ein Gedanke, der niemanden findet.',
+  },
+  {
+    a: 'kotbeutel',
+    b: 'müll',
+    result:
+      'Der Kotbeutel kommt nach Hause. Niemand weint. Niemand lacht. Es ist gut so.',
+  },
+  {
+    a: 'becher',
+    b: 'passant',
+    result:
+      'Du reichst dem Passanten seinen Becher. Er sagt: "Behaltet ihn. Ich brauche eine Pause vom Konsum."',
+  },
+  {
+    a: 'stock-socken-hybrid',
+    b: 'wiese',
+    result:
+      'Der Hybrid steht auf der Wiese, als hätte er einen Termin. Die Wiese tut so, als sei sie pünktlich.',
+  },
+];
+
+export const UNFITTING_DEFAULTS: string[] = [
+  'Das ergibt nicht einmal in einem Traum Sinn.',
+  'Selbst Fufu hebt eine Augenbraue. Beide.',
+  'Tessa schaut. Du schämst dich automatisch.',
+  'Der philosophische Stock schweigt vielsagend.',
+  'Die Wiese rauscht missbilligend.',
+  'Du spürst, wie das Universum kurz die Augen rollt.',
+  'Nicht jede Idee verdient Ausführung. Das ist eine davon.',
+  'Selbst Hunde haben Standards.',
+  'Wäre das gut, hätte es bereits jemand im Internet gepostet.',
+  'Du legst es kurz weg. Aus Respekt vor dir selbst.',
+  'Ein Versuch. Ein gescheiterter.',
+  'Die Vorstellung allein reicht als Bestrafung.',
+  'Hier endet die Logik. Dort beginnt das Bellen.',
+  'Du tust so, als sei nichts passiert. Das ist die richtige Strategie.',
+  'Selbst Tauben würden das verweigern.',
+];
+
+export const VERB_FAILS: Record<Verb, string[]> = {
+  look: ['Nichts Besonderes. Sehr besonders.'],
+  take: [
+    'Das nimmst du nicht. Nicht heute. Nicht so.',
+    'Mitnehmen wäre zu menschlich.',
+  ],
+  use: ['Damit lässt sich hier nichts anfangen.'],
+  talk: ['Hier redet niemand zurück. Vielleicht aus gutem Grund.'],
+  sniff: ['Geruchstechnisch unauffällig. Verdächtig unauffällig.'],
+  bark: ['Du bellst. Die Welt bleibt Welt.'],
+  combine: ['Diese beiden Dinge mögen sich nicht.'],
+  gaze: ['Tessa blickt majestätisch. Nichts ändert sich. Außer der Stimmung.'],
+  judge: ['Fufu urteilt. Das Objekt schweigt schuldig.'],
+};
+
+export const NARRATOR_ONELINERS: string[] = [
+  'Nicht jeder Stock ist ein Sinnangebot.',
+  'Die Leine ist nur sichtbar gewordene Bindungstheorie.',
+  'Auch eine Pfütze kann ein Spiegel sein, wenn man tief genug schnüffelt.',
+  'Das Bellen ist die Sprache, die man wählt, wenn die andere nicht reicht.',
+  'Manche Wiesen sind weicher als die Wahrheit, und das ist okay.',
+];
+
+export const FUFU_FLAUSCH_COMMENT =
+  'Diese Wiese ist nun sozial übergriffig weich.';
+
+export const BELL_DUEL_EASY: BellDuelPair[] = [
+  {
+    provocation: 'Du bellst wie ein Staubsauger mit Bindungsproblem.',
+    correctCounter: 'Passend. Du riechst wie sein voller Beutel.',
+    difficulty: 'easy',
+  },
+  {
+    provocation: 'Menschen knien vor mir, sobald ich auftauche.',
+    correctCounter: 'Ja, um die Leine aus deinen Beinen zu wickeln.',
+    difficulty: 'easy',
+  },
+  {
+    provocation: 'Ich kenne Labradore mit mehr Würde als dich.',
+    correctCounter: 'Dann warst du wieder beim Familientreffen im Hundepark.',
+    difficulty: 'easy',
+  },
+  {
+    provocation: 'Meine Narbe stammt aus einem epischen Revierkampf.',
+    correctCounter: 'Mit wem? Dem Gartenschlauch?',
+    difficulty: 'easy',
+  },
+  {
+    provocation: 'Dein Fell hat schon bessere Zeiten gesehen.',
+    correctCounter: 'Und deine Manieren wurden offenbar nie ausgeliefert.',
+    difficulty: 'easy',
+  },
+  {
+    provocation: 'Ich habe in jeder Hundeschule eine Akte.',
+    correctCounter: 'Klar. Unter Sonderpädagogik.',
+    difficulty: 'easy',
+  },
+  {
+    provocation: 'Meine Schnauze ist berühmt im ganzen Stadtteil.',
+    correctCounter:
+      'Berühmt ist nicht dasselbe wie beliebt. Frag den Postboten.',
+    difficulty: 'easy',
+  },
+  {
+    provocation: 'Ich habe einmal einen Briefträger zum Weinen gebracht.',
+    correctCounter: 'Ich auch. Allein durch deinen Anblick.',
+    difficulty: 'easy',
+  },
+  {
+    provocation: 'Du wirkst wie eine misslungene Kreuzung aus Hoffnung und Husten.',
+    correctCounter:
+      'Und du wie das, was übrig bleibt, wenn ein Pudel resigniert.',
+    difficulty: 'easy',
+  },
+  {
+    provocation: 'Mein Herrchen ist Anwalt.',
+    correctCounter: 'Meines liest Bücher. Eines davon über dich.',
+    difficulty: 'easy',
+  },
+  {
+    provocation: 'Ich habe drei Katzen aus dem Garten vertrieben.',
+    correctCounter:
+      'Drei Katzen haben dich also bemerkt. Glückwunsch zur Existenz.',
+    difficulty: 'easy',
+  },
+  {
+    provocation: 'Dein Bellen klingt wie ein defekter Föhn.',
+    correctCounter: 'Deins wie der Föhn, der ihn kaputt gemacht hat.',
+    difficulty: 'easy',
+  },
+];
+
+export const BELL_DUEL_RHYME: BellDuelPair[] = [
+  {
+    provocation:
+      'Dein Fell ist matt, dein Blick ist schwer, ich bell dich weg wie nie zuvor.',
+    correctCounter:
+      'Dein Reim ist krumm, dein Atem schal, ich bleibe stehen. Du bist egal.',
+    difficulty: 'rhyme',
+  },
+  {
+    provocation:
+      'Ich bin der Schnellste auf dem Platz, du hingegen nur ein Klotz.',
+    correctCounter:
+      'Schnell und doof ist keine Kunst, du bist Geschwindigkeit ohne Substanz.',
+    difficulty: 'rhyme',
+  },
+  {
+    provocation:
+      'Ich beiße in jeden Briefkasten rein, du wagst dich kaum aus dem Heim.',
+    correctCounter:
+      'Wer Briefkästen jagt, hat schon verloren, du bist im Streit mit deinen Ohren.',
+    difficulty: 'rhyme',
+  },
+  {
+    provocation:
+      'Mein Stammbaum reicht zurück bis Rom, du dagegen wirkst wie ein Pseudonym.',
+    correctCounter:
+      'Dein Stammbaum ist ein Kreuzworträtsel, das niemand löst und niemand wettet.',
+    difficulty: 'rhyme',
+  },
+  {
+    provocation:
+      'Ich war auf der Hundewiese König, du dort höchstens Tagessieger im Gewöhnlich.',
+    correctCounter:
+      'Der König röchelt, der Hofstaat lacht, du hast die Krone falsch herum gemacht.',
+    difficulty: 'rhyme',
+  },
+  {
+    provocation: 'Mein Bellen ist Sinfonie, deines klingt wie Bronchitis am Knie.',
+    correctCounter:
+      'Deine Sinfonie ist Hustenanfall, du bist Musikgeschichte im freien Fall.',
+    difficulty: 'rhyme',
+  },
+  {
+    provocation:
+      'Du wirkst wie ein Gedicht, das niemand schreibt, und das auch besser unterbleibt.',
+    correctCounter:
+      'Du bist die Strophe, die man kürzt, weil sie das ganze Werk verstürzt.',
+    difficulty: 'rhyme',
+  },
+  {
+    provocation:
+      'Ich bin der Sturm, ich bin der Wind, du bist das Blatt, das schon verschwind.',
+    correctCounter:
+      'Du bist der Wind aus einem Schlauch, ich bin der Baum. Du brichst am Bauch.',
+    difficulty: 'rhyme',
+  },
+];
+
+export const BELL_DUEL_BOSS: BellDuelPair[] = [
+  {
+    provocation:
+      'Khrrr... Ihr seid das Plädoyer einer Generation ohne Metier.',
+    correctCounter: 'Und du bist das Varieté einer Lunge ohne Karriere.',
+    difficulty: 'boss',
+  },
+  {
+    provocation:
+      'Khrrr... Eure Odyssee endet hier, auf diesem unwürdigen Trottoir.',
+    correctCounter:
+      'Deine endet schon bei der nächsten Treppe. Wir hörens röcheln.',
+    difficulty: 'boss',
+  },
+  {
+    provocation:
+      'Khrrr... Ich bin der letzte Großherzog der gepflegten Hundetracht.',
+    correctCounter:
+      'Großherzog der Schnappatmung. Eure Hoheit, atmen Sie bitte durch.',
+    difficulty: 'boss',
+  },
+  {
+    provocation:
+      'Khrrr... Die Atemwolke der Verzweiflung wird euch verschlingen.',
+    correctCounter:
+      'Deine Atemwolke ist eine Trauerfeier in flüssiger Form. Wir halten Abstand.',
+    difficulty: 'boss',
+  },
+];
+
+export const DUEL_VICTORY_LINES: string[] = [
+  'Würde verteidigt. Welt geordnet.',
+  'Der Gegner zieht ab wie ein nicht angekommener Witz.',
+  'Sieg. Ohne Häme. Mit Haltung.',
+  'Bellen ist die kürzeste Form von Recht haben.',
+];
+
+export const DUEL_DEFEAT_LINES: string[] = [
+  'Du verlierst Würde, aber nicht dich selbst. Außer vielleicht kurz.',
+  'Nicht jede Niederlage ist ein Versagen. Diese hier schon, aber nicht jede.',
+  'Du gehst geschlagen. Aber stilvoll geschlagen.',
+];
+
+export const RÖCHELIEU_WIN_LINE =
+  'Khrrr... Bravo. Möget ihr nie heiser werden.';
+
+export const PASSANT_DIALOG: PassantDialogOption[] = [
+  {
+    label: '(Tessa) "Wir gehören eher einander."',
+    speaker: 'tessa',
+    response:
+      'Der Passant nickt versonnen. "Die Taube weiß was. Sie weiß immer was. Aber sie redet nur mit Tieren, die sie für würdig hält."',
+    correct: true,
+  },
+  {
+    label: '(Fufu) "Ich gehöre niemandem. Auch nicht mir selbst."',
+    speaker: 'fufu',
+    response:
+      'Der Passant blinzelt. Er sucht in seinem Wortschatz nach etwas, das er nicht findet, und geht weiter.',
+  },
+  {
+    label: '"Wuff."',
+    speaker: 'narrator',
+    response: 'Der Passant sagt: "Verstehe." Geht weiter.',
+  },
+  {
+    label: '(Tessa) "Haben Sie einen Knochen gesehen?"',
+    speaker: 'tessa',
+    response:
+      'Der Passant: "Nur den, den ich mit meiner Mutter zu klären habe."',
+  },
+];
+
+const eventTaubeBlocking: RandomEvent = {
+  id: 'taube',
+  weight: 4,
+  guaranteed: false,
+  available: (s) => s.questStage >= 2 && !s.taubeDistracted,
+  onTrigger: () => ({
+    currentRandomEvent: {
+      id: 'taube',
+      startedAt: Date.now(),
+      ttl: 999999,
+      hotspotId: 'taube',
+    },
+    narration:
+      'Eine Taube setzt sich mitten auf den Weg. Sie wartet. Auf was, sagt sie nicht.',
+  }),
+  spriteLabel: 'TAUBE',
+};
+
+export const RANDOM_EVENTS: RandomEvent[] = [
+  {
+    id: 'jogger',
+    weight: 3,
+    available: (s) => !s.gameEnded,
+    onTrigger: () => ({
+      currentRandomEvent: { id: 'jogger', startedAt: Date.now(), ttl: 8000 },
+      narration: 'Ein Jogger in rot läuft vorbei. Er ist im Modus.',
+    }),
+    spriteLabel: 'JOGGER',
+  },
+  {
+    id: 'seniorin-dackel',
+    weight: 2,
+    available: (s) => !s.gameEnded && !s.inventory.includes('mopsorden'),
+    onTrigger: () => ({
+      currentRandomEvent: {
+        id: 'seniorin-dackel',
+        startedAt: Date.now(),
+        ttl: 15000,
+        hotspotId: 'dackel',
+      },
+      narration:
+        'Eine Seniorin mit Dackel kommt vorbei. Der Dackel knurrt diplomatisch.',
+    }),
+    spriteLabel: 'DACKEL',
+  },
+  {
+    id: 'kind',
+    weight: 2,
+    available: (s) => !s.gameEnded && s.activeDog === 'tessa',
+    onTrigger: (s) => ({
+      currentRandomEvent: { id: 'kind', startedAt: Date.now(), ttl: 7000 },
+      narration:
+        'Ein Kind ruft: "Guck mal, ein Löwe!" Tessa nimmt das Kompliment würdevoll entgegen. Flauschlevel +5.',
+      fluffLevel: Math.min(100, s.fluffLevel + 5),
+    }),
+    spriteLabel: 'KIND',
+  },
+  {
+    id: 'fahrradfahrer',
+    weight: 2,
+    available: (s) => !s.gameEnded,
+    onTrigger: () => ({
+      currentRandomEvent: {
+        id: 'fahrradfahrer',
+        startedAt: Date.now(),
+        ttl: 6000,
+      },
+      narration:
+        'Ein Fahrradfahrer klingelt aggressiv. Du bellst zurück im exakten Frequenzbereich der Klingel. Er ist verwirrt.',
+    }),
+    spriteLabel: 'RAD',
+  },
+  {
+    id: 'labrador',
+    weight: 2,
+    available: (s) => !s.gameEnded,
+    onTrigger: () => ({
+      currentRandomEvent: {
+        id: 'labrador',
+        startedAt: Date.now(),
+        ttl: 9000,
+      },
+      narration: 'Ein Labrador frisst gerade Luft. Aus Prinzip.',
+    }),
+    spriteLabel: 'LABRADOR',
+  },
+  {
+    id: 'windstoss',
+    weight: 3,
+    available: (s) => !s.gameEnded,
+    onTrigger: () => ({
+      currentRandomEvent: {
+        id: 'windstoss',
+        startedAt: Date.now(),
+        ttl: 3500,
+      },
+    }),
+    spriteLabel: 'WIND',
+  },
+  eventTaubeBlocking,
+  {
+    id: 'anderer-hund',
+    weight: 3,
+    available: (s) =>
+      !s.gameEnded && !s.normalDuelWon && s.questStage >= 2,
+    onTrigger: () => ({
+      currentRandomEvent: {
+        id: 'anderer-hund',
+        startedAt: Date.now(),
+        ttl: 18000,
+        hotspotId: 'anderer-hund',
+      },
+      narration:
+        'Ein fremder Hund taucht auf und mustert dich. Es liegt etwas in der Luft.',
+    }),
+    spriteLabel: 'HUND',
+  },
+  {
+    id: 'passant-becher',
+    weight: 99,
+    available: (s) =>
+      !s.gameEnded && s.questStage === 1 && !s.inventory.includes('becher'),
+    onTrigger: () => ({
+      currentRandomEvent: {
+        id: 'passant-becher',
+        startedAt: Date.now(),
+        ttl: 30000,
+        hotspotId: 'passant',
+      },
+      narration:
+        'Ein Passant kommt mit Kaffeebecher um die Ecke. Der Becher fällt. Du fängst ihn würdevoll auf.',
+      addItem: 'becher',
+    }),
+    spriteLabel: 'PASSANT',
+  },
+  {
+    id: 'postbote',
+    weight: 1,
+    available: (s) => !s.gameEnded,
+    onTrigger: () => ({
+      currentRandomEvent: {
+        id: 'postbote',
+        startedAt: Date.now(),
+        ttl: 5000,
+      },
+      narration: 'Ein Postbote auf E-Roller. Er liefert nichts. Symbolisch.',
+    }),
+    spriteLabel: 'POST',
+  },
+];
+
+export const SOCKE_FROM_MÜLL_SNIFF: { itemId: string; narration: string } = {
+  itemId: 'socke',
+  narration:
+    'Du schnüffelst tief am Mülleimer und ziehst eine mysteriöse Socke hervor. Niemand erhebt Einspruch.',
+};
+
+export const ACHIEVEMENT_LABELS: Record<string, string> = {
+  'fell-mit-wiese': 'Benutze Fell mit Wiese',
+  'röchelieu-überröchelt': 'Röchelieu überröchelt',
+  'würde-verteidigt': 'Würde verteidigt',
+  'stock-entdeckt': 'Philosophischer Stock entdeckt',
+  'pfützenmetaphysik': 'Pfützenmetaphysik',
+  'flauschlevel-bedenklich': 'Flauschlevel: bedenklich',
+  'scumm-denker': 'SCUMM-Denker:in',
+  'tor-zur-welt': 'Tor zur Welt',
+  'müll-entschuldigt': 'Mülleimer entschuldigt sich',
+  'echo-allein': 'Echo bellt zurück',
+  'hund-auflegen': 'Hund. Auflegen.',
+};
