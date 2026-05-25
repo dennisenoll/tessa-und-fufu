@@ -17,7 +17,7 @@ export const VERB_LABELS: Record<Verb, string> = {
   sniff: 'Schnüffle an',
   bark: 'Bellen',
   combine: 'Kombiniere',
-  gaze: 'Maj. Blicken',
+  gaze: 'Majestätisch Blicken',
   judge: 'Urteilen',
 };
 
@@ -36,11 +36,11 @@ export const VERB_ORDER: Verb[] = [
 export const ITEMS: Record<string, InventoryItem> = {
   'tessa-fell': {
     id: 'tessa-fell',
-    name: 'Tessa-Fell',
+    name: 'Tessas FLAUSCHE-Fell',
     glyph: 'FE',
     color: '#c69152',
     description:
-      'Ein konzeptionelles Stück Plüschigkeit. Wirkt auf Wiesen, Mülleimer und Hosenbeine erstaunlich stark.',
+      'Ein konzeptionelles Stück Plüschigkeit. Wirkt auf karge Wiesen, Mülleimer und Hosenbeine erstaunlich flauschmachend.',
   },
   'fufu-blick': {
     id: 'fufu-blick',
@@ -73,18 +73,18 @@ export const ITEMS: Record<string, InventoryItem> = {
   },
   socke: {
     id: 'socke',
-    name: 'Mysteriöse Socke',
+    name: 'Sokratische Socke',
     glyph: 'SO',
     color: '#7a7ab0',
     description:
-      'Eine einsame Socke. Niemand hat sie verloren, und doch ist sie hier. Verdächtig.',
+      'Eine einsame Socke. Niemand hat sie verloren, und doch ist sie hier. Stellt nur Fragen, gibt keine Antworten.',
   },
   becher: {
     id: 'becher',
-    name: 'Kaffeebecher',
+    name: 'Kaffeebecher der Erleuchtung',
     glyph: 'BE',
     color: '#bd5b3f',
-    description: 'Noch lauwarm. Geruch: Hafer, Hoffnung, Hetze.',
+    description: 'Noch lauwarm. Geruch: Hafer, Hoffnung, Hetze. Spiegelt mehr als er sollte.',
   },
   mopsorden: {
     id: 'mopsorden',
@@ -96,11 +96,11 @@ export const ITEMS: Record<string, InventoryItem> = {
   },
   'stock-socken-hybrid': {
     id: 'stock-socken-hybrid',
-    name: 'Stock-Socken-Hybrid',
+    name: 'Sokratischer Stockphilosoph',
     glyph: 'HY',
     color: '#8b6f7a',
     description:
-      'Eine Konstruktion, die nur in einem Hundekopf Sinn ergibt. Also Sinn.',
+      'Stock plus Socke ergibt mehr Wahrheit als beides einzeln. Hält das Tor für argumentationsfähig.',
   },
 };
 
@@ -163,7 +163,7 @@ export const HOTSPOTS: Hotspot[] = [
   },
   {
     id: 'pfeiler',
-    name: 'Sandstein-Pfeiler',
+    name: 'Sandstein-Pfeiler (links)',
     x: 33,
     y: 20,
     w: 8,
@@ -171,6 +171,17 @@ export const HOTSPOTS: Hotspot[] = [
     look: 'Ein Sandsteinpfeiler. Älter als jeder anwesende Hund. Wahrscheinlich auch klüger.',
     bark: 'Der Pfeiler ignoriert dich mit der Geduld eines Jahrhunderts.',
     sniff: 'Drei Generationen Hund haben hier ihren Standpunkt hinterlassen.',
+  },
+  {
+    id: 'pfeiler-rechts',
+    name: 'Sandstein-Pfeiler (rechts)',
+    x: 47,
+    y: 20,
+    w: 8,
+    h: 55,
+    look: 'Der Zwilling des linken Pfeilers. Trägt dieselbe Würde in spiegelverkehrt.',
+    bark: 'Der rechte Pfeiler antwortet exakt so präzise nicht wie der linke.',
+    sniff: 'Andere Hunde, andere Geschichten. Selbes Steinmehl im Hintergrund.',
   },
   {
     id: 'tafel',
@@ -336,7 +347,7 @@ export const COMBOS: ComboDef[] = [
     a: 'tessa-fell',
     b: 'wiese',
     result:
-      'Die Wiese wird zur Flauschwiese. Ein Passant bleibt stehen: "Ich weiß nicht warum, aber ich fühle mich plötzlich therapiert."',
+      'Die Wiese wird flauschig. Vom Tor her ein leises Knarren — als hätte jemand zugesehen und genickt. Vielleicht lohnt ein Blick auf die Info-Tafel am linken Pfeiler.',
     effect: {
       questAdvance: 1,
       achievement: 'fell-mit-wiese',
@@ -426,8 +437,8 @@ export const COMBOS: ComboDef[] = [
     a: 'becher',
     b: 'pfütze',
     result:
-      'In der Reflexion erscheint die Silhouette eines Knochens. Der Erzähler räuspert sich: "Der legendäre Knochen von Kassel."',
-    effect: { questAdvance: 1 },
+      'In der Reflexion erscheint kurz die Silhouette eines Knochens. Der Erzähler räuspert sich: "Der legendäre Knochen von Kassel — irgendwo hinter dem Tor."',
+    effect: { achievement: 'reflexion-meister' },
   },
   {
     a: 'tessa-fell',
@@ -885,4 +896,47 @@ export const ACHIEVEMENT_LABELS: Record<string, string> = {
   'müll-entschuldigt': 'Mülleimer entschuldigt sich',
   'echo-allein': 'Echo bellt zurück',
   'hund-auflegen': 'Hund. Auflegen.',
+  'symbiose': 'Symbiose der Persönlichkeiten',
+  'gegenseitiges-vertrauen': 'Gegenseitiges Vertrauen',
+  'reflexion-meister': 'Reflexion in der Pfütze',
+};
+
+export interface DogDescription {
+  look: string;
+  sniff: string;
+  bark: string;
+  talk: string;
+  gaze?: string;
+  judge?: string;
+}
+
+export const DOG_DESCRIPTIONS: Record<'tessa' | 'fufu', DogDescription> = {
+  tessa: {
+    look: 'Tessa. Leonberger. Goldbraunes Plüschtier mit der ruhigen Überzeugung, dass alles gut wird.',
+    sniff: 'Sie riecht nach warmem Fell, Heuwiese und der leisen Andeutung von Käse aus einem früheren Leben.',
+    bark: 'Tessa wuffft sanft zurück. Ihr Bellen ist mehr ein Vorschlag als ein Befehl.',
+    talk: 'Tessa hört zu. Lange. Dann legt sie den Kopf schief, als hätte sie eine Antwort, die du dir selbst sagen sollst.',
+    gaze: 'Tessa würdigt Fufu mit einem Blick, der selbst Fufu kurz ergreift. Es entsteht eine Pause, in der nichts gesagt werden muss.',
+    judge: 'Tessa urteilt nicht. Sie schaut. Das ist schon das Urteil.',
+  },
+  fufu: {
+    look: 'Fufu. Akita-Mix. Beige-creme mit dunkler Maske, aufrechten Ohren, eingerolltem Schwanz. Trägt ihren Adel mit minimaler Anstrengung.',
+    sniff: 'Sie riecht nach Spitzohren, Reisigfeuer und der präzisen Note einer ungestellten Frage.',
+    bark: 'Fufu bellt einmal. Knapp. Aristokratisch. Endgültig.',
+    talk: 'Fufu antwortet mit einem einzelnen Wort: „Wuff." Du verstehst alles und nichts.',
+    gaze: 'Fufu schaut Tessa lange an. Sie findet keinen Anlass zur Geste.',
+    judge: 'Fufu urteilt: zu groß. Zu freundlich. Zu plüschig. Bestanden.',
+  },
+};
+
+export const DOG_SELF_REFUSAL: Record<string, string> = {
+  look: 'Du schaust auf dich selbst. Es ändert nichts. Schön war\'s.',
+  sniff: 'Du schnüffelst an dir selbst. Vertraut. Etwas einsam.',
+  bark: 'Du bellst dich selbst an. Du bist nicht beeindruckt.',
+  talk: 'Selbstgespräche unter Hunden sind eine zweifelhafte Disziplin.',
+  gaze: 'Tessa würdigt sich selbst. Auch das ein gültiger Modus.',
+  judge: 'Fufu urteilt über Fufu. Das Urteil bleibt unter uns.',
+  take: 'Du nimmst dich nicht mit. Du bist schon da.',
+  use: 'Auch das ist nicht der Weg.',
+  combine: 'Kombiniere dich nicht selbst. Bleib intakt.',
 };

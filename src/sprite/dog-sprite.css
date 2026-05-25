@@ -1,0 +1,90 @@
+.dog-sprite {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.dog-sprite .dog-svg {
+  display: block;
+}
+
+.dog-sprite.flipped .dog-svg {
+  transform: scaleX(-1);
+}
+
+.dog-sprite.state-idle .dog-svg {
+  animation: dog-idle-breathe 2.6s ease-in-out infinite;
+}
+
+.dog-sprite.state-idle .tail {
+  transform-origin: 80px 50px;
+  animation: dog-idle-tail 1.4s ease-in-out infinite;
+}
+
+.dog-sprite.state-walk-right .dog-svg,
+.dog-sprite.state-walk-left .dog-svg,
+.dog-sprite.state-walk-up .dog-svg,
+.dog-sprite.state-walk-down .dog-svg {
+  animation: dog-walk-bounce 0.32s ease-in-out infinite;
+}
+
+.dog-sprite.state-walk-right .front-legs,
+.dog-sprite.state-walk-left .front-legs,
+.dog-sprite.state-walk-up .front-legs,
+.dog-sprite.state-walk-down .front-legs {
+  animation: dog-walk-legs-front 0.32s ease-in-out infinite;
+  transform-origin: 35% 65%;
+}
+
+.dog-sprite.state-walk-right .back-legs,
+.dog-sprite.state-walk-left .back-legs,
+.dog-sprite.state-walk-up .back-legs,
+.dog-sprite.state-walk-down .back-legs {
+  animation: dog-walk-legs-back 0.32s ease-in-out infinite;
+  transform-origin: 65% 65%;
+}
+
+.dog-sprite.state-bark .dog-svg {
+  animation: dog-bark-pulse 0.28s ease-in-out infinite;
+}
+
+@keyframes dog-idle-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.025); }
+}
+
+@keyframes dog-idle-tail {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@keyframes dog-walk-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes dog-walk-legs-front {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes dog-walk-legs-back {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(0); }
+}
+
+@keyframes dog-bark-pulse {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-2px); }
+}
+
+.dog-sprite.flipped.state-walk-right .dog-svg,
+.dog-sprite.flipped.state-walk-left .dog-svg {
+  animation: dog-walk-bounce-flipped 0.32s ease-in-out infinite;
+}
+
+@keyframes dog-walk-bounce-flipped {
+  0%, 100% { transform: scaleX(-1) translateY(0); }
+  50% { transform: scaleX(-1) translateY(-2px); }
+}

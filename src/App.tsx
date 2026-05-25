@@ -24,25 +24,27 @@ import {
 } from './gameData';
 import { DogId, GameState, PendingAction, Verb } from './types';
 import { audio } from './audio';
+import { useWalk } from './hooks/useWalk';
+import { parkplatzLevel } from './levels/parkplatz/level';
+import { getInteractionPoint } from './scene/sceneHelpers';
 
 function questHint(state: GameState): string {
   if (state.gameEnded) return 'Geschafft. Schwanz hoch.';
   if (state.questStage === 0)
-    return 'Ziel: Warum ist die Wiese heute so flauschig?';
+    return 'Die Wiese ist heute auffällig wenig flauschig. Mach sie flauschiger — vielleicht hilft etwas aus dem Inventar.';
   if (state.questStage === 1)
-    return 'Die Wiese hat sich verändert. Bleib in der Nähe.';
+    return 'Etwas hat zugesehen. Sieh dir die Info-Tafel am linken Pfeiler an.';
   if (state.questStage === 2) {
     const remaining: string[] = [];
-    if (!state.passantTalkedRight) remaining.push('Rede mit Passant');
-    if (!state.taubeDistracted) remaining.push('Lenke die Taube ab');
-    if (!state.normalDuelWon) remaining.push('Gewinne ein Bell-Duell');
-    if (!state.stockSockeCombined) remaining.push('Kombiniere Socke + Stock');
+    if (!state.normalDuelWon) remaining.push('Würde gegen frechen Hund verteidigen');
+    if (!state.taubeDistracted) remaining.push('Wächterin (Taube) bezähmen');
+    if (!state.stockSockeCombined) remaining.push('Philosophischen Hybrid zusammensetzen');
     return remaining.length === 0
-      ? 'Alles bereit. Etwas naht.'
-      : 'Knochen-Suche: ' + remaining.join(' · ');
+      ? 'Drei Prüfungen bestanden. Der letzte Hüter naht.'
+      : 'Offene Prüfungen am Tor: ' + remaining.join(' · ');
   }
-  if (state.questStage === 3) return 'Stell dich Röchelieu am Tor.';
-  if (state.questStage === 4) return 'Der Knochen wartet auf der Wiese.';
+  if (state.questStage === 3) return 'Röchelieu blockiert das Tor — bell ihn nieder.';
+  if (state.questStage === 4) return 'Das Tor steht offen. Hol den Knochen.';
   return '';
 }
 
@@ -54,9 +56,27 @@ export function App() {
     kind: 'item' | 'hotspot';
   } | null>(null);
   const [passantResponse, setPassantResponse] = useState<string | null>(null);
+  const [editMode, setEditMode] = useState(false);
+  const editModeRef = useRef(editMode);
+  editModeRef.current = editMode;
   const audioStartedRef = useRef(false);
   const stateRef = useRef(state);
   stateRef.current = state;
+
+  const tessaWalk = useWalk(parkplatzLevel.dogStartPositions.tessa, {
+    walkboxes: parkplatzLevel.walkboxes,
+    blocked: parkplatzLevel.blockedAreas,
+    speedPercentPerSecond: 28,
+  });
+  const fufuWalk = useWalk(parkplatzLevel.dogStartPositions.fufu, {
+    walkboxes: parkplatzLevel.walkboxes,
+    blocked: parkplatzLevel.blockedAreas,
+    speedPercentPerSecond: 28,
+  });
+  const tessaWalkRef = useRef(tessaWalk);
+  const fufuWalkRef = useRef(fufuWalk);
+  tessaWalkRef.current = tessaWalk;
+  fufuWalkRef.current = fufuWalk;
 
   const startAudioIfNeeded = () => {
     if (audioStartedRef.current) return;
@@ -83,8 +103,31 @@ export function App() {
     return 'Geh hin und schnüffel.';
   }, [state.pending, state.selectedVerb, hoverTarget]);
 
-  const executeAction = (action: PendingAction) => {
+  const executeAction = async (action: PendingAction) => {
     const currentState = stateRef.current;
+
+    if (
+      action.primary &&
+      action.verb !== 'combine' &&
+      (action.primaryKind === 'hotspot' || action.primaryKind === 'dog')
+    ) {
+      let target = null as null | { x: number; y: number };
+      if (action.primaryKind === 'hotspot') {
+        target = getInteractionPoint(parkplatzLevel, action.primary);
+      } else if (action.primary === 'tessa' || action.primary === 'fufu') {
+        const targetDogWalk =
+          action.primary === 'tessa' ? tessaWalkRef.current : fufuWalkRef.current;
+        target = { x: targetDogWalk.position.x, y: targetDogWalk.position.y };
+      }
+      if (target && action.primary !== currentState.activeDog) {
+        const walker =
+          currentState.activeDog === 'tessa'
+            ? tessaWalkRef.current
+            : fufuWalkRef.current;
+        await walker.walkTo(target);
+      }
+    }
+
     const result = resolve(action, currentState);
     let next = applyResult(currentState, result);
     next = { ...next, pending: null, selectedVerb: null };
@@ -122,32 +165,9 @@ export function App() {
       }, 2800);
     }
 
-    if (
-      action.verb === 'use' &&
-      currentState.questStage === 1 &&
-      ((action.primary === 'becher' && action.secondary === 'pfütze') ||
-        (action.primary === 'pfütze' && action.secondary === 'becher'))
-    ) {
-      next = { ...next, nextRandomEventAt: Date.now() + 20000 };
-      setTimeout(() => {
-        setState((s) => {
-          if (s.taubeDistracted || s.gameEnded) return s;
-          if (s.currentRandomEvent) return s;
-          return {
-            ...s,
-            currentRandomEvent: {
-              id: 'taube',
-              startedAt: Date.now(),
-              ttl: 999999,
-              hotspotId: 'taube',
-            },
-            narration:
-              'Eine Taube setzt sich mitten auf den Weg. Sie wartet. Auf was, sagt sie nicht.',
-            narrationSpeaker: 'narrator',
-          };
-        });
-      }, 7000);
-    }
+    // becher+pfütze ist jetzt Easter-Egg (Achievement reflexion-meister) —
+    // Stage-Übergang und Taube-Spawn entfallen. Stage 1→2 läuft jetzt
+    // über "Schau an" Info-Tafel.
 
     if (
       next.taubeDistracted &&
@@ -182,22 +202,26 @@ export function App() {
     setState((s) => ({ ...s, selectedVerb: v, pending: null }));
   };
 
-  const handleTargetClick = (id: string, kind: 'item' | 'hotspot') => {
+  const handleTargetClick = (id: string, kind: 'item' | 'hotspot' | 'dog') => {
     if (state.duel || state.passantDialogOpen || state.showCredits || state.gameEnded)
       return;
     startAudioIfNeeded();
     const verb = state.pending?.verb ?? state.selectedVerb;
 
     if (!verb) {
-      if (kind === 'hotspot') {
-        executeAction({ verb: 'look', primary: id, primaryKind: 'hotspot' });
-      } else {
-        executeAction({ verb: 'look', primary: id, primaryKind: 'item' });
-      }
+      executeAction({ verb: 'look', primary: id, primaryKind: kind });
       return;
     }
 
     if (verb === 'use' || verb === 'combine') {
+      if (kind === 'dog') {
+        setState((s) => ({
+          ...s,
+          narration: 'Andere Hunde lassen sich nicht benutzen. Schon gar nicht diese.',
+          narrationSpeaker: 'narrator',
+        }));
+        return;
+      }
       if (!state.pending) {
         if (verb === 'combine' && kind !== 'item') {
           setState((s) => ({
@@ -232,8 +256,18 @@ export function App() {
     executeAction({ verb, primary: id, primaryKind: kind });
   };
 
-  const handleHotspotClick = (id: string) => handleTargetClick(id, 'hotspot');
+  const handleHotspotClick = (id: string, kind: 'hotspot' | 'dog' = 'hotspot') =>
+    handleTargetClick(id, kind);
   const handleItemClick = (id: string) => handleTargetClick(id, 'item');
+
+  const handleSceneClick = (x: number, y: number) => {
+    const s = stateRef.current;
+    if (s.duel || s.passantDialogOpen || s.showCredits || s.gameEnded) return;
+    startAudioIfNeeded();
+    const walker =
+      s.activeDog === 'tessa' ? tessaWalkRef.current : fufuWalkRef.current;
+    walker.walkTo({ x, y }, { bypassWalkbox: editModeRef.current });
+  };
 
   const handleDuelAnswer = (idx: number) => {
     const current = stateRef.current;
@@ -282,6 +316,7 @@ export function App() {
           ...next,
           röchelieuDefeated: true,
           knochenVisible: true,
+          gateOpen: true,
           questStage: 4,
           inventory: next.inventory.includes('mopsorden')
             ? next.inventory
@@ -289,7 +324,7 @@ export function App() {
           achievementsUnlocked: newAchievements,
           currentRandomEvent: null,
           narration:
-            'Khrrr... Bravo. Möget ihr nie heiser werden. Röchelieu zieht durch das Tor zurück. Hinter ihm: ein Glitzern auf der Wiese.',
+            'Khrrr... Bravo. Möget ihr nie heiser werden. Röchelieu nickt einmal würdig und tritt zur Seite. Das Tor öffnet sich knarrend. Dahinter, in der Ferne: ein Glitzern auf einer kleinen Wiese.',
           narrationSpeaker: 'narrator',
           toast: {
             id: Date.now() + Math.random() + 1,
@@ -544,6 +579,10 @@ export function App() {
           onHotspotHover={(id) =>
             setHoverTarget(id ? { id, kind: 'hotspot' } : null)
           }
+          tessaWalk={tessaWalk}
+          fufuWalk={fufuWalk}
+          onSceneClick={handleSceneClick}
+          onEditModeChange={setEditMode}
         />
       </div>
       <div className="action-line-wrap">

@@ -1,4 +1,7 @@
 import { ITEMS } from '../gameData';
+import { ItemIcon } from '../sprite/ItemIcon';
+import { useAssetStatus, getAssetUrl } from '../scene/AssetManifest';
+import { parkplatzAssets } from '../levels/parkplatz/assets';
 
 interface Props {
   inventory: string[];
@@ -15,6 +18,7 @@ export function Inventory({
   selected,
   pendingPrimary,
 }: Props) {
+  const status = useAssetStatus(parkplatzAssets);
   const slots = 8;
   const filler: (string | null)[] = new Array(Math.max(0, slots - inventory.length)).fill(null);
   const display: (string | null)[] = [...inventory, ...filler].slice(0, slots);
@@ -28,6 +32,7 @@ export function Inventory({
         const item = ITEMS[id];
         if (!item) return <div key={id} className="inv-slot empty" />;
         const isSelected = selected === id || pendingPrimary === id;
+        const iconUrl = getAssetUrl(status, `item-${id}`);
         return (
           <button
             key={id}
@@ -38,8 +43,14 @@ export function Inventory({
             style={{ borderColor: item.color }}
             title={item.description}
           >
-            <span className="inv-glyph" style={{ color: item.color }}>
-              {item.glyph}
+            <span className="inv-icon-wrap">
+              <ItemIcon
+                itemId={id}
+                url={iconUrl}
+                glyph={item.glyph}
+                color={item.color}
+                size={48}
+              />
             </span>
             <span className="inv-name">{item.name}</span>
           </button>

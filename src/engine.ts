@@ -7,6 +7,7 @@ import {
   Hotspot,
   InventoryItem,
   PendingAction,
+  TargetKind,
   Verb,
 } from './types';
 import {
@@ -15,6 +16,8 @@ import {
   BELL_DUEL_EASY,
   BELL_DUEL_RHYME,
   COMBOS,
+  DOG_DESCRIPTIONS,
+  DOG_SELF_REFUSAL,
   DUEL_VICTORY_LINES,
   DYNAMIC_HOTSPOTS,
   FUFU_FLAUSCH_COMMENT,
@@ -35,7 +38,7 @@ export function createInitialState(): GameState {
     pending: null,
     actionLine: 'Geh hin und schnüffel.',
     narration:
-      'Tessa und Fufu stehen auf dem Parkplatz. Hinter dem Tor liegt die Parkanlage. Davor: alles, was zählt.',
+      'Tessa und Fufu stehen vor dem verschlossenen Tor. Dahinter: der Park. Tief darin, der legendäre Knochen von Kassel. Aber irgendetwas an der Wiese ist heute auffällig wenig.',
     narrationSpeaker: 'narrator',
     questStage: 0,
     passantTalkedRight: false,
@@ -45,6 +48,7 @@ export function createInitialState(): GameState {
     röchelieuActive: false,
     röchelieuDefeated: false,
     knochenVisible: false,
+    gateOpen: false,
     gameEnded: false,
     fluffLevel: 0,
     fellWieseCount: 0,
@@ -65,6 +69,10 @@ export function createInitialState(): GameState {
     konamiActive: false,
     bergvogelfedernShown: false,
     hundAuflegenTriggered: false,
+    tessaGazedFufuAt: null,
+    fufuJudgedTessaAt: null,
+    tessaSniffedFufu: false,
+    fufuSniffedTessa: false,
     startTime: Date.now(),
     showCredits: false,
   };
@@ -217,11 +225,112 @@ function fufuOnly(): ActionResult {
   };
 }
 
+const SYMBIOSE_WINDOW_MS = 30000;
+
+function resolveDog(
+  verb: Verb,
+  target: 'tessa' | 'fufu',
+  state: GameState,
+): ActionResult {
+  if (target === state.activeDog) {
+    return {
+      narration: DOG_SELF_REFUSAL[verb] ?? 'Du machst das nicht an dir selbst.',
+      sfx: 'click',
+    };
+  }
+
+  const desc = DOG_DESCRIPTIONS[target];
+
+  if (verb === 'look') {
+    return { narration: desc.look, sfx: 'click' };
+  }
+
+  if (verb === 'sniff') {
+    const result: ActionResult = { narration: desc.sniff, sfx: 'click' };
+    const now = Date.now();
+    if (target === 'fufu' && state.activeDog === 'tessa' && !state.tessaSniffedFufu) {
+      result.setFlag = { tessaSniffedFufu: true };
+    } else if (target === 'tessa' && state.activeDog === 'fufu' && !state.fufuSniffedTessa) {
+      result.setFlag = { fufuSniffedTessa: true };
+    }
+    const willSniffedTessa = target === 'tessa' ? true : state.fufuSniffedTessa;
+    const willSniffedFufu = target === 'fufu' ? true : state.tessaSniffedFufu;
+    if (
+      willSniffedTessa &&
+      willSniffedFufu &&
+      !state.achievementsUnlocked.includes('gegenseitiges-vertrauen')
+    ) {
+      result.achievement = 'gegenseitiges-vertrauen';
+    }
+    void now;
+    return result;
+  }
+
+  if (verb === 'bark') {
+    const sfx = state.activeDog === 'tessa' ? 'bark-tessa' : 'bark-fufu';
+    return { narration: desc.bark, sfx };
+  }
+
+  if (verb === 'talk') {
+    return { narration: desc.talk, sfx: 'click' };
+  }
+
+  if (verb === 'gaze') {
+    if (state.activeDog !== 'tessa') return tessaOnly();
+    if (target !== 'fufu') return { narration: desc.gaze ?? '', sfx: 'click' };
+    const result: ActionResult = {
+      narration: desc.gaze ?? '',
+      sfx: 'click',
+      setFlag: { tessaGazedFufuAt: Date.now() },
+    };
+    if (
+      state.fufuJudgedTessaAt !== null &&
+      Date.now() - state.fufuJudgedTessaAt <= SYMBIOSE_WINDOW_MS &&
+      !state.achievementsUnlocked.includes('symbiose')
+    ) {
+      result.achievement = 'symbiose';
+    }
+    return result;
+  }
+
+  if (verb === 'judge') {
+    if (state.activeDog !== 'fufu') return fufuOnly();
+    if (target !== 'tessa') return { narration: desc.judge ?? '', sfx: 'click' };
+    const result: ActionResult = {
+      narration: desc.judge ?? '',
+      sfx: 'click',
+      setFlag: { fufuJudgedTessaAt: Date.now() },
+    };
+    if (
+      state.tessaGazedFufuAt !== null &&
+      Date.now() - state.tessaGazedFufuAt <= SYMBIOSE_WINDOW_MS &&
+      !state.achievementsUnlocked.includes('symbiose')
+    ) {
+      result.achievement = 'symbiose';
+    }
+    return result;
+  }
+
+  if (verb === 'take') {
+    return {
+      narration: target === 'tessa'
+        ? 'Du nimmst Tessa nicht. Tessa nimmt dich allenfalls.'
+        : 'Fufu nimmt sich selbst nicht ernst genug, um genommen zu werden.',
+      sfx: 'click',
+    };
+  }
+
+  return { narration: 'Unklarer Plan. Der andere Hund wartet.', sfx: 'click' };
+}
+
 export function resolve(
   action: PendingAction,
   state: GameState,
 ): ActionResult {
   const { verb, primary, primaryKind, secondary, secondaryKind } = action;
+  if (primaryKind === 'dog' && (primary === 'tessa' || primary === 'fufu')) {
+    return resolveDog(verb, primary, state);
+  }
   switch (verb) {
     case 'look':
       return resolveLook(primary, primaryKind, state);
@@ -252,7 +361,7 @@ export function resolve(
 
 function resolveLook(
   id: string | undefined,
-  kind: 'item' | 'hotspot' | undefined,
+  kind: TargetKind | undefined,
   state: GameState,
 ): ActionResult {
   if (!id) return { narration: 'Schau an was?' };
@@ -270,12 +379,99 @@ function resolveLook(
   }
   const hot = findHotspot(id);
   if (!hot || !hot.look) return { narration: pickRandom(VERB_FAILS.look) };
+
+  const dynamic = dynamicLookText(id, state);
+  if (dynamic) return dynamic;
+
   return { narration: hot.look, sfx: 'click' };
+}
+
+function dynamicLookText(id: string, state: GameState): ActionResult | null {
+  if (id === 'tafel') {
+    if (state.questStage === 0) {
+      return {
+        narration:
+          'Verblasste Schrift auf der Info-Tafel. Sinngemäß: „Vor dem Eintritt in den Park muss die Schwellenwiese gewürdigt werden. Erst dann lesen die Hunde weiter."',
+        sfx: 'click',
+      };
+    }
+    if (state.questStage === 1) {
+      return {
+        narration:
+          'Verblasste Schrift, dazu drei frisch eingeritzte Zeilen: „Drei Prüfungen vor dem Tor: 1) Würde gegen einen frechen Hund verteidigen. 2) Die Wächterin des Weges bezähmen. 3) Den philosophischen Hybrid zusammensetzen."',
+        sfx: 'click',
+        questAdvance: 1,
+      };
+    }
+    if (state.questStage === 2) {
+      const remaining: string[] = [];
+      if (!state.normalDuelWon) remaining.push('Würde-Beweis steht aus.');
+      if (!state.taubeDistracted) remaining.push('Wächterin nicht bezähmt.');
+      if (!state.stockSockeCombined) remaining.push('Hybrid nicht zusammengesetzt.');
+      const status = remaining.length === 0
+        ? 'Drei Prüfungen bestanden. Etwas naht.'
+        : remaining.join(' ');
+      return {
+        narration: 'Die drei eingeritzten Zeilen sind noch da. Daneben in kleiner Schrift: „' + status + '"',
+        sfx: 'click',
+      };
+    }
+    if (state.questStage === 3) {
+      return {
+        narration:
+          'Drei Prüfungen bestanden. Daneben frisch dazu geschrieben: „Der letzte Hüter wartet."',
+        sfx: 'click',
+      };
+    }
+    return {
+      narration: 'Verblasste Schrift, neu darüber: „Das Tor steht offen. Möget ihr nie heiser werden."',
+      sfx: 'click',
+    };
+  }
+
+  if (id === 'schild') {
+    if (state.questStage === 0) {
+      return {
+        narration:
+          'Hier steht: „Hunde dürfen hier nur philosophisch bellen. Und nur auf wirklich flauschigem Boden."',
+        sfx: 'click',
+      };
+    }
+    return {
+      narration:
+        'Hier steht: „Würdige Hunde lesen weiter — am linken Pfeiler des Tors."',
+      sfx: 'click',
+    };
+  }
+
+  if (id === 'tor') {
+    if (state.gateOpen) {
+      return {
+        narration:
+          'Das Tor steht offen. Der Park beginnt. Dahinter, in der Ferne, glitzert es leise.',
+        sfx: 'click',
+      };
+    }
+    if (state.röchelieuActive) {
+      return {
+        narration:
+          'Schmiedeeisen. Geschlossen. Davor blockiert Röchelieu — der letzte Hüter.',
+        sfx: 'click',
+      };
+    }
+    return {
+      narration:
+        'Schmiedeeisen. Ornament. Grenze. Geschlossen. Davor: zwei Pfeiler. Am linken hängt eine Info-Tafel — vielleicht erklärt sie, wie man rein kommt.',
+      sfx: 'click',
+    };
+  }
+
+  return null;
 }
 
 function resolveSniff(
   id: string | undefined,
-  kind: 'item' | 'hotspot' | undefined,
+  kind: TargetKind | undefined,
   state: GameState,
 ): ActionResult {
   if (!id || kind === 'item')
@@ -331,7 +527,7 @@ function resolveSniff(
 
 function resolveBark(
   id: string | undefined,
-  kind: 'item' | 'hotspot' | undefined,
+  kind: TargetKind | undefined,
   state: GameState,
 ): ActionResult {
   const sfx = state.activeDog === 'tessa' ? 'bark-tessa' : 'bark-fufu';
@@ -416,7 +612,7 @@ function resolveBark(
 
 function resolveTalk(
   id: string | undefined,
-  kind: 'item' | 'hotspot' | undefined,
+  kind: TargetKind | undefined,
   state: GameState,
 ): ActionResult {
   if (!id || kind === 'item')
@@ -442,7 +638,7 @@ function resolveTalk(
 
 function resolveTake(
   id: string | undefined,
-  kind: 'item' | 'hotspot' | undefined,
+  kind: TargetKind | undefined,
   state: GameState,
 ): ActionResult {
   if (!id || kind === 'item')
@@ -471,7 +667,7 @@ function resolveTake(
 
 function resolveGaze(
   id: string | undefined,
-  kind: 'item' | 'hotspot' | undefined,
+  kind: TargetKind | undefined,
   state: GameState,
 ): ActionResult {
   if (state.activeDog !== 'tessa') return tessaOnly();
@@ -493,7 +689,7 @@ function resolveGaze(
 
 function resolveJudge(
   id: string | undefined,
-  kind: 'item' | 'hotspot' | undefined,
+  kind: TargetKind | undefined,
   state: GameState,
 ): ActionResult {
   if (state.activeDog !== 'fufu') return fufuOnly();
@@ -515,9 +711,9 @@ function resolveJudge(
 
 function resolveUse(
   a: string | undefined,
-  aKind: 'item' | 'hotspot' | undefined,
+  aKind: TargetKind | undefined,
   b: string | undefined,
-  bKind: 'item' | 'hotspot' | undefined,
+  bKind: TargetKind | undefined,
   state: GameState,
 ): ActionResult {
   if (!a || !b) return { narration: pickRandom(VERB_FAILS.use) };
@@ -605,10 +801,12 @@ export function actionSentence(
     sniff: 'Schnüffle an',
     bark: 'Bellen',
     combine: 'Kombiniere',
-    gaze: 'Maj. Blicken',
+    gaze: 'Majestätisch Blicken',
     judge: 'Urteilen',
   }[verb];
   const nameOf = (id: string) => {
+    if (id === 'tessa') return 'Tessa';
+    if (id === 'fufu') return 'Fufu';
     const it = findItem(id);
     if (it) return it.name;
     const hot = findHotspot(id);
@@ -626,7 +824,6 @@ export function actionSentence(
 export function checkQuestProgress(state: GameState): Partial<GameState> | null {
   if (
     state.questStage === 2 &&
-    state.passantTalkedRight &&
     state.taubeDistracted &&
     state.normalDuelWon &&
     state.stockSockeCombined &&
@@ -636,7 +833,7 @@ export function checkQuestProgress(state: GameState): Partial<GameState> | null 
       questStage: 3,
       röchelieuActive: true,
       narration:
-        'Das Tor öffnet sich knarrend. Durch das Tor humpelt eine Silhouette: Röchelieu, der heisere Mops. Khrrr.',
+        'Drei Prüfungen bestanden. Aus dem Schatten des noch geschlossenen Tors humpelt eine Silhouette: Röchelieu, der heisere Mops. Der letzte Hüter. Khrrr.',
       narrationSpeaker: 'narrator',
       currentRandomEvent: {
         id: 'röchelieu-arrives',

@@ -127,12 +127,14 @@ export interface ActionResult {
   endGame?: boolean;
 }
 
+export type TargetKind = 'item' | 'hotspot' | 'dog';
+
 export interface PendingAction {
   verb: Verb;
   primary?: string;
-  primaryKind?: 'item' | 'hotspot';
+  primaryKind?: TargetKind;
   secondary?: string;
-  secondaryKind?: 'item' | 'hotspot';
+  secondaryKind?: TargetKind;
 }
 
 export interface ToastNotification {
@@ -164,6 +166,7 @@ export interface GameState {
   röchelieuActive: boolean;
   röchelieuDefeated: boolean;
   knochenVisible: boolean;
+  gateOpen: boolean;
   gameEnded: boolean;
 
   fluffLevel: number;
@@ -192,6 +195,11 @@ export interface GameState {
   konamiActive: boolean;
   bergvogelfedernShown: boolean;
   hundAuflegenTriggered: boolean;
+
+  tessaGazedFufuAt: number | null;
+  fufuJudgedTessaAt: number | null;
+  tessaSniffedFufu: boolean;
+  fufuSniffedTessa: boolean;
 
   startTime: number;
 
@@ -332,12 +340,33 @@ export interface SceneRuntimeState {
   gateOpen: boolean;
 }
 
+export interface SpriteSpec {
+  anchorX: number;
+  anchorY: number;
+  defaultScale: number;
+  hitbox?: { w: number; h: number };
+  interactionPoint?: Point;
+  frameCount?: number;
+  frameDurationMs?: number;
+}
+
+export type AssetKind =
+  | 'background'
+  | 'npc-sprite'
+  | 'item-icon'
+  | 'prop'
+  | 'fx'
+  | 'occlusion'
+  | 'dog-sprite'
+  | 'gate';
+
 export interface AssetManifestEntry {
   key: string;
   path: string;
-  kind: 'background' | 'npc-sprite' | 'item-icon' | 'prop' | 'fx' | 'occlusion';
+  kind: AssetKind;
   required: boolean;
   fallback?: 'svg-placeholder' | 'hide';
+  sprite?: SpriteSpec;
 }
 
 export interface AssetManifest {

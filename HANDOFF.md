@@ -38,23 +38,36 @@ Git-Branch: `main`. Repository ist lokal, noch nicht zu GitHub gepusht.
 ## 3. Wo wir gerade stehen
 
 **V1 ist fertig und läuft.** Komplett spielbare Quest, 24 Bell-Duelle, alle
-Easter Eggs, WebAudio-Chiptune. Single-HTML-Build funktioniert. Cloudflared-
-Tunnel war zuletzt aktiv unter `https://advantage-violations-felt-mapping.trycloudflare.com`
-(läuft solange der Rechner an ist und der Tunnel-Prozess lebt).
+Easter Eggs, WebAudio-Chiptune. Single-HTML-Build funktioniert.
 
-**V1 hat aber bekannte Schwächen** (Foto statt LucasArts-Look, statische
-Hunde-Thumbnails statt Sprites, Text-Floater statt animierte NPCs,
-Hotspot-Boxen verrutscht, Buchstaben-Glyphen im Inventar). Siehe
-META_PROMPT.md §2 für die komplette Liste.
+**V2 Phase 1 ist umgesetzt** (Engine-Foundation, asset-unabhängig). Konkret:
+- Neues Level-Schema `src/levels/parkplatz/{level,assets,hotspots,events,quest}.ts`
+- Prozedurale SVG-Hunde `src/sprite/{Tessa,Fufu}Sprite.tsx` mit
+  Idle/Walk-4-Richtungen/Bark
+- Pathfinding-Hook `src/hooks/useWalk.ts` mit A* aus `walkbox.ts`
+- Hotspot-/Walkbox-Editor `src/scene/HotspotEditor.tsx`
+  (Ctrl+H/W/O/E/S, Pflichtfeature)
+- AssetManifest mit Live-Validierung `src/scene/AssetManifest.ts` +
+  `AssetStatusOverlay.tsx`
+- NPCSprite + ItemIcon generische Wrapper mit PNG/SVG-Fallback
+- App.tsx `executeAction` ist async, wartet auf Walk-Promise zum
+  `interactionPoint` bevor die Aktion ausgeführt wird
+- Scene.tsx umgebaut: Layer-Struktur, neue Hotspot-Koordinaten auf
+  scene-bg.png (16:9) kalibriert, alte Foto-Thumbnails entfernt
+- Inventory.tsx verwendet ItemIcon mit Glyph-Fallback
 
-**V2 ist designt, noch nicht implementiert.** Der Plan steht in
-META_PROMPT.md und ~/.claude/plans/snuggly-zooming-patterson.md.
+**Was vom Plan offen ist (Phase 2-5):**
+- Phase 2: User generiert die echten KI-Assets nach ASSET_PROMPTS.md
+  Priorität A (Minimal-Set: scene-bg + 5 NPCs + 2 Props)
+- Phase 3: Hotspots/Walkbox am neuen Bild per HotspotEditor feintunen,
+  NPC-Spawn-Walks animieren
+- Phase 4: Polish (NPC-Sprite-Sheets, Tor-Animation, Atmosphäre)
+- Phase 5: Single-HTML-Build & Deploy
 
-ChatGPT hat Cross-Feedback gegeben (siehe META_PROMPT.md §15) und
-Architektur-Punkte verschärft: LevelDefinition-Schema, Occluder-Layer,
-AssetManifest, Dev-Editor als Pflichtfeature, normalisierte Prozent-
-Koordinaten, Gate als veränderbares Objekt, NPC mit mindestens 2-4
-Animationsframes statt Slide-Animation.
+ChatGPT hat Cross-Feedback gegeben (siehe META_PROMPT.md §15 und
+`~/.claude/plans/falls-mit-parkplatz-das-tender-curry.md` Architektur-
+Entscheidungen 1-10) — alle Punkte sind in Phase 1 implementiert oder
+explizit als Phase-4-nice-to-have deklariert.
 
 ---
 
@@ -63,52 +76,53 @@ Animationsframes statt Slide-Animation.
 (Dieser Abschnitt ist die „Spur" der letzten Iteration, damit ein neuer
 Chat weiß was schon angefasst wurde.)
 
-- Inventar-Namen auf Vollnamen umgestellt (keine Abkürzungen mehr im
-  `gameData.ts`)
-- META_PROMPT.md um §15 „ChatGPT-Schärfungen" erweitert
-- Foundation-Module skizziert in `src/types.ts` und `src/walkbox.ts`
-  (Schema + Mathematik, noch keine Anbindung an Komponenten)
-- Plan-File mit Phase-1-Scope und offenen Punkten geupdatet
-
-Nichts davon hat das laufende V1 kaputt gemacht — Build und Dev-Server
-laufen weiter.
+- Plan `~/.claude/plans/falls-mit-parkplatz-das-tender-curry.md`
+  geschrieben (Phase-1-Architektur mit ChatGPT-Punkten 1-10 abgehandelt)
+- 12 neue Files für Phase 1 angelegt, 4 bestehende erweitert
+- `scene-bg.png` (1920×1080) wurde vom User generiert und liegt unter
+  `src/assets/`
+- `ASSET_PROMPTS.md` umstrukturiert: Priorität A (Minimal-Set, ~8 Assets)
+  vor Priorität B (kann komplett entfallen)
+- `npm run typecheck` und `npm run build` laufen sauber
 
 ---
 
 ## 5. Was als nächstes zu tun ist
 
-**Phase 1 (Engine + Architektur, asset-unabhängig):**
+**Phase 2 (User-Aufgabe — Assets generieren, Priorität A):**
 
-1. `src/levels/parkplatz/{level,assets,hotspots,events,quest}.ts` anlegen
-   und `SceneDefinition`-Schema aus types.ts befüllen mit dem aktuellen
-   Inhalt aus `gameData.ts` (Hotspots, Events, Quest-Steps)
-2. `src/sprite/TessaSprite.tsx` und `FufuSprite.tsx` — prozedurale SVG-
-   Hunde mit Idle / Walk(4 Richtungen) / Bark
-3. `src/hooks/useWalk.ts` — Walk-to-Target mit A* aus walkbox.ts
-4. `src/scene/HotspotEditor.tsx` — Strg+H / Strg+E / Strg+S Dev-Modus
-   (Pflichtfeature laut ChatGPT-Feedback)
-5. `src/scene/AssetManifest.ts` — Validierung welche Assets fehlen
-6. `App.tsx` `executeAction` so refaktorieren, dass auf Walk-Promise
-   gewartet wird
-7. `Scene.tsx` umbauen auf neue Layer-Struktur (Background, NPCs,
-   Occluder-Foreground, Hotspots, Dogs)
+In dieser Reihenfolge nach `src/assets/` ablegen:
+1. ✅ `scene-bg.png` (1920×1080, schon da)
+2. `npc-passant.png`
+3. `npc-seniorin.png`
+4. `npc-dackel.png`
+5. `npc-taube.png`
+6. `npc-roechelieu.png`
+7. `prop-knochen.png`
+8. `prop-kaffeebecher-dropped.png`
 
-**Phase 2 (User-Aufgabe, parallel):**
+Prompts: siehe `ASSET_PROMPTS.md`. Restliche Assets sind Priorität B und
+können komplett entfallen.
 
-Der User generiert mit den Prompts aus META_PROMPT.md §4.1-4.20 die
-Bilder:
-- `src/assets/scene-bg.png` (1920×1200, leer von Charakteren)
-- `src/assets/scene-foreground-occlusion.png` (RGBA, nur Vordergrund-
-  Maske über Pfeiler/Tor/Geländer/Bank — Rest transparent)
-- 10 NPC-PNGs (`npc-*.png`, 256×256, RGBA)
-- 9 Item-Icons (`item-*.png`, 128×128, RGBA)
-- 1 Prop-Bild (`prop-knochen.png`)
+**Phase 3 (Integration — wenn Assets da):**
+- HotspotEditor (Ctrl+H im Dev) zum Feintunen der Hotspot-Koordinaten
+  auf dem neuen scene-bg.png nutzen, Ctrl+S exportiert ins Clipboard,
+  Snippet zurück in `src/levels/parkplatz/hotspots.ts` paste
+- NPC-Walk-Animation: aktuell stehen NPCs statisch am pauseAt. In Phase 3
+  CSS-Transitions vom spawnPoint zum pauseAt einbauen
+- Inventory-Icons: wenn item-*.png-Files generiert wurden, automatisch
+  via AssetManifest geladen — sonst SVG-Glyph-Fallback
 
-Zusätzlich erwogen (ChatGPT-Feedback): `gate-left.png` / `gate-right.png`
-als animierbare Torflügel.
+**Phase 4 (Polish):**
+- NPC-Sprite-Sheets (4 Frames Walk)
+- Tessa/Fufu PNG-Sprites (statt prozedural)
+- Tor-Animation (gate-left/right rotieren bei Röchelieu-Spawn)
+- Foreground-Occlusion-PNG-Overlay (zusätzlich zu Polygon-Occluder)
+- Atmosphäre (Wind, Vögel, Pfütze-Reflex)
 
-**Phase 3-5:** Asset-Integration, Atmosphäre, Build, Deploy. Details in
-META_PROMPT.md §12.
+**Phase 5:** Single-HTML-Build & Deploy.
+
+Vollständiger Plan: `~/.claude/plans/falls-mit-parkplatz-das-tender-curry.md`.
 
 ---
 
