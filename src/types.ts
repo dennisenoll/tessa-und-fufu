@@ -248,6 +248,13 @@ export interface PropDefinition {
   baselineY?: number;
 }
 
+export interface NPCCompanionDefinition {
+  spriteAsset: string;
+  offset: Point;
+  defaultScale?: number;
+  flipped?: boolean;
+}
+
 export interface NPCEventDefinition {
   id: string;
   spriteAsset: string;
@@ -262,6 +269,7 @@ export interface NPCEventDefinition {
   weight?: number;
   availableIf?: string;
   onComplete?: string;
+  companions?: NPCCompanionDefinition[];
 }
 
 export interface SceneExitDefinition {

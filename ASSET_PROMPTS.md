@@ -55,6 +55,8 @@ Stilanker auf einen Blick im Kopf hast:
 - Transparent background (alpha channel), no scenery, no ground line,
   no trees, no sky in character/object sprites
 - Bottom of figure/object touches the bottom canvas edge (ground anchor)
+- **Figur füllt 80-90% der Canvas-Höhe** — kein transparenter Padding
+  rundherum, sonst wirkt der NPC im Spiel deutlich zu klein
 - No text, no UI elements, no watermarks, no logos, no signatures
 - Strict side profile facing right for all character NPCs (we mirror in code
   for left-walking); pigeon is allowed three-quarter for the eye

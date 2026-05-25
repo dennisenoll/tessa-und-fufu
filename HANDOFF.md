@@ -40,85 +40,105 @@ Git-Branch: `main`. Repository ist lokal, noch nicht zu GitHub gepusht.
 **V1 ist fertig und läuft.** Komplett spielbare Quest, 24 Bell-Duelle, alle
 Easter Eggs, WebAudio-Chiptune. Single-HTML-Build funktioniert.
 
-**V2 Phase 1 ist umgesetzt** (Engine-Foundation, asset-unabhängig). Konkret:
-- Neues Level-Schema `src/levels/parkplatz/{level,assets,hotspots,events,quest}.ts`
-- Prozedurale SVG-Hunde `src/sprite/{Tessa,Fufu}Sprite.tsx` mit
-  Idle/Walk-4-Richtungen/Bark
-- Pathfinding-Hook `src/hooks/useWalk.ts` mit A* aus `walkbox.ts`
-- Hotspot-/Walkbox-Editor `src/scene/HotspotEditor.tsx`
-  (Ctrl+H/W/O/E/S, Pflichtfeature)
-- AssetManifest mit Live-Validierung `src/scene/AssetManifest.ts` +
-  `AssetStatusOverlay.tsx`
-- NPCSprite + ItemIcon generische Wrapper mit PNG/SVG-Fallback
-- App.tsx `executeAction` ist async, wartet auf Walk-Promise zum
-  `interactionPoint` bevor die Aktion ausgeführt wird
-- Scene.tsx umgebaut: Layer-Struktur, neue Hotspot-Koordinaten auf
-  scene-bg.png (16:9) kalibriert, alte Foto-Thumbnails entfernt
-- Inventory.tsx verwendet ItemIcon mit Glyph-Fallback
+**V2 Phasen 1, 1.5, 1.6, 1.7 und 1.8 sind umgesetzt** — Spiel ist
+durchspielbar von Stage 0 bis Stage 4. Aktueller Stand:
 
-**Was vom Plan offen ist (Phase 2-5):**
-- Phase 2: User generiert die echten KI-Assets nach ASSET_PROMPTS.md
-  Priorität A (Minimal-Set: scene-bg + 5 NPCs + 2 Props)
-- Phase 3: Hotspots/Walkbox am neuen Bild per HotspotEditor feintunen,
-  NPC-Spawn-Walks animieren
-- Phase 4: Polish (NPC-Sprite-Sheets, Tor-Animation, Atmosphäre)
-- Phase 5: Single-HTML-Build & Deploy
+- Engine-Foundation komplett: Level-Schema (`src/levels/parkplatz/*`),
+  prozedurale SVG-Hunde, A*-Pathfinding (`useWalk`), HotspotEditor
+  (Ctrl+Shift+H/W/O/E/S), AssetManifest mit Live-Validierung
+- Story-Premise „Tor öffnen → Park → Knochen holen" implementiert;
+  Quest-Hints sind narrativ verkettet und führend statt SCUMM-vage
+- Item-Namen philosophisch konsistent (Tessas FLAUSCHE-Fell, Sokratische
+  Socke, Sokratischer Stockphilosoph, Kaffeebecher der Erleuchtung)
+- Dynamische Hint-Texte für Info-Tafel, Schild und Tor je nach
+  Quest-Stage
+- Hund-zu-Hund-Interaktion mit Achievements „Symbiose der
+  Persönlichkeiten" und „Gegenseitiges Vertrauen"
+- „Gehe zu" via Click auf leeren Hintergrund (mit Walkbox-Bypass im
+  Editor-Modus)
+- Multi-NPC-Companion-System (Seniorin + Dackel zusammen)
+- NPC-Größen-Skalierung: Menschen `defaultScale: 1.8`, Tiere 1.0,
+  Röchelieu 1.2
+- Jogger + Postbote haben jetzt `pauseAt` → sichtbar
+- Röchelieu-Position synchronisiert mit Hotspot-Klickbox; ID-Mismatch
+  (`roechelieu-arrives` vs `röchelieu-arrives`) gefixt → Boss erscheint
+  jetzt nach Stage-3-Trigger
+- KI-Assets vom User: `scene-bg.png`, 11 NPCs, 3 Props, 9 Item-Icons,
+  `fx-flauschwiese.png`, Occlusion-Maske, **NEU:** `tessa-portrait.png`
+  und `fufu-portrait.png` (noch nicht in UI integriert)
+- CSS-Fix: scene füllt den Container mit `background-size: 100% 100%`
+  statt cover (kein Crop, leichte Streckung wenn Container ≠ 16:9)
 
-ChatGPT hat Cross-Feedback gegeben (siehe META_PROMPT.md §15 und
-`~/.claude/plans/falls-mit-parkplatz-das-tender-curry.md` Architektur-
-Entscheidungen 1-10) — alle Punkte sind in Phase 1 implementiert oder
-explizit als Phase-4-nice-to-have deklariert.
+**Was vom Plan offen ist:**
+- **Phase 1.9** (nächste Iteration, vom User-Playtest gesammelt — siehe
+  §5 unten und Plan-File für Details)
+- **Phase 4** (Polish): NPC-Sprite-Sheets (4-Frame Walk), Tessa/Fufu
+  PNG-Sprites, **Tor-Öffnungs-Animation** (`gate-left.png` +
+  `gate-right.png` — Assets noch nicht generiert, war so geplant),
+  PNG-Foreground-Occlusion, Atmosphäre (Wind, Vögel, Pfütze-Reflex)
+- **Phase 5**: Single-HTML-Build & Deploy
 
 ---
 
 ## 4. Was im aktuellen Chat noch passiert ist
 
-(Dieser Abschnitt ist die „Spur" der letzten Iteration, damit ein neuer
-Chat weiß was schon angefasst wurde.)
+(„Spur" der letzten Iteration für den neuen Chat.)
 
-- Plan `~/.claude/plans/falls-mit-parkplatz-das-tender-curry.md`
-  geschrieben (Phase-1-Architektur mit ChatGPT-Punkten 1-10 abgehandelt)
-- 12 neue Files für Phase 1 angelegt, 4 bestehende erweitert
-- `scene-bg.png` (1920×1080) wurde vom User generiert und liegt unter
-  `src/assets/`
-- `ASSET_PROMPTS.md` umstrukturiert: Priorität A (Minimal-Set, ~8 Assets)
-  vor Priorität B (kann komplett entfallen)
-- `npm run typecheck` und `npm run build` laufen sauber
+- **Phase 1.7 — Quest-Rework:** Story-Premise „Tor öffnen", Item-
+  Umbenennungen, dynamische Schilder-/Tafel-Texte, `gateOpen`-Flag,
+  Knochen-Hotspot hinter Tor verschoben, 3 statt 4 Sub-Quests in
+  Stage 2.
+- **Phase 1.8 — Playtest-Bundle:** NPC-Größen-Skalierung für Menschen,
+  Jogger+Postbote pauseAt, Multi-NPC-Companion-Schema (Dackel beim
+  Seniorin-Event), Röchelieu-Position auf Hotspot abgestimmt, Combine-
+  Fehlertext verbessert, Asset-Größen-Commitment in ASSET_PROMPTS.md.
+- **Röchelieu ID-Hotfix:** `events.ts` und `quest.ts` benutzten
+  `roechelieu-arrives` (oe) statt `röchelieu-arrives` (ö, Konvention im
+  Rest des Codes). Wurde im Lookup nicht gefunden → Boss erschien
+  nie sichtbar. Gefixt.
+- **CSS-Fix für scene-bg:** zwei Iterationen — aspect-ratio-Versuch hat
+  scene auf 0 kollabieren lassen (kein Bild sichtbar), zurück auf
+  `width/height: 100%` + `background-size: 100% 100%`. Tradeoff: leichte
+  Streckung wenn Container ≠ 16:9, dafür kein Crop und Hotspots passen.
+- `npm run typecheck` und `npm run build` laufen sauber.
+- Spiel ist von Anfang bis Stage 4 durchspielbar.
 
 ---
 
 ## 5. Was als nächstes zu tun ist
 
-**Phase 2 (User-Aufgabe — Assets generieren, Priorität A):**
+**Phase 1.9 — Playtest-Bundle 2** (User-Beobachtungen aus laufendem
+Spieltest, alle Details mit Fix-Optionen im Plan-File
+`~/.claude/plans/falls-mit-parkplatz-das-tender-curry.md` Sektion
+„Phase 1.9 (offen)"):
 
-In dieser Reihenfolge nach `src/assets/` ablegen:
-1. ✅ `scene-bg.png` (1920×1080, schon da)
-2. `npc-passant.png`
-3. `npc-seniorin.png`
-4. `npc-dackel.png`
-5. `npc-taube.png`
-6. `npc-roechelieu.png`
-7. `prop-knochen.png`
-8. `prop-kaffeebecher-dropped.png`
+1. **Tor öffnet sich visuell nicht** — Phase-4-Asset (gate-left/right)
+   noch nicht generiert. Workaround: knochen-prop mit CSS-Glow/Pulse
+   sichtbarer machen, oder Tor-Hotspot visuell hervorheben.
+2. **Achievement „Gegenseitiges Vertrauen" als Gating für Würde-Duell**
+   — User-Wunsch: beide Hunde müssen erst gegenseitig geschnüffelt haben
+   bevor Bell-Duell gegen fremden Hund startet.
+3. **Röchelieu-Boss: beide Hunde gegen ihn, härtere Pairs** — Multi-Dog-
+   Boss-Variante mit 6 Würde-Punkten und schwierigeren Pair-Pool.
+4. **Dackel + Seniorin nicht visuell synchron** — Companion-Offset
+   feinjustieren ODER `npc-seniorin.png` neu generieren mit Dackel
+   im Bild.
+5. **Portrait-PNGs (Tessa/Fufu) + UI-Rebalancing** — User hat
+   `tessa-portrait.png`/`fufu-portrait.png` hinterlegt. UI muss
+   angepasst werden: Verb-Bar kompakter, Portrait-Bereich prominenter
+   (z.B. 64×64 → 120×120), AssetManifest-Slot für Portraits.
+6. **NPC-Pfützen-Overlap** — `passant-becher`, `labrador`, `anderer-hund`,
+   `taube` überlappen mit Pfütze-Hotspot. pauseAt-x auf >45 schieben.
 
-Prompts: siehe `ASSET_PROMPTS.md`. Restliche Assets sind Priorität B und
-können komplett entfallen.
-
-**Phase 3 (Integration — wenn Assets da):**
-- HotspotEditor (Ctrl+H im Dev) zum Feintunen der Hotspot-Koordinaten
-  auf dem neuen scene-bg.png nutzen, Ctrl+S exportiert ins Clipboard,
-  Snippet zurück in `src/levels/parkplatz/hotspots.ts` paste
-- NPC-Walk-Animation: aktuell stehen NPCs statisch am pauseAt. In Phase 3
-  CSS-Transitions vom spawnPoint zum pauseAt einbauen
-- Inventory-Icons: wenn item-*.png-Files generiert wurden, automatisch
-  via AssetManifest geladen — sonst SVG-Glyph-Fallback
-
-**Phase 4 (Polish):**
+**Phase 4 (Polish, später):**
 - NPC-Sprite-Sheets (4 Frames Walk)
 - Tessa/Fufu PNG-Sprites (statt prozedural)
-- Tor-Animation (gate-left/right rotieren bei Röchelieu-Spawn)
+- Tor-Animation: `gate-left.png` + `gate-right.png` rotieren bei
+  Röchelieu-Spawn — Assets noch nicht generiert, war so geplant
 - Foreground-Occlusion-PNG-Overlay (zusätzlich zu Polygon-Occluder)
 - Atmosphäre (Wind, Vögel, Pfütze-Reflex)
+- NPC-Walk-Animation: aktuell stehen NPCs statisch am pauseAt — Phase 3
+  könnte CSS-Transitions spawnPoint → pauseAt → exitPoint einbauen
 
 **Phase 5:** Single-HTML-Build & Deploy.
 

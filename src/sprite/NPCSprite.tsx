@@ -1,8 +1,8 @@
-import { DepthAnchors, NPCEventDefinition, Point, SpriteSpec } from '../types';
+import { DepthAnchors, Point, SpriteSpec } from '../types';
 import { depthScale } from '../walkbox';
 
 interface Props {
-  event: NPCEventDefinition;
+  id: string;
   url: string | null;
   spec?: SpriteSpec;
   position: Point;
@@ -13,7 +13,7 @@ interface Props {
 }
 
 export function NPCSprite({
-  event,
+  id,
   url,
   spec,
   position,
@@ -23,7 +23,7 @@ export function NPCSprite({
   fallbackLabel,
 }: Props) {
   const scale = depthScale(position.y, depth) * (spec?.defaultScale ?? 1);
-  const label = fallbackLabel ?? event.id.replace(/-/g, ' ').toUpperCase();
+  const label = fallbackLabel ?? id.replace(/-/g, ' ').toUpperCase();
   const flipStyle = flipped ? 'scaleX(-1)' : '';
   return (
     <div

@@ -108,15 +108,37 @@ export function Scene({
       })}
 
       {activeNpc && (
-        <NPCSprite
-          event={activeNpc.def}
-          url={getAssetUrl(status, activeNpc.def.spriteAsset)}
-          spec={activeNpc.def.spriteAsset ? findSpec(activeNpc.def.spriteAsset, status) : undefined}
-          position={activeNpc.position}
-          depth={parkplatzLevel.depth}
-          speech={activeNpc.speech}
-          flipped={activeNpc.flipped}
-        />
+        <>
+          <NPCSprite
+            id={activeNpc.def.id}
+            url={getAssetUrl(status, activeNpc.def.spriteAsset)}
+            spec={findSpec(activeNpc.def.spriteAsset, status)}
+            position={activeNpc.position}
+            depth={parkplatzLevel.depth}
+            speech={activeNpc.speech}
+            flipped={activeNpc.flipped}
+          />
+          {activeNpc.def.companions?.map((comp, i) => {
+            const compSpec = findSpec(comp.spriteAsset, status);
+            const effectiveSpec = compSpec
+              ? { ...compSpec, defaultScale: comp.defaultScale ?? compSpec.defaultScale }
+              : undefined;
+            return (
+              <NPCSprite
+                key={`comp-${i}-${comp.spriteAsset}`}
+                id={comp.spriteAsset}
+                url={getAssetUrl(status, comp.spriteAsset)}
+                spec={effectiveSpec}
+                position={{
+                  x: activeNpc.position.x + comp.offset.x,
+                  y: activeNpc.position.y + comp.offset.y,
+                }}
+                depth={parkplatzLevel.depth}
+                flipped={comp.flipped ?? activeNpc.flipped}
+              />
+            );
+          })}
+        </>
       )}
 
       {dogsSorted.map((dog) => {

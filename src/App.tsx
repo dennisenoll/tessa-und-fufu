@@ -239,7 +239,8 @@ export function App() {
         if (verb === 'combine' && kind !== 'item') {
           setState((s) => ({
             ...s,
-            narration: 'Auch das zweite Stück gehört ins Inventar.',
+            narration:
+              'Beim Kombinieren ist auch das zweite Stück ein Inventar-Ding. Für Welt-Objekte versuch lieber „Benutze".',
             narrationSpeaker: 'narrator',
           }));
           return;

@@ -20,7 +20,7 @@ export const parkplatzQuestHooks: QuestHookDefinition[] = [
     trigger: 'flag',
     flagName: 'passantTalkedRight && taubeDistracted && normalDuelWon && stockSockeCombined',
     onFire: 'spawn-npc',
-    params: { eventId: 'roechelieu-arrives' },
+    params: { eventId: 'röchelieu-arrives' },
   },
   {
     id: 'knochen-reveal',
