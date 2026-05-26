@@ -59,6 +59,13 @@ export function Scene({
     });
   }, [state]);
 
+  const visibleProps = useMemo(() => {
+    return parkplatzLevel.props.filter((p) => {
+      if (!p.visibleIf) return true;
+      return evaluateVisibility(p.visibleIf, state);
+    });
+  }, [state]);
+
   const dogsSorted = [
     { id: 'tessa' as const, y: tessaWalk.position.y, render: () => (
       <TessaSprite state={tessaWalk.animState} scale={tessaScale} />
@@ -84,6 +91,67 @@ export function Scene({
       }}
     >
       <div className="scene-overlay" />
+
+      {state.gateOpen && (
+        <div
+          className="gate-open-glow"
+          style={{
+            position: 'absolute',
+            left: '43%',
+            top: '23%',
+            width: '18.3%',
+            height: '30%',
+            pointerEvents: 'none',
+            zIndex: 1,
+          }}
+        />
+      )}
+
+      {visibleProps.map((prop) => {
+        const url = getAssetUrl(status, prop.asset);
+        const spec = findSpec(prop.asset, status);
+        const baseScale = depthScale(prop.position.y, parkplatzLevel.depth);
+        const propScale = baseScale * (spec?.defaultScale ?? 1);
+        const translateY = prop.anchor === 'bottom' ? '-100%' : '-50%';
+        return (
+          <div
+            key={prop.id}
+            className={`scene-prop prop-${prop.id}`}
+            style={{
+              position: 'absolute',
+              left: `${prop.position.x}%`,
+              top: `${prop.position.y}%`,
+              transform: `translate(-50%, ${translateY}) scale(${propScale})`,
+              transformOrigin: '50% 100%',
+              zIndex: Math.round(prop.position.y * 10),
+              pointerEvents: 'none',
+            }}
+          >
+            {url ? (
+              <img
+                src={url}
+                alt={prop.id}
+                style={{
+                  display: 'block',
+                  width: 128,
+                  height: 128,
+                  imageRendering: 'pixelated',
+                }}
+              />
+            ) : (
+              <div
+                style={{
+                  width: 64,
+                  height: 64,
+                  background: '#d2b04a',
+                  border: '2px solid #fff',
+                  borderRadius: '50%',
+                }}
+              />
+            )}
+          </div>
+        );
+      })}
 
       {visibleHotspots.map((h) => {
         if (!h.rect) return null;
@@ -117,6 +185,21 @@ export function Scene({
             depth={parkplatzLevel.depth}
             speech={activeNpc.speech}
             flipped={activeNpc.flipped}
+            floatFrom={activeNpc.def.float ? activeNpc.def.spawnPoint : undefined}
+            floatTo={activeNpc.def.float ? activeNpc.def.exitPoint : undefined}
+            floatDurationMs={
+              activeNpc.def.float ? activeNpc.def.floatDurationMs : undefined
+            }
+            onPick={
+              activeNpc.def.float
+                ? () => onHotspotClick(activeNpc.def.id, 'hotspot')
+                : undefined
+            }
+            onHover={
+              activeNpc.def.float
+                ? (over) => onHotspotHover(over ? activeNpc.def.id : null)
+                : undefined
+            }
           />
           {activeNpc.def.companions?.map((comp, i) => {
             const compSpec = findSpec(comp.spriteAsset, status);

@@ -19,6 +19,7 @@ export const VERB_LABELS: Record<Verb, string> = {
   combine: 'Kombiniere',
   gaze: 'Majestätisch Blicken',
   judge: 'Urteilen',
+  pee: 'Pinkeln',
 };
 
 export const VERB_ORDER: Verb[] = [
@@ -31,6 +32,7 @@ export const VERB_ORDER: Verb[] = [
   'combine',
   'gaze',
   'judge',
+  'pee',
 ];
 
 export const ITEMS: Record<string, InventoryItem> = {
@@ -126,6 +128,7 @@ export const HOTSPOTS: Hotspot[] = [
     bark: 'Die Wiese rauscht. Vielleicht zustimmend. Schwer zu sagen.',
     gaze: 'Tessa blickt majestätisch. Die Wiese fühlt sich kurz wertgeschätzt.',
     judge: 'Fufu urteilt: zu grün. Zu ehrlich. Zu sehr Wiese.',
+    pee: 'Du markierst die Wiese. Die Wiese ist diskret und gibt nichts weiter — außer an die nächsten drei Hunde.',
   },
   {
     id: 'bank',
@@ -138,6 +141,7 @@ export const HOTSPOTS: Hotspot[] = [
     sniff: 'Hier saß jemand mit Käsebrötchen und ungelösten Problemen.',
     bark: 'Die Bank antwortet mit der Würde des Unbewegten.',
     judge: 'Fufu urteilt: stabil. Untätig. Vorbildlich.',
+    pee: 'Du pinkelst gegen ein Bein der Bank. Die Bank weiß jetzt mehr von dir, als ihr beiden lieb ist.',
   },
   {
     id: 'müll',
@@ -149,6 +153,7 @@ export const HOTSPOTS: Hotspot[] = [
     look: 'Ein Tempel der verbotenen Aromen.',
     sniff: 'Du siehst kurz den Quellcode des Universums.',
     bark: 'Der Mülleimer brummt zurück. Bauchig. Beleidigt.',
+    pee: 'Du pinkelst gegen den Mülleimer. Tempel und Pinkler werden eins. Niemand fotografiert.',
   },
   {
     id: 'tor',
@@ -160,6 +165,7 @@ export const HOTSPOTS: Hotspot[] = [
     look: 'Schmiedeeisen. Ornament. Grenze. Symbol. Heute geschlossen.',
     bark: 'Das Tor bellt nicht zurück. Vorerst.',
     sniff: 'Es riecht nach Park, Geschichte und einer leisen Drohung.',
+    pee: 'Du pinkelst gegen das Tor. Es bleibt geschlossen, aber jetzt mit Botschaft.',
   },
   {
     id: 'pfeiler',
@@ -171,6 +177,7 @@ export const HOTSPOTS: Hotspot[] = [
     look: 'Ein Sandsteinpfeiler. Älter als jeder anwesende Hund. Wahrscheinlich auch klüger.',
     bark: 'Der Pfeiler ignoriert dich mit der Geduld eines Jahrhunderts.',
     sniff: 'Drei Generationen Hund haben hier ihren Standpunkt hinterlassen.',
+    pee: 'Du reihst dich ein in die Generationen, die hier ihren Standpunkt hinterlassen haben. Der Pfeiler hat schon mehr gesehen.',
   },
   {
     id: 'pfeiler-rechts',
@@ -182,6 +189,7 @@ export const HOTSPOTS: Hotspot[] = [
     look: 'Der Zwilling des linken Pfeilers. Trägt dieselbe Würde in spiegelverkehrt.',
     bark: 'Der rechte Pfeiler antwortet exakt so präzise nicht wie der linke.',
     sniff: 'Andere Hunde, andere Geschichten. Selbes Steinmehl im Hintergrund.',
+    pee: 'Du markierst auch den rechten. Symmetrie ist ein Grundwert.',
   },
   {
     id: 'tafel',
@@ -192,6 +200,7 @@ export const HOTSPOTS: Hotspot[] = [
     h: 11,
     look: 'Eine Info-Tafel mit verblasster Schrift. Sinngemäß: alles erlaubt, wenn niemand zusieht.',
     sniff: 'Sie riecht nach Papier, Klebstoff und kommunalem Pflichtgefühl.',
+    pee: 'Auf eine Info-Tafel pinkeln ist ein hermeneutischer Akt. Der Text wird damit Teil eines neuen Texts.',
   },
   {
     id: 'haus',
@@ -202,6 +211,7 @@ export const HOTSPOTS: Hotspot[] = [
     h: 52,
     look: 'Ein gelbes Häuschen mit grünen Fensterläden. Es wirkt, als hätte es alles gesehen und nichts weitererzählt.',
     bark: 'Aus dem Häuschen bellt nichts zurück. Verdächtig.',
+    pee: 'Du pinkelst gegen das Häuschen. Es schweigt weiter, aber jetzt mit Notiz.',
   },
   {
     id: 'treppe',
@@ -213,6 +223,7 @@ export const HOTSPOTS: Hotspot[] = [
     look: 'Eine Treppe mit Geländer. Hochgehen wäre eine Möglichkeit. Unten bleiben auch.',
     sniff: 'Hier wurden Schuhe getragen, die müde waren, bevor sie ankamen.',
     bark: 'Die Treppe bleibt Stufe für Stufe Treppe.',
+    pee: 'Du pinkelst auf die unterste Stufe. Schwerkraft erledigt den Rest. Sehr ökonomisch.',
   },
   {
     id: 'laterne',
@@ -223,6 +234,7 @@ export const HOTSPOTS: Hotspot[] = [
     h: 38,
     look: 'Eine Laterne. Nachts erhellt sie das, was tagsüber niemand sehen wollte.',
     bark: 'Die Laterne summt höflich, sagt aber nichts.',
+    pee: 'Du pinkelst gegen die Laterne. Klassiker. Sehr Bilderbuch. Du fühlst dich kurz wie ein Symbol.',
   },
   {
     id: 'pfütze',
@@ -239,6 +251,7 @@ export const HOTSPOTS: Hotspot[] = [
       'Die Pfütze flüstert: Auch das Festhalten ist nur eine Form des Trinkens.',
     ],
     bark: 'Die Pfütze antwortet in Wellenringen. Sehr poetisch.',
+    pee: 'Du pinkelst in die Pfütze. Die Pfütze wird etwas mehr Pfütze. Sie nimmt es würdevoll entgegen.',
   },
   {
     id: 'fahrradstaender',
@@ -250,6 +263,7 @@ export const HOTSPOTS: Hotspot[] = [
     look: 'Ein leerer Fahrradständer. Räder kommen, Räder gehen, der Ständer bleibt.',
     sniff: 'Nach Metall, Regen und der Resignation eines verlorenen Rades.',
     bark: 'Echo bellt zurück. Du bist nicht allein. Oder doch. Schwer zu sagen.',
+    pee: 'Du pinkelst gegen den Fahrradständer. Genau dafür wurde er aus deiner Sicht erfunden.',
   },
   {
     id: 'schild',
@@ -261,6 +275,7 @@ export const HOTSPOTS: Hotspot[] = [
     look: 'Hier steht: "Hunde dürfen hier nur philosophisch bellen."',
     sniff: 'Es riecht nach Tinte, Witterung und gemeintem Ernst.',
     bark: 'Du bellst kurz im Modus Spätstoa. Das Schild nickt.',
+    pee: 'Du pinkelst auf das Schild. „Hunde dürfen hier nur philosophisch..." Du beendest den Satz auf deine Weise.',
   },
 ];
 
@@ -276,6 +291,7 @@ export const DYNAMIC_HOTSPOTS: Record<string, Hotspot> = {
     talk: '__open_passant_dialog__',
     bark: 'Der Passant nickt höflich, als sei das eine Sprache, die er versteht.',
     sniff: 'Hafer-Latte, Bürostuhl, ungeklärte Verwandtschaft.',
+    pee: 'Du markierst das Hosenbein des Passanten. Er bemerkt es nicht. Es passt zu seinem Tag.',
   },
   taube: {
     id: 'taube',
@@ -284,11 +300,12 @@ export const DYNAMIC_HOTSPOTS: Record<string, Hotspot> = {
     y: 78,
     w: 7,
     h: 9,
-    look: 'Die Taube blinzelt nicht. Sie weiß zu viel.',
+    look: 'Die Taube blinzelt nicht. Sie hockt mitten auf dem Weg, als hätte sie ihn versprochen zu bewachen.',
     talk: 'Die Taube blinzelt nicht. Sie weiß zu viel.',
     bark: 'Die Taube weicht exakt null Zentimeter zurück.',
     sniff: 'Sie riecht nach Brötchenresten und stiller Überlegenheit.',
     judge: 'Fufu urteilt: hat Recht. Vermutlich in allem.',
+    pee: 'Du pinkelst in Richtung Taube. Sie blinzelt zum ersten Mal. Aus Mitleid.',
   },
   'anderer-hund': {
     id: 'anderer-hund',
@@ -301,6 +318,7 @@ export const DYNAMIC_HOTSPOTS: Record<string, Hotspot> = {
     bark: 'Der fremde Hund hebt das Kinn. Es geht los.',
     sniff: 'Trockenfutter, Mineralwasser, Selbstbild.',
     judge: 'Fufu urteilt: solide Provokation. Nicht ganz erstklassig.',
+    pee: 'Du pinkelst neben den fremden Hund. Diplomatie der höchsten Klasse. Er ist sprachlos.',
   },
   dackel: {
     id: 'dackel',
@@ -312,6 +330,7 @@ export const DYNAMIC_HOTSPOTS: Record<string, Hotspot> = {
     look: 'Ein Dackel, lang wie ein Argument.',
     bark: 'Der Dackel knurrt. Er kennt das Spiel.',
     sniff: 'Erdgeruch, Wurst, alte Beleidigung.',
+    pee: 'Du pinkelst respektvoll neben den Dackel. Er knurrt anerkennend. Profis erkennen Profis.',
   },
   röchelieu: {
     id: 'röchelieu',
@@ -324,6 +343,67 @@ export const DYNAMIC_HOTSPOTS: Record<string, Hotspot> = {
     talk: 'Khrrr... Sprecht nicht. Bellt. Wenn ihr es noch könnt.',
     bark: 'Röchelieu hebt eine Augenbraue. Das Duell beginnt.',
     sniff: 'Veilchenpastillen, Stoßgebete, alte Familienwappen.',
+    pee: 'Khrrr... „Banal." Röchelieu blickt nicht einmal hin. Das Duell beginnt trotzdem.',
+  },
+  jogger: {
+    id: 'jogger',
+    name: 'Jogger',
+    x: 50,
+    y: 80,
+    w: 8,
+    h: 18,
+    look: 'Ein Jogger in rot. Schwer atmend. Schaut nirgendwo hin außer nach vorn.',
+    bark: 'Der Jogger beschleunigt minimal. Vielleicht aus Höflichkeit.',
+    sniff: 'Schweiß, Funktionswäsche, Selbstdisziplin.',
+    pee: 'Du markierst die Strecke. Der Jogger merkt es nicht. Er hat einen Pulsmesser.',
+  },
+  fahrradfahrer: {
+    id: 'fahrradfahrer',
+    name: 'Fahrradfahrer',
+    x: 50,
+    y: 80,
+    w: 10,
+    h: 16,
+    look: 'Ein Fahrradfahrer. Klingelt aggressiv, fährt aber Schritttempo.',
+    bark: 'Du bellst in die Klingelfrequenz. Er klingelt zurück. Patt.',
+    sniff: 'Gummi, Ärger, ungelüftete Lycra.',
+    pee: 'Du pinkelst gegen den Reifen. Der Fahrradfahrer registriert es als Aero-Update.',
+  },
+  postbote: {
+    id: 'postbote',
+    name: 'Postbote',
+    x: 50,
+    y: 80,
+    w: 9,
+    h: 18,
+    look: 'Ein Postbote auf E-Roller. Liefert nichts. Symbolisch.',
+    bark: 'Der Postbote nickt würdevoll. Bellen gehört zu seinem Berufsalltag.',
+    sniff: 'Papierstaub, Diesel, eine ungelesene Mahnung.',
+    pee: 'Du pinkelst die berufliche Stille des Postboten an. Er nimmt es als Zustellnachweis.',
+  },
+  labrador: {
+    id: 'labrador',
+    name: 'Labrador',
+    x: 50,
+    y: 85,
+    w: 9,
+    h: 14,
+    look: 'Ein Labrador. Frisst gerade Luft. Aus Prinzip.',
+    bark: 'Der Labrador bellt höflich zurück. Es ist die rituelle Form.',
+    sniff: 'Bachlauf, Stockholz, eine entfernte Brötchentüte.',
+    pee: 'Du pinkelst neben den Labrador. Er pinkelt zurück. Gleichstand.',
+  },
+  kind: {
+    id: 'kind',
+    name: 'Kind',
+    x: 50,
+    y: 85,
+    w: 7,
+    h: 16,
+    look: 'Ein Kind. Ruft: "LÖWE!" — meint dich.',
+    bark: 'Du bellst. Das Kind ruft noch lauter: "EIN BELLENDER LÖWE!"',
+    sniff: 'Apfelschorle, Sandkasten, ein vergessenes Versprechen.',
+    pee: 'Du markierst den Schatten des Kindes. Das Kind klatscht. Es versteht alles.',
   },
   knochen: {
     id: 'knochen',
@@ -517,6 +597,11 @@ export const VERB_FAILS: Record<Verb, string[]> = {
   combine: ['Diese beiden Dinge mögen sich nicht.'],
   gaze: ['Tessa blickt majestätisch. Nichts ändert sich. Außer der Stimmung.'],
   judge: ['Fufu urteilt. Das Objekt schweigt schuldig.'],
+  pee: [
+    'Du markierst die Luft. Sie nimmt es zur Kenntnis und vergisst es sofort.',
+    'Kurzer Strahl, große Geste. Die Welt rotiert weiter.',
+    'Du pinkelst aus reiner Ordnungsliebe. Niemand dankt es.',
+  ],
 };
 
 export const NARRATOR_ONELINERS: string[] = [
@@ -682,6 +767,16 @@ export const BELL_DUEL_BOSS: BellDuelPair[] = [
       'Deine Atemwolke ist eine Trauerfeier in flüssiger Form. Wir halten Abstand.',
     difficulty: 'boss',
   },
+  // Boss 5: CMI-Hommage (Curse of Monkey Island, 1:1-Übernahme, Privatprojekt).
+  // CMI-Boss-Replik (für späteres Drei-Zeilen-Pattern, siehe Phase 6 / Plan-File
+  // ich-finde-dieses-duell-mutable-aho.md): "Du bist eine Schande für deine
+  // Gattung, so dilletiert."
+  {
+    provocation:
+      'Khrrr... Haben sich deine Eltern nach deiner Geburt sterilisiert?',
+    correctCounter: 'Zumindest hat man meine identifiziert!',
+    difficulty: 'boss',
+  },
 ];
 
 export const DUEL_VICTORY_LINES: string[] = [
@@ -729,7 +824,7 @@ export const PASSANT_DIALOG: PassantDialogOption[] = [
 
 const eventTaubeBlocking: RandomEvent = {
   id: 'taube',
-  weight: 4,
+  weight: 30,
   guaranteed: false,
   available: (s) => s.questStage >= 2 && !s.taubeDistracted,
   onTrigger: () => ({
@@ -751,7 +846,7 @@ export const RANDOM_EVENTS: RandomEvent[] = [
     weight: 3,
     available: (s) => !s.gameEnded,
     onTrigger: () => ({
-      currentRandomEvent: { id: 'jogger', startedAt: Date.now(), ttl: 8000 },
+      currentRandomEvent: { id: 'jogger', startedAt: Date.now(), ttl: 45000, hotspotId: 'jogger' },
       narration: 'Ein Jogger in rot läuft vorbei. Er ist im Modus.',
     }),
     spriteLabel: 'JOGGER',
@@ -764,7 +859,7 @@ export const RANDOM_EVENTS: RandomEvent[] = [
       currentRandomEvent: {
         id: 'seniorin-dackel',
         startedAt: Date.now(),
-        ttl: 15000,
+        ttl: 18000,
         hotspotId: 'dackel',
       },
       narration:
@@ -777,7 +872,7 @@ export const RANDOM_EVENTS: RandomEvent[] = [
     weight: 2,
     available: (s) => !s.gameEnded && s.activeDog === 'tessa',
     onTrigger: (s) => ({
-      currentRandomEvent: { id: 'kind', startedAt: Date.now(), ttl: 7000 },
+      currentRandomEvent: { id: 'kind', startedAt: Date.now(), ttl: 40000, hotspotId: 'kind' },
       narration:
         'Ein Kind ruft: "Guck mal, ein Löwe!" Tessa nimmt das Kompliment würdevoll entgegen. Flauschlevel +5.',
       fluffLevel: Math.min(100, s.fluffLevel + 5),
@@ -792,7 +887,8 @@ export const RANDOM_EVENTS: RandomEvent[] = [
       currentRandomEvent: {
         id: 'fahrradfahrer',
         startedAt: Date.now(),
-        ttl: 6000,
+        ttl: 30000,
+        hotspotId: 'fahrradfahrer',
       },
       narration:
         'Ein Fahrradfahrer klingelt aggressiv. Du bellst zurück im exakten Frequenzbereich der Klingel. Er ist verwirrt.',
@@ -807,9 +903,10 @@ export const RANDOM_EVENTS: RandomEvent[] = [
       currentRandomEvent: {
         id: 'labrador',
         startedAt: Date.now(),
-        ttl: 9000,
+        ttl: 50000,
+        hotspotId: 'labrador',
       },
-      narration: 'Ein Labrador frisst gerade Luft. Aus Prinzip.',
+      narration: 'Ein Labrador kommt von links und durchquert die Szene. Frisst gerade Luft. Aus Prinzip.',
     }),
     spriteLabel: 'LABRADOR',
   },
@@ -846,9 +943,9 @@ export const RANDOM_EVENTS: RandomEvent[] = [
   },
   {
     id: 'passant-becher',
-    weight: 99,
+    weight: 30,
     available: (s) =>
-      !s.gameEnded && s.questStage === 1 && !s.inventory.includes('becher'),
+      !s.gameEnded && s.questStage >= 1 && !s.inventory.includes('becher'),
     onTrigger: () => ({
       currentRandomEvent: {
         id: 'passant-becher',
@@ -870,7 +967,8 @@ export const RANDOM_EVENTS: RandomEvent[] = [
       currentRandomEvent: {
         id: 'postbote',
         startedAt: Date.now(),
-        ttl: 5000,
+        ttl: 35000,
+        hotspotId: 'postbote',
       },
       narration: 'Ein Postbote auf E-Roller. Er liefert nichts. Symbolisch.',
     }),
@@ -899,6 +997,10 @@ export const ACHIEVEMENT_LABELS: Record<string, string> = {
   'symbiose': 'Symbiose der Persönlichkeiten',
   'gegenseitiges-vertrauen': 'Gegenseitiges Vertrauen',
   'reflexion-meister': 'Reflexion in der Pfütze',
+  'erstes-pinkeln': 'Markiert',
+  'hydraulisch-zuverlässig': 'Hydraulisch zuverlässig',
+  'universalmarker': 'Universalmarker',
+  'pinkler-gegen-anderen-hund': 'Diplomatie der höchsten Klasse',
 };
 
 export interface DogDescription {
@@ -939,4 +1041,5 @@ export const DOG_SELF_REFUSAL: Record<string, string> = {
   take: 'Du nimmst dich nicht mit. Du bist schon da.',
   use: 'Auch das ist nicht der Weg.',
   combine: 'Kombiniere dich nicht selbst. Bleib intakt.',
+  pee: 'Auf dich selbst pinkeln ist unter eurer Würde. Knapp.',
 };

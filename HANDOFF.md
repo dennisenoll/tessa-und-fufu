@@ -40,8 +40,8 @@ Git-Branch: `main`. Repository ist lokal, noch nicht zu GitHub gepusht.
 **V1 ist fertig und läuft.** Komplett spielbare Quest, 24 Bell-Duelle, alle
 Easter Eggs, WebAudio-Chiptune. Single-HTML-Build funktioniert.
 
-**V2 Phasen 1, 1.5, 1.6, 1.7 und 1.8 sind umgesetzt** — Spiel ist
-durchspielbar von Stage 0 bis Stage 4. Aktueller Stand:
+**V2 Phasen 1, 1.5, 1.6, 1.7, 1.8 und 1.9-Teilbundle sind umgesetzt** —
+Spiel ist durchspielbar von Stage 0 bis Stage 4. Aktueller Stand:
 
 - Engine-Foundation komplett: Level-Schema (`src/levels/parkplatz/*`),
   prozedurale SVG-Hunde, A*-Pathfinding (`useWalk`), HotspotEditor
@@ -68,15 +68,66 @@ durchspielbar von Stage 0 bis Stage 4. Aktueller Stand:
   und `fufu-portrait.png` (noch nicht in UI integriert)
 - CSS-Fix: scene füllt den Container mit `background-size: 100% 100%`
   statt cover (kein Crop, leichte Streckung wenn Container ≠ 16:9)
+- **Phase 1.9 (Teilbundle, Punkte 2/5/6):**
+  - NPC-Pfützen-Overlap behoben: passant, labrador, anderer-hund, taube
+    haben jetzt pauseAt-x ≥ 50 (raus aus Pfütze x:23.7-43.6); ihre
+    Hotspot-Rects und interactAt-Punkte sind außerhalb der Pfütze
+  - Portrait-PNGs (tessa-portrait.png, fufu-portrait.png) sind in der UI
+    integriert: 88×88 statt 60×60, Portrait-Spalte breiter (Grid
+    0.9/1.1/1.3), bottom-row min-height 220, name 10pt
+  - Alte ungenutzte tessa.jpg/fufu.jpg-Imports entfernt (-333 kB Bundle)
+  - Vertrauen-Gating: „Bellen" auf den fremden Hund startet das Würde-
+    Duell jetzt nur, wenn Achievement „Gegenseitiges Vertrauen" schon
+    erspielt wurde (= beide Hunde haben einander geschnüffelt). Sonst
+    schickt der Hund euch erst zurück zum Schnüffeln. Quest-Hint und
+    Info-Tafel-Text spiegeln das.
 
 **Was vom Plan offen ist:**
-- **Phase 1.9** (nächste Iteration, vom User-Playtest gesammelt — siehe
-  §5 unten und Plan-File für Details)
+- **Phase 1.9 (Rest, Punkte 1/3/4)** — siehe §5 unten
 - **Phase 4** (Polish): NPC-Sprite-Sheets (4-Frame Walk), Tessa/Fufu
   PNG-Sprites, **Tor-Öffnungs-Animation** (`gate-left.png` +
   `gate-right.png` — Assets noch nicht generiert, war so geplant),
   PNG-Foreground-Occlusion, Atmosphäre (Wind, Vögel, Pfütze-Reflex)
-- **Phase 5**: Single-HTML-Build & Deploy
+- **Phase 5**: Single-HTML-Build & Deploy (Anmerkung: User hat
+  klargestellt, dass das Spiel **niemals öffentlich deployt** wird —
+  Single-HTML-Build bleibt also für Privat-Sharing relevant, kein
+  Hosting auf Netlify/GitHub Pages)
+- **Phase 6 (Backlog, Langzeit) — Bell-Duell V2:** Insult-Sword-Fighting-
+  Mechanik (gelerntes Konter-Vokabular pro Tier, Hybrid-Lehrmodus) +
+  Content-Schärfung aller 24 Bell-Duell-Pairs nach Pair-für-Pair-Triage
+  mit User. Vollständiger Plan inklusive Triage-Tabelle, MI-Adaptions-
+  Werkbank und Boss-5-CMI-Übernahme:
+  `~/.claude/plans/ich-finde-dieses-duell-mutable-aho.md`. **Nicht für
+  sofortige Umsetzung — Feinschliff für später.**
+- **Backlog — Atmosphäre-NPCs langsam horizontal floaten:** jogger,
+  radfahrer, postbote, labrador, kind (nicht story-relevant, aber
+  klickbar/pinkelbar) sollen sich extrem langsam horizontal durchs Bild
+  bewegen statt statisch am pauseAt erscheinen. Kein Walk-Animation-
+  Cycle, nur Position-Drift via CSS-Transition oder rAF-Lerp von
+  spawnPoint → exitPoint über z.B. 30-60 Sekunden.
+  **Mechanik-Konsequenzen (vor Umsetzung prüfen):**
+  - NPC-Sprites haben aktuell `pointerEvents: 'none'`, Klicks gehen
+    über statische Hotspot-Boxen. Wenn NPC sich bewegt, muss der
+    Hotspot mitbewegen (entweder via React-State oder via
+    `pointer-events: auto` direkt auf den Sprite legen).
+  - `currentRandomEvent.ttl` muss zur Float-Dauer passen (z.B. 40s),
+    sonst verschwindet der NPC mitten im Bild.
+  - `pauseDurationMs` wird im aktuellen Code nicht genutzt — bei
+    Float-Mode würde es zur „still-stehen-am-pauseAt"-Phase, falls
+    pauseAt gesetzt ist. Definiere: Float-NPCs haben **kein** pauseAt
+    und gleiten von spawn → exit linear.
+  - Story-relevante NPCs (passant-becher, seniorin-dackel, anderer-
+    hund, taube, röchelieu) bleiben statisch am pauseAt — die brauchen
+    einen festen Klickpunkt für Quest-Logik.
+  - `pee` und andere Verben auf wandernde NPCs: weiterhin möglich, aber
+    User muss schneller klicken bevor NPC vorbei ist.
+  Non-destruktiver Vorschlag: neues Feld `float: true` in
+  `NPCEventDefinition` + Scene.tsx Render-Pfad branched auf
+  `float === true` für linear-interpolated Position. Bestehende NPCs
+  bleiben statisch, Float-NPCs werden nach und nach umgestellt.
+- **Side-Issue (Mini-Fix):** Quest-Hint Stage 2 in `App.tsx:47` verrät
+  die Lösung des Wächterin-Rätsels („Wächterin (Taube) bezähmen" → das
+  „(Taube)" weglassen). Details auch im Bell-Duell-Plan-File §Side-Issue.
 
 ---
 
@@ -107,28 +158,17 @@ durchspielbar von Stage 0 bis Stage 4. Aktueller Stand:
 
 ## 5. Was als nächstes zu tun ist
 
-**Phase 1.9 — Playtest-Bundle 2** (User-Beobachtungen aus laufendem
-Spieltest, alle Details mit Fix-Optionen im Plan-File
-`~/.claude/plans/falls-mit-parkplatz-das-tender-curry.md` Sektion
-„Phase 1.9 (offen)"):
+**Phase 1.9 — Playtest-Bundle 2** (Punkte 2, 5, 6 sind erledigt,
+siehe §3 oben — hier nur noch der Rest):
 
 1. **Tor öffnet sich visuell nicht** — Phase-4-Asset (gate-left/right)
    noch nicht generiert. Workaround: knochen-prop mit CSS-Glow/Pulse
    sichtbarer machen, oder Tor-Hotspot visuell hervorheben.
-2. **Achievement „Gegenseitiges Vertrauen" als Gating für Würde-Duell**
-   — User-Wunsch: beide Hunde müssen erst gegenseitig geschnüffelt haben
-   bevor Bell-Duell gegen fremden Hund startet.
 3. **Röchelieu-Boss: beide Hunde gegen ihn, härtere Pairs** — Multi-Dog-
    Boss-Variante mit 6 Würde-Punkten und schwierigeren Pair-Pool.
 4. **Dackel + Seniorin nicht visuell synchron** — Companion-Offset
    feinjustieren ODER `npc-seniorin.png` neu generieren mit Dackel
    im Bild.
-5. **Portrait-PNGs (Tessa/Fufu) + UI-Rebalancing** — User hat
-   `tessa-portrait.png`/`fufu-portrait.png` hinterlegt. UI muss
-   angepasst werden: Verb-Bar kompakter, Portrait-Bereich prominenter
-   (z.B. 64×64 → 120×120), AssetManifest-Slot für Portraits.
-6. **NPC-Pfützen-Overlap** — `passant-becher`, `labrador`, `anderer-hund`,
-   `taube` überlappen mit Pfütze-Hotspot. pauseAt-x auf >45 schieben.
 
 **Phase 4 (Polish, später):**
 - NPC-Sprite-Sheets (4 Frames Walk)

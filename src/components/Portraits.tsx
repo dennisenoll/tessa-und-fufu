@@ -1,5 +1,5 @@
 import { DogId } from '../types';
-import { TESSA_URL, FUFU_URL } from '../assets';
+import { TESSA_PORTRAIT_URL, FUFU_PORTRAIT_URL } from '../assets';
 
 interface Props {
   active: DogId;
@@ -27,7 +27,7 @@ export function Portraits({
       >
         <div
           className="portrait-img tessa-portrait"
-          style={{ backgroundImage: `url(${TESSA_URL})` }}
+          style={{ backgroundImage: `url(${TESSA_PORTRAIT_URL})` }}
         >
           <div className="portrait-fallback">T</div>
         </div>
@@ -40,7 +40,7 @@ export function Portraits({
       >
         <div
           className="portrait-img fufu-portrait"
-          style={{ backgroundImage: `url(${FUFU_URL})` }}
+          style={{ backgroundImage: `url(${FUFU_PORTRAIT_URL})` }}
         >
           <div className="portrait-fallback">F</div>
         </div>

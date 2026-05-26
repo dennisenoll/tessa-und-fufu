@@ -4,19 +4,19 @@ export const parkplatzHotspots: HotspotDefinition[] = [
   {
     id: 'wiese',
     name: 'Wiese',
-    rect: { x: 0, y: 38, w: 22.1, h: 18.2 },
+    rect: { x: 0, y: 28.8, w: 21.7, h: 27.4 },
     interactAt: { x: 16, y: 75 },
   },
   {
     id: 'bank',
     name: 'Bank',
-    rect: { x: 22, y: 47, w: 9.3, h: 10.6 },
+    rect: { x: 22, y: 47, w: 9.2, h: 8.7 },
     interactAt: { x: 30.8, y: 60.4 },
   },
   {
     id: 'schild',
     name: 'Schild',
-    rect: { x: 5.2, y: 58.8, w: 5.6, h: 8.2 },
+    rect: { x: 5.2, y: 58.8, w: 5.1, h: 5.6 },
     interactAt: { x: 8.4, y: 73 },
   },
   {
@@ -28,13 +28,13 @@ export const parkplatzHotspots: HotspotDefinition[] = [
   {
     id: 'pfeiler-rechts',
     name: 'Sandstein-Pfeiler (rechts)',
-    rect: { x: 61.7, y: 22.2, w: 5.2, h: 31.5 },
+    rect: { x: 61.9, y: 22, w: 5.2, h: 31.5 },
     interactAt: { x: 60, y: 65 },
   },
   {
     id: 'tafel',
     name: 'Info-Tafel',
-    rect: { x: 38, y: 36.4, w: 2.9, h: 7.8 },
+    rect: { x: 38, y: 37.5, w: 2.9, h: 6.7 },
     interactAt: { x: 38, y: 65 },
   },
   {
@@ -52,7 +52,7 @@ export const parkplatzHotspots: HotspotDefinition[] = [
   {
     id: 'haus',
     name: 'Häuschen',
-    rect: { x: 77.1, y: 4.9, w: 14.9, h: 48.2 },
+    rect: { x: 76.8, y: 4.9, w: 15.8, h: 47.6 },
     interactAt: { x: 78, y: 70 },
   },
   {
@@ -70,13 +70,13 @@ export const parkplatzHotspots: HotspotDefinition[] = [
   {
     id: 'müll',
     name: 'Mülleimer',
-    rect: { x: 95, y: 61.9, w: 5, h: 14 },
+    rect: { x: 95.3, y: 62, w: 4.7, h: 13.9 },
     interactAt: { x: 93, y: 70 },
   },
   {
     id: 'pfütze',
     name: 'Pfütze',
-    rect: { x: 23.7, y: 73.8, w: 19.9, h: 17.1 },
+    rect: { x: 25.5, y: 78.9, w: 15.2, h: 10.8 },
     interactAt: { x: 32, y: 90 },
   },
 ];
@@ -85,42 +85,42 @@ export const parkplatzDynamicHotspots: HotspotDefinition[] = [
   {
     id: 'passant',
     name: 'Passant',
-    rect: { x: 38, y: 70, w: 8, h: 22 },
-    interactAt: { x: 36, y: 92 },
+    rect: { x: 74, y: 68, w: 8, h: 22 },
+    interactAt: { x: 78, y: 93 },
     visibleIf: 'currentRandomEvent.id === passant-becher',
   },
   {
     id: 'taube',
     name: 'Taube',
-    rect: { x: 45, y: 82, w: 7, h: 9 },
-    interactAt: { x: 42, y: 94 },
+    rect: { x: 49, y: 52, w: 6, h: 7 },
+    interactAt: { x: 52, y: 65 },
     visibleIf: 'currentRandomEvent.id === taube',
   },
   {
     id: 'anderer-hund',
     name: 'Fremder Hund',
-    rect: { x: 26, y: 72, w: 9, h: 18 },
-    interactAt: { x: 33, y: 90 },
+    rect: { x: 46, y: 72.1, w: 9, h: 18 },
+    interactAt: { x: 55, y: 90 },
     visibleIf: 'currentRandomEvent.id === anderer-hund',
   },
   {
     id: 'dackel',
     name: 'Dackel',
-    rect: { x: 60, y: 78, w: 8, h: 12 },
-    interactAt: { x: 58, y: 92 },
+    rect: { x: 82, y: 76, w: 8, h: 14 },
+    interactAt: { x: 78, y: 92 },
     visibleIf: 'currentRandomEvent.id === seniorin-dackel',
   },
   {
     id: 'röchelieu',
     name: 'Röchelieu',
-    rect: { x: 46, y: 60, w: 9, h: 22 },
+    rect: { x: 46, y: 60, w: 8.8, h: 12.8 },
     interactAt: { x: 50, y: 84 },
     visibleIf: 'röchelieuActive',
   },
   {
     id: 'knochen',
     name: 'Knochen',
-    rect: { x: 49, y: 35, w: 4, h: 4 },
+    rect: { x: 45, y: 30, w: 12, h: 20 },
     interactAt: { x: 50, y: 65 },
     visibleIf: 'knochenVisible',
   },

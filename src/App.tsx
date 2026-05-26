@@ -35,9 +35,16 @@ function questHint(state: GameState): string {
   if (state.questStage === 1)
     return 'Etwas hat zugesehen. Sieh dir die Info-Tafel am linken Pfeiler an.';
   if (state.questStage === 2) {
+    const trustBuilt = state.achievementsUnlocked.includes('gegenseitiges-vertrauen');
     const remaining: string[] = [];
-    if (!state.normalDuelWon) remaining.push('Würde gegen frechen Hund verteidigen');
-    if (!state.taubeDistracted) remaining.push('Wächterin (Taube) bezähmen');
+    if (!state.normalDuelWon) {
+      remaining.push(
+        trustBuilt
+          ? 'Würde gegen frechen Hund verteidigen'
+          : 'Würde gegen frechen Hund — »Erkenne dich selbst« (Delphi)',
+      );
+    }
+    if (!state.taubeDistracted) remaining.push('Wächterin des Weges bezähmen');
     if (!state.stockSockeCombined) remaining.push('Philosophischen Hybrid zusammensetzen');
     return remaining.length === 0
       ? 'Drei Prüfungen bestanden. Der letzte Hüter naht.'
@@ -550,6 +557,75 @@ export function App() {
     }, 3000);
     return () => clearTimeout(t);
   }, [state.toast?.id]);
+
+  // Self-Healing: defensive Heilung gegen State-Desync (HMR, Race-Conditions,
+  // versteckte Pfade). Drei Stufen:
+  //   1. Wenn questStage>=3 aber röchelieuActive=false → röchelieuActive setzen
+  //   2. Wenn röchelieuActive aber Event fehlt → Event re-spawnen
+  //   3. Falls Röchelieu zu früh kam (taube/normal/hybrid nicht erfüllt),
+  //      questStage zurück auf 2 senken (defensive Konsistenz)
+  useEffect(() => {
+    if (state.gameEnded) return;
+
+    // Stufe 3: Inkonsistenz-Check — Stage 3 ohne Bedingungen ist ein Bug
+    if (
+      state.questStage === 3 &&
+      !state.röchelieuDefeated &&
+      (!state.taubeDistracted ||
+        !state.normalDuelWon ||
+        !state.stockSockeCombined)
+    ) {
+      setState((s) => ({
+        ...s,
+        questStage: 2,
+        röchelieuActive: false,
+        currentRandomEvent:
+          s.currentRandomEvent?.id === 'röchelieu-arrives'
+            ? null
+            : s.currentRandomEvent,
+      }));
+      return;
+    }
+
+    // Stufe 1: questStage>=3 aber röchelieuActive false → heilen
+    if (
+      state.questStage >= 3 &&
+      state.questStage < 4 &&
+      !state.röchelieuActive &&
+      !state.röchelieuDefeated
+    ) {
+      setState((s) => ({ ...s, röchelieuActive: true }));
+      return;
+    }
+
+    // Stufe 2: röchelieuActive aber Event fehlt → re-spawnen
+    if (
+      state.röchelieuActive &&
+      !state.röchelieuDefeated &&
+      !state.duel &&
+      state.currentRandomEvent?.id !== 'röchelieu-arrives'
+    ) {
+      setState((s) => ({
+        ...s,
+        currentRandomEvent: {
+          id: 'röchelieu-arrives',
+          startedAt: Date.now(),
+          ttl: 999999,
+          hotspotId: 'röchelieu',
+        },
+      }));
+    }
+  }, [
+    state.questStage,
+    state.röchelieuActive,
+    state.röchelieuDefeated,
+    state.taubeDistracted,
+    state.normalDuelWon,
+    state.stockSockeCombined,
+    state.duel,
+    state.currentRandomEvent?.id,
+    state.gameEnded,
+  ]);
 
   const handleSwitchDog = (d: DogId) => {
     audio.playSFX('click');

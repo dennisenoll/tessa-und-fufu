@@ -136,10 +136,10 @@ export const parkplatzLevel: SceneDefinition = {
     {
       id: 'knochen-prop',
       asset: 'prop-knochen',
-      position: { x: 51, y: 38 },
+      position: { x: 51, y: 48 },
       visibleIf: 'knochenVisible',
       anchor: 'bottom',
-      baselineY: 38,
+      baselineY: 48,
     },
   ],
   npcEvents: parkplatzEvents,

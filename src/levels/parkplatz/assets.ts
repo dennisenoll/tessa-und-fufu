@@ -108,7 +108,7 @@ const entries: AssetManifestEntry[] = [
     kind: 'prop',
     required: false,
     fallback: 'svg-placeholder',
-    sprite: { anchorX: 0.5, anchorY: 0.5, defaultScale: 1.0 },
+    sprite: { anchorX: 0.5, anchorY: 1.0, defaultScale: 1.7 },
   },
   {
     key: 'prop-kaffeebecher-dropped',

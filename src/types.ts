@@ -9,7 +9,8 @@ export type Verb =
   | 'bark'
   | 'combine'
   | 'gaze'
-  | 'judge';
+  | 'judge'
+  | 'pee';
 
 export interface InventoryItem {
   id: string;
@@ -34,6 +35,7 @@ export interface Hotspot {
   talk?: string;
   gaze?: string;
   judge?: string;
+  pee?: string;
   take?: { itemId: string; narration: string };
   defaultUse?: string;
 }
@@ -174,6 +176,8 @@ export interface GameState {
   pfützeSniffCount: number;
 
   sniffedObjects: string[];
+  peedOnObjects: string[];
+  peeCount: number;
   uselessCombos: number;
   bellDuelsWon: number;
   dignityLostTotal: number;
@@ -270,6 +274,13 @@ export interface NPCEventDefinition {
   availableIf?: string;
   onComplete?: string;
   companions?: NPCCompanionDefinition[];
+  // Atmosphäre-NPCs: gleiten extrem langsam horizontal von spawnPoint zu
+  // exitPoint. Kein Walk-Animation-Cycle, nur Position-Drift via CSS-
+  // Transition. Wenn `float: true`, wird `pauseAt` ignoriert; der NPC ist
+  // direkt am spawnPoint sichtbar und wandert während floatDurationMs zum
+  // exitPoint. Klick auf den Sprite löst den V1-Hotspot mit gleicher ID aus.
+  float?: boolean;
+  floatDurationMs?: number;
 }
 
 export interface SceneExitDefinition {

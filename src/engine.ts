@@ -54,6 +54,8 @@ export function createInitialState(): GameState {
     fellWieseCount: 0,
     pfützeSniffCount: 0,
     sniffedObjects: [],
+    peedOnObjects: [],
+    peeCount: 0,
     uselessCombos: 0,
     bellDuelsWon: 0,
     dignityLostTotal: 0,
@@ -320,6 +322,16 @@ function resolveDog(
     };
   }
 
+  if (verb === 'pee') {
+    return {
+      narration:
+        target === 'tessa'
+          ? 'Auf Tessa pinkeln? Selbst Fufu zieht da eine Grenze. Knapp.'
+          : 'Auf Fufu pinkeln? Tessa erwägt es kurz. Lässt es dann doch.',
+      sfx: 'click',
+    };
+  }
+
   return { narration: 'Unklarer Plan. Der andere Hund wartet.', sfx: 'click' };
 }
 
@@ -346,6 +358,8 @@ export function resolve(
       return resolveGaze(primary, primaryKind, state);
     case 'judge':
       return resolveJudge(primary, primaryKind, state);
+    case 'pee':
+      return resolvePee(primary, primaryKind, state);
     case 'use':
       return resolveUse(
         primary,
@@ -404,8 +418,15 @@ function dynamicLookText(id: string, state: GameState): ActionResult | null {
       };
     }
     if (state.questStage === 2) {
+      const trustBuilt = state.achievementsUnlocked.includes('gegenseitiges-vertrauen');
       const remaining: string[] = [];
-      if (!state.normalDuelWon) remaining.push('Würde-Beweis steht aus.');
+      if (!state.normalDuelWon) {
+        remaining.push(
+          trustBuilt
+            ? 'Würde-Beweis steht aus.'
+            : 'Würde-Beweis steht aus. — Erkenne dich selbst.',
+        );
+      }
       if (!state.taubeDistracted) remaining.push('Wächterin nicht bezähmt.');
       if (!state.stockSockeCombined) remaining.push('Hybrid nicht zusammengesetzt.');
       const status = remaining.length === 0
@@ -437,9 +458,16 @@ function dynamicLookText(id: string, state: GameState): ActionResult | null {
         sfx: 'click',
       };
     }
+    if (state.questStage >= 4) {
+      return {
+        narration:
+          'Hier steht: „Ein Schild ist ein Schweigen, das laut tut. Heute schweigt es zustimmend — das Tor steht offen."',
+        sfx: 'click',
+      };
+    }
     return {
       narration:
-        'Hier steht: „Würdige Hunde lesen weiter — am linken Pfeiler des Tors."',
+        'Hier steht: „Ein Schild kennt seinen Platz. Die Tafel am linken Pfeiler kennt das deine. Wer die Schwelle sucht, sucht zuerst die Schrift, die sie gemeint hat."',
       sfx: 'click',
     };
   }
@@ -592,6 +620,13 @@ function resolveBark(
   }
 
   if (id === 'anderer-hund' && !state.duel) {
+    if (!state.achievementsUnlocked.includes('gegenseitiges-vertrauen')) {
+      return {
+        narration:
+          'Der fremde Hund mustert euch ruhig. „Wer einander nicht kennt, kann mich nicht prüfen."',
+        sfx,
+      };
+    }
     return {
       narration: 'Der fremde Hund nimmt die Herausforderung an.',
       sfx,
@@ -685,6 +720,85 @@ function resolveGaze(
     narration: hot.gaze ?? `Tessa blickt majestätisch auf ${hot.name}. Die Welt fühlt sich kurz gesehen.`,
     sfx: 'click',
   };
+}
+
+const PEE_TARGETS_FOR_UNIVERSAL = [
+  'wiese',
+  'pfeiler',
+  'pfeiler-rechts',
+  'laterne',
+  'fahrradstaender',
+  'müll',
+];
+
+function resolvePee(
+  id: string | undefined,
+  kind: TargetKind | undefined,
+  state: GameState,
+): ActionResult {
+  if (!id) {
+    return {
+      narration:
+        'Du pinkelst ins Leere. Sehr existenzialistisch. Es trifft nichts.',
+      sfx: 'click',
+    };
+  }
+  if (kind === 'item') {
+    const it = findItem(id);
+    return {
+      narration: `Auf das eigene Inventar zu pinkeln, wäre ein Affront gegen ${
+        it?.name ?? 'das Stück'
+      }. Du lässt es.`,
+      sfx: 'click',
+    };
+  }
+  const hot = findHotspot(id);
+  const text =
+    hot?.pee ??
+    'Du pinkelst kurz Richtung ' +
+      (hot?.name ?? 'dort hin') +
+      '. Es passiert nichts Bemerkenswertes.';
+
+  const newCount = state.peeCount + 1;
+  const alreadyPeed = state.peedOnObjects.includes(id);
+  const newPeedOn = alreadyPeed
+    ? state.peedOnObjects
+    : [...state.peedOnObjects, id];
+
+  const result: ActionResult = {
+    narration: text,
+    sfx: 'click',
+    setFlag: {
+      peeCount: newCount,
+      peedOnObjects: newPeedOn,
+    },
+  };
+
+  if (newCount === 1 && !state.achievementsUnlocked.includes('erstes-pinkeln')) {
+    result.achievement = 'erstes-pinkeln';
+  } else if (
+    newCount >= 5 &&
+    !state.achievementsUnlocked.includes('hydraulisch-zuverlässig')
+  ) {
+    result.achievement = 'hydraulisch-zuverlässig';
+  } else {
+    const allUniversalsMarked = PEE_TARGETS_FOR_UNIVERSAL.every((target) =>
+      newPeedOn.includes(target),
+    );
+    if (
+      allUniversalsMarked &&
+      !state.achievementsUnlocked.includes('universalmarker')
+    ) {
+      result.achievement = 'universalmarker';
+    } else if (
+      id === 'anderer-hund' &&
+      !state.achievementsUnlocked.includes('pinkler-gegen-anderen-hund')
+    ) {
+      result.achievement = 'pinkler-gegen-anderen-hund';
+    }
+  }
+
+  return result;
 }
 
 function resolveJudge(
@@ -803,6 +917,7 @@ export function actionSentence(
     combine: 'Kombiniere',
     gaze: 'Majestätisch Blicken',
     judge: 'Urteilen',
+    pee: 'Pinkele auf',
   }[verb];
   const nameOf = (id: string) => {
     if (id === 'tessa') return 'Tessa';
@@ -822,6 +937,7 @@ export function actionSentence(
 }
 
 export function checkQuestProgress(state: GameState): Partial<GameState> | null {
+  // Hauptpfad: Stage 2 → 3, wenn alle drei Prüfungen erfüllt sind
   if (
     state.questStage === 2 &&
     state.taubeDistracted &&
@@ -843,6 +959,25 @@ export function checkQuestProgress(state: GameState): Partial<GameState> | null 
       },
     };
   }
+
+  // Self-Repair: questStage steht auf 3, aber röchelieuActive ist falsch
+  // (State-Desync) → reaktivieren, falls noch nicht besiegt
+  if (
+    state.questStage === 3 &&
+    !state.röchelieuActive &&
+    !state.röchelieuDefeated
+  ) {
+    return {
+      röchelieuActive: true,
+      currentRandomEvent: {
+        id: 'röchelieu-arrives',
+        startedAt: Date.now(),
+        ttl: 999999,
+        hotspotId: 'röchelieu',
+      },
+    };
+  }
+
   return null;
 }
 
