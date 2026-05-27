@@ -18,6 +18,17 @@ const entries: AssetManifestEntry[] = [
     required: true,
     fallback: 'hide',
   },
+  {
+    // Variant of scene-bg painted WITHOUT the gate — what the player sees
+    // when the gate is open. Renders as a crossfading overlay on top of
+    // scene-bg, opacity gated by state.gateOpen. Optional: if missing, the
+    // game falls back to the static gate-in-bg look.
+    key: 'scene-bg-gate-open',
+    path: 'scene-bg-gate-open.png',
+    kind: 'background',
+    required: false,
+    fallback: 'hide',
+  },
 
   {
     key: 'item-tessa-fell',
@@ -76,8 +87,8 @@ const entries: AssetManifestEntry[] = [
     fallback: 'svg-placeholder',
   },
   {
-    key: 'item-hybrid',
-    path: 'item-hybrid.png',
+    key: 'item-stock-socken-hybrid',
+    path: 'item-stock-socken-hybrid.png',
     kind: 'item-icon',
     required: false,
     fallback: 'svg-placeholder',
@@ -100,7 +111,7 @@ const entries: AssetManifestEntry[] = [
   ...npcEntry('npc-kind', { defaultScale: 1.5 }),
   ...npcEntry('npc-taube'),
   ...npcEntry('npc-fremderhund'),
-  ...npcEntry('npc-roechelieu', { defaultScale: 1.2 }),
+  ...npcEntry('npc-roechelieu', { defaultScale: 1.5 }),
 
   {
     key: 'prop-knochen',

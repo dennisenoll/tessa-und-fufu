@@ -1,9 +1,12 @@
 import { DogAnimState } from '../types';
+import { AssetStatus } from '../scene/AssetManifest';
+import { resolveDogSprite } from './dogAssetResolver';
 import './dog-sprite.css';
 
 interface Props {
   state: DogAnimState;
   scale?: number;
+  status?: AssetStatus | null;
 }
 
 const FUR = '#e8d4a8';
@@ -13,22 +16,41 @@ const MASK = '#6a4a30';
 const SNOUT = '#2a1810';
 const OUTLINE = '#1a0f08';
 
-export function FufuSprite({ state, scale = 1 }: Props) {
-  const flipped = state === 'walk-left';
+export function FufuSprite({ state, scale = 1, status }: Props) {
+  const { url, flip } = resolveDogSprite('fufu', state, status ?? null);
+  // Same flip semantics as TessaSprite: PNG path uses resolver flip,
+  // SVG fallback preserves legacy behavior (state === 'walk-left').
+  const flippedClass = url ? flip : state === 'walk-left';
+
   return (
     <div
-      className={`dog-sprite fufu-sprite state-${state} ${flipped ? 'flipped' : ''}`}
+      className={`dog-sprite fufu-sprite state-${state} ${flippedClass ? 'flipped' : ''}`}
       style={{ transform: `translate(-50%, -100%) scale(${scale})` }}
     >
-      <svg viewBox="0 0 100 100" className="dog-svg" width="110" height="110">
-        <ellipse cx="50" cy="96" rx="24" ry="3" fill="rgba(0,0,0,0.3)" />
+      {url ? (
+        <img
+          src={url}
+          alt="Fufu"
+          className="dog-svg"
+          draggable={false}
+          style={{
+            width: 110,
+            height: 110,
+            imageRendering: 'pixelated',
+            pointerEvents: 'none',
+          }}
+        />
+      ) : (
+        <svg viewBox="0 0 100 100" className="dog-svg" width="110" height="110">
+          <ellipse cx="50" cy="96" rx="24" ry="3" fill="rgba(0,0,0,0.3)" />
 
-        {state === 'walk-up' || state === 'walk-down' ? (
-          <FufuFrontBack state={state} />
-        ) : (
-          <FufuSide state={state} />
-        )}
-      </svg>
+          {state === 'walk-up' || state === 'walk-down' ? (
+            <FufuFrontBack state={state} />
+          ) : (
+            <FufuSide state={state} />
+          )}
+        </svg>
+      )}
     </div>
   );
 }

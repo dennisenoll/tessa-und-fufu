@@ -618,7 +618,7 @@ export const FUFU_FLAUSCH_COMMENT =
 export const BELL_DUEL_EASY: BellDuelPair[] = [
   {
     provocation: 'Du bellst wie ein Staubsauger mit Bindungsproblem.',
-    correctCounter: 'Passend. Du riechst wie sein voller Beutel.',
+    correctCounter: 'Passend. Du riechst wie ein voller Beutel.',
     difficulty: 'easy',
   },
   {
@@ -627,8 +627,8 @@ export const BELL_DUEL_EASY: BellDuelPair[] = [
     difficulty: 'easy',
   },
   {
-    provocation: 'Ich kenne Labradore mit mehr Würde als dich.',
-    correctCounter: 'Dann warst du wieder beim Familientreffen im Hundepark.',
+    provocation: 'Ich traf gestern Waschbären mit mehr Würde als wie Du hast.',
+    correctCounter: 'Dann wohl wieder beim Familientreffen am Baumkreis Du bist.',
     difficulty: 'easy',
   },
   {
@@ -638,7 +638,7 @@ export const BELL_DUEL_EASY: BellDuelPair[] = [
   },
   {
     provocation: 'Dein Fell hat schon bessere Zeiten gesehen.',
-    correctCounter: 'Und deine Manieren wurden offenbar nie ausgeliefert.',
+    correctCounter: 'Das ist Patina. Bei dir \'ne ungeklärte Erbschaftsfrage.',
     difficulty: 'easy',
   },
   {
@@ -649,34 +649,34 @@ export const BELL_DUEL_EASY: BellDuelPair[] = [
   {
     provocation: 'Meine Schnauze ist berühmt im ganzen Stadtteil.',
     correctCounter:
-      'Berühmt ist nicht dasselbe wie beliebt. Frag den Postboten.',
+      'Das erklärt, warum in der Südstadt bald alle Fenster doppelt verglast sind.',
     difficulty: 'easy',
   },
   {
     provocation: 'Ich habe einmal einen Briefträger zum Weinen gebracht.',
-    correctCounter: 'Ich auch. Allein durch deinen Anblick.',
+    correctCounter: 'Durch deinen Anblick?',
     difficulty: 'easy',
   },
   {
     provocation: 'Du wirkst wie eine misslungene Kreuzung aus Hoffnung und Husten.',
     correctCounter:
-      'Und du wie das, was übrig bleibt, wenn ein Pudel resigniert.',
+      'Und du wie das, was übrig bleibt, wenn der Frisör resigniert.',
     difficulty: 'easy',
   },
   {
     provocation: 'Mein Herrchen ist Anwalt.',
-    correctCounter: 'Meines liest Bücher. Eines davon über dich.',
+    correctCounter: 'Dann frag ihn mal, ob Peinlichkeit strafmildernd wirkt.',
     difficulty: 'easy',
   },
   {
-    provocation: 'Ich habe drei Katzen aus dem Garten vertrieben.',
+    provocation: 'Ich hab MORPHEUS den Stock geklaut.',
     correctCounter:
       'Drei Katzen haben dich also bemerkt. Glückwunsch zur Existenz.',
     difficulty: 'easy',
   },
   {
     provocation: 'Dein Bellen klingt wie ein defekter Föhn.',
-    correctCounter: 'Deins wie der Föhn, der ihn kaputt gemacht hat.',
+    correctCounter: 'Dann stell dich näher ran. Vielleicht kriege ich deine Frisur noch gerettet.',
     difficulty: 'easy',
   },
 ];
@@ -757,24 +757,26 @@ export const BELL_DUEL_BOSS: BellDuelPair[] = [
     provocation:
       'Khrrr... Ich bin der letzte Großherzog der gepflegten Hundetracht.',
     correctCounter:
-      'Großherzog der Schnappatmung. Eure Hoheit, atmen Sie bitte durch.',
+      'Khrrr… hörst du das? Das ist nicht Adel. Das ist dein Brustkorb, der um Republik bittet.',
     difficulty: 'boss',
   },
   {
     provocation:
-      'Khrrr... Die Atemwolke der Verzweiflung wird euch verschlingen.',
+      'Khrrr… Du bellst. Ich lasse Jahrhunderte aus meinem Brustkorb sprechen.',
     correctCounter:
-      'Deine Atemwolke ist eine Trauerfeier in flüssiger Form. Wir halten Abstand.',
+      'Dann klingt Geschichte also wie ein nasser Blasebalg im Sterben.',
     difficulty: 'boss',
   },
-  // Boss 5: CMI-Hommage (Curse of Monkey Island, 1:1-Übernahme, Privatprojekt).
-  // CMI-Boss-Replik (für späteres Drei-Zeilen-Pattern, siehe Phase 6 / Plan-File
-  // ich-finde-dieses-duell-mutable-aho.md): "Du bist eine Schande für deine
-  // Gattung, so dilletiert."
+  // Boss 5: CMI-Hommage im Spirit (Curse of Monkey Island Eltern-Diss-Pattern),
+  // in Röchelieu-Diktion neu gefasst (Zuchtbuch/Fundbüro statt
+  // sterilisieren/identifizieren). CMI-Original bleibt als Referenz im
+  // Bell-Duell-V2-Plan (~/.claude/plans/ich-finde-dieses-duell-mutable-aho.md)
+  // für späteres Drei-Zeilen-Pattern.
   {
     provocation:
-      'Khrrr... Haben sich deine Eltern nach deiner Geburt sterilisiert?',
-    correctCounter: 'Zumindest hat man meine identifiziert!',
+      'Khrrr… Haben deine Eltern nach deinem Wurf das Zuchtbuch verbrannt?',
+    correctCounter:
+      'Immerhin stand ich drin. Bei dir war nur ein Pfotenabdruck im Fundbüro.',
     difficulty: 'boss',
   },
 ];

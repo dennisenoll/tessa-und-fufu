@@ -1,4 +1,28 @@
 import { SFX } from './types';
+import { MusicTrackKey } from './musicSelector';
+
+// Vite-Glob: all MP3s in src/music/ become inline URLs (single-file build) or
+// hashed asset URLs (multi-file build). Key shape: '../music/<name>.mp3'.
+const musicUrls = import.meta.glob<string>('./music/*.mp3', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+function resolveMusicUrl(key: MusicTrackKey): string | null {
+  return musicUrls[`./music/${key}.mp3`] ?? null;
+}
+
+/** Generic lookup for non-MusicTrackKey samples (e.g. one-shot SFX MP3s
+ *  like tessa-bark, fufu-bark — same glob as music tracks, different
+ *  semantics). */
+function resolveSampleUrl(name: string): string | null {
+  return musicUrls[`./music/${name}.mp3`] ?? null;
+}
+
+const MUSIC_VOLUME = 0.42;
+const MUSIC_FADE_IN_MS = 800;
+const MUSIC_FADE_OUT_MS = 600;
 
 const TEMPO = 92;
 const STEPS_PER_BAR = 16;
@@ -106,6 +130,11 @@ for (let bar = 0; bar < 4; bar++) {
 export class AudioEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
+  /** Common parent for ALL music sources (chiptune and MP3) — fades together
+   *  on setMusicOn so the toggle works regardless of which path is active. */
+  private musicMasterGain: GainNode | null = null;
+  /** Chiptune music gain — kept around for the legacy procedural path, but
+   *  the scheduler is no longer started in start(). */
   private musicGain: GainNode | null = null;
   private sfxGain: GainNode | null = null;
   private currentStep = 0;
@@ -115,6 +144,18 @@ export class AudioEngine {
   private outroActive = false;
   private röchelieuMode = false;
   private noiseBuffer: AudioBuffer | null = null;
+
+  // --- MP3 track state ---
+  private currentTrack: MusicTrackKey | null = null;
+  private currentSource: AudioBufferSourceNode | null = null;
+  private currentTrackGain: GainNode | null = null;
+  private trackBuffers: Map<MusicTrackKey, AudioBuffer> = new Map();
+  /** Set during async fetch+decode to prevent races between fast state flips. */
+  private loadingTrack: MusicTrackKey | null = null;
+
+  // --- One-shot sample state (bark MP3s and similar) ---
+  private sampleBuffers: Map<string, AudioBuffer> = new Map();
+  private sampleLoading: Set<string> = new Set();
 
   start(): void {
     if (this.ctx) return;
@@ -126,9 +167,14 @@ export class AudioEngine {
     this.masterGain = this.ctx.createGain();
     this.masterGain.gain.value = 0.5;
     this.masterGain.connect(this.ctx.destination);
+    // Music master sits between individual music sources and the master.
+    // Both chiptune and MP3 routes feed into it.
+    this.musicMasterGain = this.ctx.createGain();
+    this.musicMasterGain.gain.value = this.musicOn ? 1 : 0;
+    this.musicMasterGain.connect(this.masterGain);
     this.musicGain = this.ctx.createGain();
-    this.musicGain.gain.value = this.musicOn ? 0.45 : 0;
-    this.musicGain.connect(this.masterGain);
+    this.musicGain.gain.value = 0.45;
+    this.musicGain.connect(this.musicMasterGain);
     this.sfxGain = this.ctx.createGain();
     this.sfxGain.gain.value = 0.65;
     this.sfxGain.connect(this.masterGain);
@@ -140,12 +186,28 @@ export class AudioEngine {
     this.noiseBuffer = buf;
 
     this.nextNoteTime = this.ctx.currentTime + 0.05;
-    this.timer = window.setInterval(() => this.schedule(), 25);
+    // Chiptune scheduler intentionally NOT started — MP3 tracks own music now.
+    // To revive chiptune (e.g. as a fallback or nostalgic toggle), uncomment:
+    //   this.timer = window.setInterval(() => this.schedule(), 25);
+
+    // Preload bark samples so the first bell-action has no decode lag.
+    void this.preloadSample('tessa-bark');
+    void this.preloadSample('fufu-bark');
   }
 
   stop(): void {
     if (this.timer) window.clearInterval(this.timer);
     this.timer = null;
+    if (this.currentSource) {
+      try {
+        this.currentSource.stop();
+      } catch {
+        // already stopped
+      }
+      this.currentSource = null;
+    }
+    this.currentTrackGain = null;
+    this.currentTrack = null;
     if (this.ctx) {
       this.ctx.close();
       this.ctx = null;
@@ -154,22 +216,193 @@ export class AudioEngine {
 
   setMusicOn(on: boolean): void {
     this.musicOn = on;
-    if (this.musicGain && this.ctx) {
-      this.musicGain.gain.setTargetAtTime(on ? 0.45 : 0, this.ctx.currentTime, 0.05);
+    if (this.musicMasterGain && this.ctx) {
+      this.musicMasterGain.gain.setTargetAtTime(
+        on ? 1 : 0,
+        this.ctx.currentTime,
+        0.05,
+      );
     }
   }
 
+  /**
+   * @deprecated Music mode is now state-driven via setMusicTrack() — chiptune
+   * scheduler is no longer running. Kept as a no-op so existing call sites in
+   * App.tsx don't break. Internal flag is still updated for the case that a
+   * future toggle revives the chiptune path.
+   */
   setRöchelieuMode(on: boolean): void {
     this.röchelieuMode = on;
   }
 
+  /** @deprecated See setRöchelieuMode. */
   startOutro(): void {
     this.outroActive = true;
   }
 
+  /** @deprecated See setRöchelieuMode. */
   resetMode(): void {
     this.outroActive = false;
     this.röchelieuMode = false;
+  }
+
+  /**
+   * Switch to the given music track, crossfading from the current one.
+   * Pass null to fade out without starting anything new.
+   * Loads MP3 buffers lazily and caches them, so subsequent switches are
+   * instant. Re-entrant: if called again before the previous fetch completes,
+   * the older request is abandoned.
+   */
+  async setMusicTrack(key: MusicTrackKey | null): Promise<void> {
+    if (!this.ctx || !this.musicMasterGain) return;
+    if (key === this.currentTrack && key === this.loadingTrack) return;
+    if (key === this.currentTrack && this.currentSource) return;
+
+    // Mark intent first so a stale fetch can detect that it's been superseded.
+    this.loadingTrack = key;
+
+    // Fade out & schedule stop of the currently playing source.
+    if (this.currentSource && this.currentTrackGain) {
+      const oldSource = this.currentSource;
+      const oldGain = this.currentTrackGain;
+      const now = this.ctx.currentTime;
+      const fadeSec = MUSIC_FADE_OUT_MS / 1000;
+      try {
+        oldGain.gain.cancelScheduledValues(now);
+        oldGain.gain.setValueAtTime(oldGain.gain.value, now);
+        oldGain.gain.linearRampToValueAtTime(0, now + fadeSec);
+      } catch {
+        // ignore — ramp setup is best-effort
+      }
+      window.setTimeout(() => {
+        try {
+          oldSource.stop();
+        } catch {
+          // already stopped
+        }
+        try {
+          oldSource.disconnect();
+          oldGain.disconnect();
+        } catch {
+          // ignore
+        }
+      }, MUSIC_FADE_OUT_MS + 100);
+    }
+
+    this.currentTrack = key;
+    this.currentSource = null;
+    this.currentTrackGain = null;
+
+    if (key === null) {
+      this.loadingTrack = null;
+      return;
+    }
+
+    // Resolve URL via Vite glob; if missing we silently leave music off.
+    const url = resolveMusicUrl(key);
+    if (!url) {
+      console.warn(`[audio] music track missing: ${key}`);
+      this.loadingTrack = null;
+      return;
+    }
+
+    // Load & decode (cached). Fetch errors are swallowed — silence is OK.
+    let buffer = this.trackBuffers.get(key);
+    if (!buffer) {
+      try {
+        const resp = await fetch(url);
+        const arr = await resp.arrayBuffer();
+        buffer = await this.ctx.decodeAudioData(arr);
+        this.trackBuffers.set(key, buffer);
+      } catch (err) {
+        console.warn(`[audio] failed to load ${key}`, err);
+        if (this.loadingTrack === key) this.loadingTrack = null;
+        return;
+      }
+    }
+
+    // Race-check: if state flipped to another track during the await, abort.
+    if (this.currentTrack !== key) return;
+    if (!this.ctx || !this.musicMasterGain) return;
+
+    this.playTrackBuffer(key, buffer);
+    this.loadingTrack = null;
+  }
+
+  /** Internal: actually wires up an AudioBufferSourceNode for a decoded track. */
+  private playTrackBuffer(key: MusicTrackKey, buffer: AudioBuffer): void {
+    if (!this.ctx || !this.musicMasterGain) return;
+
+    const source = this.ctx.createBufferSource();
+    source.buffer = buffer;
+    // No hard loop: when the song ends, onended restarts it from the top —
+    // but only if the game state still wants this track. Avoids audible
+    // loop seams on tracks that weren't authored to loop cleanly.
+    source.loop = false;
+    source.onended = () => {
+      if (this.currentTrack === key && this.currentSource === source) {
+        const cached = this.trackBuffers.get(key);
+        if (cached) this.playTrackBuffer(key, cached);
+      }
+    };
+
+    const gain = this.ctx.createGain();
+    const now = this.ctx.currentTime;
+    const fadeSec = MUSIC_FADE_IN_MS / 1000;
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(MUSIC_VOLUME, now + fadeSec);
+
+    source.connect(gain);
+    gain.connect(this.musicMasterGain);
+    source.start();
+
+    this.currentSource = source;
+    this.currentTrackGain = gain;
+  }
+
+  /** Async-lädt + decoded eine SFX-Sample-MP3 in den Cache. Idempotent:
+   *  laufende Loads werden nicht doppelt angestoßen, gecachte Buffers
+   *  werden sofort zurückgegeben. */
+  private async preloadSample(name: string): Promise<AudioBuffer | null> {
+    const cached = this.sampleBuffers.get(name);
+    if (cached) return cached;
+    if (this.sampleLoading.has(name)) return null;
+    if (!this.ctx) return null;
+    const url = resolveSampleUrl(name);
+    if (!url) return null;
+
+    this.sampleLoading.add(name);
+    try {
+      const resp = await fetch(url);
+      const arr = await resp.arrayBuffer();
+      const buf = await this.ctx.decodeAudioData(arr);
+      this.sampleBuffers.set(name, buf);
+      return buf;
+    } catch (err) {
+      console.warn(`[audio] failed to load sample ${name}`, err);
+      return null;
+    } finally {
+      this.sampleLoading.delete(name);
+    }
+  }
+
+  /** Synchroner Play. Wenn Sample noch nicht im Cache: trigger async-load
+   *  für den nächsten Klick und gib false zurück (Caller spielt dann das
+   *  prozedurale Fallback ab). Wenn Sample da: play one-shot über sfxGain
+   *  und gib true zurück. */
+  private playSample(name: string, t: number): boolean {
+    if (!this.ctx || !this.sfxGain) return false;
+    const buf = this.sampleBuffers.get(name);
+    if (!buf) {
+      // Lazy-load für die nächste Wiedergabe — diese hier ist Fallback.
+      void this.preloadSample(name);
+      return false;
+    }
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(this.sfxGain);
+    src.start(t);
+    return true;
   }
 
   private schedule(): void {
@@ -274,10 +507,15 @@ export class AudioEngine {
         this.sfxTone(t, 'square', 880, 880, 0.05, 0.15);
         break;
       case 'bark-tessa':
-        this.sfxTone(t, 'square', 220, 90, 0.2, 0.3);
+        if (!this.playSample('tessa-bark', t)) {
+          // Procedural fallback (MP3 not yet decoded or missing).
+          this.sfxTone(t, 'square', 220, 90, 0.2, 0.3);
+        }
         break;
       case 'bark-fufu':
-        this.sfxTone(t, 'square', 520, 240, 0.15, 0.3);
+        if (!this.playSample('fufu-bark', t)) {
+          this.sfxTone(t, 'square', 520, 240, 0.15, 0.3);
+        }
         break;
       case 'pickup': {
         const notes = [523.25, 659.25, 783.99, 1046.5];
@@ -302,7 +540,57 @@ export class AudioEngine {
       case 'röchel':
         this.sfxNoise(t, 0.6, 0.35, 800, true);
         break;
+      case 'gate-open':
+        this.sfxGateOpen(t);
+        break;
     }
+  }
+
+  private sfxGateOpen(t: number): void {
+    if (!this.ctx || !this.sfxGain || !this.noiseBuffer) return;
+    const creak = this.ctx.createBufferSource();
+    creak.buffer = this.noiseBuffer;
+    creak.loop = true;
+    const creakFilt = this.ctx.createBiquadFilter();
+    creakFilt.type = 'bandpass';
+    creakFilt.Q.value = 14;
+    creakFilt.frequency.setValueAtTime(420, t);
+    creakFilt.frequency.exponentialRampToValueAtTime(180, t + 0.85);
+    const creakGain = this.ctx.createGain();
+    creakGain.gain.setValueAtTime(0, t);
+    creakGain.gain.linearRampToValueAtTime(0.22, t + 0.05);
+    creakGain.gain.linearRampToValueAtTime(0.18, t + 0.7);
+    creakGain.gain.exponentialRampToValueAtTime(0.001, t + 0.95);
+    creak.connect(creakFilt);
+    creakFilt.connect(creakGain);
+    creakGain.connect(this.sfxGain);
+    creak.start(t);
+    creak.stop(t + 1.0);
+
+    const wobble = this.ctx.createOscillator();
+    const wobbleGain = this.ctx.createGain();
+    wobble.type = 'sawtooth';
+    wobble.frequency.setValueAtTime(95, t);
+    wobble.frequency.exponentialRampToValueAtTime(58, t + 0.85);
+    wobbleGain.gain.setValueAtTime(0, t);
+    wobbleGain.gain.linearRampToValueAtTime(0.06, t + 0.08);
+    wobbleGain.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
+    wobble.connect(wobbleGain);
+    wobbleGain.connect(this.sfxGain);
+    wobble.start(t);
+    wobble.stop(t + 0.95);
+
+    const thud = this.ctx.createOscillator();
+    const thudGain = this.ctx.createGain();
+    thud.type = 'sine';
+    thud.frequency.setValueAtTime(70, t + 1.0);
+    thud.frequency.exponentialRampToValueAtTime(35, t + 1.18);
+    thudGain.gain.setValueAtTime(0.32, t + 1.0);
+    thudGain.gain.exponentialRampToValueAtTime(0.001, t + 1.22);
+    thud.connect(thudGain);
+    thudGain.connect(this.sfxGain);
+    thud.start(t + 1.0);
+    thud.stop(t + 1.24);
   }
 
   private sfxTone(

@@ -22,8 +22,9 @@ import {
   PASSANT_DIALOG,
   RANDOM_EVENTS,
 } from './gameData';
-import { DogId, GameState, PendingAction, Verb } from './types';
+import { DogId, GameState, PendingAction, SFX, Verb } from './types';
 import { audio } from './audio';
+import { selectMusicTrack } from './musicSelector';
 import { useWalk } from './hooks/useWalk';
 import { parkplatzLevel } from './levels/parkplatz/level';
 import { getInteractionPoint } from './scene/sceneHelpers';
@@ -70,6 +71,47 @@ export function App() {
   const stateRef = useRef(state);
   stateRef.current = state;
 
+  // bark-Animation: when a dog barks (SFX bark-tessa/bark-fufu), flip the
+  // sprite to its bark PNG for ~600ms, then back to whatever the walk hook
+  // returns. Timer ref so rapid re-barks restart the window cleanly.
+  const [tessaBarking, setTessaBarking] = useState(false);
+  const [fufuBarking, setFufuBarking] = useState(false);
+  const tessaBarkTimerRef = useRef<number | null>(null);
+  const fufuBarkTimerRef = useRef<number | null>(null);
+
+  const triggerBarkAnimation = (sfx: SFX | undefined) => {
+    if (sfx === 'bark-tessa') {
+      if (tessaBarkTimerRef.current !== null) {
+        window.clearTimeout(tessaBarkTimerRef.current);
+      }
+      setTessaBarking(true);
+      tessaBarkTimerRef.current = window.setTimeout(() => {
+        setTessaBarking(false);
+        tessaBarkTimerRef.current = null;
+      }, 600);
+    } else if (sfx === 'bark-fufu') {
+      if (fufuBarkTimerRef.current !== null) {
+        window.clearTimeout(fufuBarkTimerRef.current);
+      }
+      setFufuBarking(true);
+      fufuBarkTimerRef.current = window.setTimeout(() => {
+        setFufuBarking(false);
+        fufuBarkTimerRef.current = null;
+      }, 600);
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (tessaBarkTimerRef.current !== null) {
+        window.clearTimeout(tessaBarkTimerRef.current);
+      }
+      if (fufuBarkTimerRef.current !== null) {
+        window.clearTimeout(fufuBarkTimerRef.current);
+      }
+    };
+  }, []);
+
   const tessaWalk = useWalk(parkplatzLevel.dogStartPositions.tessa, {
     walkboxes: parkplatzLevel.walkboxes,
     blocked: parkplatzLevel.blockedAreas,
@@ -90,6 +132,13 @@ export function App() {
     audioStartedRef.current = true;
     audio.start();
     audio.setMusicOn(stateRef.current.musicOn);
+    // Kick off the initial track immediately — the useEffect below would do
+    // it too on the next render, but starting here avoids a perceptible delay
+    // between the first user click and the first audible note.
+    audio.setMusicTrack(selectMusicTrack(stateRef.current));
+    if (!stateRef.current.audioStarted) {
+      setState((s) => ({ ...s, audioStarted: true }));
+    }
   };
 
   const actionLine = useMemo(() => {
@@ -198,7 +247,10 @@ export function App() {
     }
 
     setState(next);
-    if (result.sfx) audio.playSFX(result.sfx);
+    if (result.sfx) {
+      audio.playSFX(result.sfx);
+      triggerBarkAnimation(result.sfx);
+    }
   };
 
   const handleVerbSelect = (v: Verb) => {
@@ -467,6 +519,58 @@ export function App() {
     return () => clearInterval(interval);
   }, []);
 
+  // Music: pick a track for the current game state and tell the audio engine.
+  // The selector is pure; the useEffect only fires the imperative call when
+  // the resulting track key actually changes (or audio has just started).
+  const musicTrack = useMemo(
+    () => selectMusicTrack(state),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- selector reads
+    // only these fields; passing the whole state would over-trigger.
+    [
+      state.showCredits,
+      state.gameEnded,
+      state.questStage,
+      state.duel?.opponent,
+      state.duel?.finished,
+      state.röchelieuActive,
+      state.currentRandomEvent?.id,
+    ],
+  );
+  useEffect(() => {
+    if (state.audioStarted) {
+      audio.setMusicTrack(musicTrack);
+    }
+  }, [musicTrack, state.audioStarted]);
+
+  // Bridge-Beat: Wenn alle drei Prüfungen erfüllt sind, hat
+  // checkQuestProgress röchelieuPending=true gesetzt (mit Bridge-Narration
+  // 'Die Wiese hält den Atem an. Etwas naht.'). Nach 3s spawnt hier der
+  // eigentliche Röchelieu mit seiner eigenen Narration und dem
+  // RandomEvent, das den Boss-Hotspot platziert.
+  useEffect(() => {
+    if (!state.röchelieuPending) return;
+    const t = window.setTimeout(() => {
+      setState((s) => {
+        if (!s.röchelieuPending) return s;
+        return {
+          ...s,
+          röchelieuPending: false,
+          röchelieuActive: true,
+          narration:
+            'Aus dem Schatten des noch geschlossenen Tors humpelt eine Silhouette: Röchelieu, der heisere Mops. Der letzte Hüter. Khrrr.',
+          narrationSpeaker: 'narrator',
+          currentRandomEvent: {
+            id: 'röchelieu-arrives',
+            startedAt: Date.now(),
+            ttl: 999999,
+            hotspotId: 'röchelieu',
+          },
+        };
+      });
+    }, 3000);
+    return () => window.clearTimeout(t);
+  }, [state.röchelieuPending]);
+
   useEffect(() => {
     const t = setTimeout(() => {
       setState((s) =>
@@ -648,6 +752,28 @@ export function App() {
 
   return (
     <div className="game-shell" onClick={startAudioIfNeeded}>
+      {import.meta.env.DEV && (
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            setState((s) => ({ ...s, gateOpen: !s.gateOpen }));
+          }}
+          style={{
+            position: 'fixed',
+            top: 8,
+            right: 8,
+            zIndex: 9999,
+            background: 'magenta',
+            color: 'white',
+            border: '2px solid white',
+            padding: '6px 10px',
+            font: 'bold 12px monospace',
+            cursor: 'pointer',
+          }}
+        >
+          DEV: toggle gate ({state.gateOpen ? 'OPEN' : 'closed'})
+        </button>
+      )}
       <div className="scene-wrap">
         <Scene
           state={state}
@@ -658,6 +784,8 @@ export function App() {
           }
           tessaWalk={tessaWalk}
           fufuWalk={fufuWalk}
+          tessaBarking={tessaBarking}
+          fufuBarking={fufuBarking}
           onSceneClick={handleSceneClick}
           onEditModeChange={setEditMode}
         />

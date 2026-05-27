@@ -87,14 +87,7 @@ body {
 .hotspot {
   position: absolute;
   cursor: pointer;
-  border: 2px dashed transparent;
-  transition: all 0.12s;
   z-index: 2;
-}
-
-.hotspot:hover {
-  border-color: var(--highlight);
-  background: rgba(244, 213, 122, 0.08);
 }
 
 .hotspot-label {
@@ -119,8 +112,6 @@ body {
 }
 
 .hotspot.dynamic {
-  border-color: var(--highlight);
-  background: rgba(244, 213, 122, 0.06);
   z-index: 4;
 }
 
@@ -336,7 +327,7 @@ body {
 .portrait {
   background: #2a2840;
   border: 2px solid #443a6a;
-  flex: 0 0 104px;
+  flex: 0 0 156px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -344,7 +335,7 @@ body {
   cursor: pointer;
   color: var(--text);
   font-family: 'Press Start 2P', monospace;
-  font-size: 10px;
+  font-size: 11px;
   transition: all 0.12s;
 }
 
@@ -359,8 +350,8 @@ body {
 }
 
 .portrait-img {
-  width: 88px;
-  height: 88px;
+  width: 140px;
+  height: 140px;
   background-size: cover;
   background-position: center top;
   image-rendering: auto;
@@ -371,7 +362,7 @@ body {
 }
 
 .portrait-name {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .portrait-fallback {
@@ -1002,6 +993,62 @@ body {
     );
   animation: gate-open-shimmer 2.4s ease-in-out infinite;
   mix-blend-mode: screen;
+}
+
+/* 3D context is established on .gate-root itself rather than on .scene,
+ * because .scene has a `filter` property which makes it a stacking context
+ * that collapses child 3D transforms in some browsers. The translateZ(0)
+ * forces a real GPU layer + 3D rendering context. */
+.gate-root {
+  perspective: 600px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  transform: translateZ(0);
+}
+
+.gate-half {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  backface-visibility: visible;
+  will-change: transform, opacity;
+  /* Default (closing) transition: opacity comes back quickly so the gate is
+   *  visible again immediately when toggled back to closed. */
+  transition:
+    transform 1100ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 200ms ease-out;
+  transform: rotateY(0deg);
+  opacity: 1;
+}
+
+.gate-half-left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.gate-half-right {
+  left: 50%;
+  transform-origin: right center;
+}
+
+/* Open state: swing each half outward into 3D depth + fade out near the
+ * end of the swing, so we hand off cleanly to the painted open-gate
+ * background. Opacity transition is delayed 800ms so the gate stays
+ * visible during most of the swing. */
+.gate-root-open .gate-half {
+  transition:
+    transform 1100ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 350ms ease-in 800ms;
+  opacity: 0;
+}
+
+.gate-root-open .gate-half-left {
+  transform: rotateY(82deg);
+}
+
+.gate-root-open .gate-half-right {
+  transform: rotateY(-82deg);
 }
 
 @keyframes gate-open-shimmer {

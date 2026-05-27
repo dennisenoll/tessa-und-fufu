@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { GameState, NPCEventDefinition, Point } from '../types';
 import { SCENE_URL } from '../assets';
+import { audio } from '../audio';
 import { TessaSprite } from '../sprite/TessaSprite';
 import { FufuSprite } from '../sprite/FufuSprite';
 import { NPCSprite } from '../sprite/NPCSprite';
@@ -14,6 +15,14 @@ import { parkplatzAssets } from '../levels/parkplatz/assets';
 import { parkplatzLevel } from '../levels/parkplatz/level';
 import { depthScale } from '../walkbox';
 import { UseWalkResult } from '../hooks/useWalk';
+import { Gate } from './Gate';
+
+const GATE_GEOMETRY = {
+  left: 43,
+  top: 23,
+  width: 18.3,
+  height: 30,
+};
 
 interface Props {
   state: GameState;
@@ -22,6 +31,10 @@ interface Props {
   glitter: boolean;
   tessaWalk: UseWalkResult;
   fufuWalk: UseWalkResult;
+  /** When true, override TessaSprite's state to 'bark' for the bark
+   *  animation window — see triggerBarkAnimation in App.tsx. */
+  tessaBarking?: boolean;
+  fufuBarking?: boolean;
   onSceneClick?: (x: number, y: number) => void;
   onEditModeChange?: (active: boolean) => void;
 }
@@ -33,11 +46,14 @@ export function Scene({
   glitter,
   tessaWalk,
   fufuWalk,
+  tessaBarking,
+  fufuBarking,
   onSceneClick,
   onEditModeChange,
 }: Props) {
   const status = useAssetStatus(parkplatzAssets);
   const bgUrl = getAssetUrl(status, 'scene-bg') ?? SCENE_URL;
+  const bgOpenUrl = getAssetUrl(status, 'scene-bg-gate-open');
   const [bgError, setBgError] = useState(false);
 
   useEffect(() => {
@@ -46,6 +62,17 @@ export function Scene({
     img.onerror = () => setBgError(true);
     img.src = bgUrl;
   }, [bgUrl]);
+
+  const prevGateOpen = useRef(state.gateOpen);
+  useEffect(() => {
+    if (state.gateOpen && !prevGateOpen.current) {
+      if (import.meta.env.DEV) {
+        console.log('[Scene] gateOpen FLIPPED to TRUE — playing SFX, gate should swing now');
+      }
+      audio.playSFX('gate-open');
+    }
+    prevGateOpen.current = state.gateOpen;
+  }, [state.gateOpen]);
 
   const tessaScale = depthScale(tessaWalk.position.y, parkplatzLevel.depth);
   const fufuScale = depthScale(fufuWalk.position.y, parkplatzLevel.depth);
@@ -68,10 +95,18 @@ export function Scene({
 
   const dogsSorted = [
     { id: 'tessa' as const, y: tessaWalk.position.y, render: () => (
-      <TessaSprite state={tessaWalk.animState} scale={tessaScale} />
+      <TessaSprite
+        state={tessaBarking ? 'bark' : tessaWalk.animState}
+        scale={tessaScale}
+        status={status}
+      />
     )},
     { id: 'fufu' as const, y: fufuWalk.position.y, render: () => (
-      <FufuSprite state={fufuWalk.animState} scale={fufuScale} />
+      <FufuSprite
+        state={fufuBarking ? 'bark' : fufuWalk.animState}
+        scale={fufuScale}
+        status={status}
+      />
     )},
   ].sort((a, b) => a.y - b.y);
 
@@ -92,20 +127,52 @@ export function Scene({
     >
       <div className="scene-overlay" />
 
+      {/* Crossfading "open gate" background. Renders behind everything else
+       *  except the static scene-bg. When state.gateOpen flips to true, this
+       *  layer fades in, hiding the painted gate in scene-bg. Falls back to
+       *  the painted gate if the asset is missing. */}
+      {bgOpenUrl && (
+        <div
+          className="scene-bg-open"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: `url(${bgOpenUrl})`,
+            backgroundSize: '100% 100%',
+            backgroundRepeat: 'no-repeat',
+            opacity: state.gateOpen ? 1 : 0,
+            transition: 'opacity 1100ms ease-in-out',
+            pointerEvents: 'none',
+            zIndex: 0,
+          }}
+        />
+      )}
+
       {state.gateOpen && (
         <div
           className="gate-open-glow"
           style={{
             position: 'absolute',
-            left: '43%',
-            top: '23%',
-            width: '18.3%',
-            height: '30%',
+            left: `${GATE_GEOMETRY.left}%`,
+            top: `${GATE_GEOMETRY.top}%`,
+            width: `${GATE_GEOMETRY.width}%`,
+            height: `${GATE_GEOMETRY.height}%`,
             pointerEvents: 'none',
             zIndex: 1,
           }}
         />
       )}
+
+      <Gate
+        open={state.gateOpen}
+        status={status}
+        left={GATE_GEOMETRY.left}
+        top={GATE_GEOMETRY.top}
+        width={GATE_GEOMETRY.width}
+        height={GATE_GEOMETRY.height}
+        zIndex={2}
+      />
+
 
       {visibleProps.map((prop) => {
         const url = getAssetUrl(status, prop.asset);
@@ -268,7 +335,9 @@ export function Scene({
         );
       })}
 
-      <HotspotEditor scene={parkplatzLevel} onEditModeChange={onEditModeChange} />
+      {import.meta.env.DEV && (
+        <HotspotEditor scene={parkplatzLevel} onEditModeChange={onEditModeChange} />
+      )}
       <AssetStatusOverlay status={status} />
 
       {glitter && <div className="glitter-layer" />}

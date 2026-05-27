@@ -110,7 +110,8 @@ export type SFX =
   | 'success'
   | 'fail'
   | 'hit'
-  | 'röchel';
+  | 'röchel'
+  | 'gate-open';
 
 export interface ActionResult {
   narration?: string;
@@ -166,6 +167,10 @@ export interface GameState {
   normalDuelWon: boolean;
   stockSockeCombined: boolean;
   röchelieuActive: boolean;
+  /** Bridge-Phase: alle drei Prüfungen erfüllt, aber Röchelieu noch nicht
+   *  gespawned. App.tsx hat einen useEffect, der nach 3s den eigentlichen
+   *  Spawn auslöst (narrativer Beat). Nach Spawn wieder false. */
+  röchelieuPending: boolean;
   röchelieuDefeated: boolean;
   knochenVisible: boolean;
   gateOpen: boolean;

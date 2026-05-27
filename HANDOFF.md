@@ -37,61 +37,90 @@ Git-Branch: `main`. Repository ist lokal, noch nicht zu GitHub gepusht.
 
 ## 3. Wo wir gerade stehen
 
-**V1 ist fertig und läuft.** Komplett spielbare Quest, 24 Bell-Duelle, alle
-Easter Eggs, WebAudio-Chiptune. Single-HTML-Build funktioniert.
+**V1 ist fertig und läuft.** Komplett spielbare Quest, 25 Bell-Duelle, alle
+Easter Eggs. Single-HTML-Build funktioniert.
 
-**V2 Phasen 1, 1.5, 1.6, 1.7, 1.8 und 1.9-Teilbundle sind umgesetzt** —
-Spiel ist durchspielbar von Stage 0 bis Stage 4. Aktueller Stand:
+**V2 ist substanziell durch — alle Hauptpunkte aus Phase 1.9 + Phase 4 (Polish-
+Kern) sind umgesetzt.** Spiel ist von Stage 0 bis Stage 4 durchspielbar mit
+sichtbarem Tor-Visual, MP3-Musik, und PNG-Sprites für beide Hunde.
 
-- Engine-Foundation komplett: Level-Schema (`src/levels/parkplatz/*`),
-  prozedurale SVG-Hunde, A*-Pathfinding (`useWalk`), HotspotEditor
-  (Ctrl+Shift+H/W/O/E/S), AssetManifest mit Live-Validierung
-- Story-Premise „Tor öffnen → Park → Knochen holen" implementiert;
-  Quest-Hints sind narrativ verkettet und führend statt SCUMM-vage
-- Item-Namen philosophisch konsistent (Tessas FLAUSCHE-Fell, Sokratische
-  Socke, Sokratischer Stockphilosoph, Kaffeebecher der Erleuchtung)
-- Dynamische Hint-Texte für Info-Tafel, Schild und Tor je nach
-  Quest-Stage
-- Hund-zu-Hund-Interaktion mit Achievements „Symbiose der
-  Persönlichkeiten" und „Gegenseitiges Vertrauen"
-- „Gehe zu" via Click auf leeren Hintergrund (mit Walkbox-Bypass im
-  Editor-Modus)
-- Multi-NPC-Companion-System (Seniorin + Dackel zusammen)
-- NPC-Größen-Skalierung: Menschen `defaultScale: 1.8`, Tiere 1.0,
-  Röchelieu 1.2
-- Jogger + Postbote haben jetzt `pauseAt` → sichtbar
-- Röchelieu-Position synchronisiert mit Hotspot-Klickbox; ID-Mismatch
-  (`roechelieu-arrives` vs `röchelieu-arrives`) gefixt → Boss erscheint
-  jetzt nach Stage-3-Trigger
-- KI-Assets vom User: `scene-bg.png`, 11 NPCs, 3 Props, 9 Item-Icons,
-  `fx-flauschwiese.png`, Occlusion-Maske, **NEU:** `tessa-portrait.png`
-  und `fufu-portrait.png` (noch nicht in UI integriert)
-- CSS-Fix: scene füllt den Container mit `background-size: 100% 100%`
-  statt cover (kein Crop, leichte Streckung wenn Container ≠ 16:9)
-- **Phase 1.9 (Teilbundle, Punkte 2/5/6):**
-  - NPC-Pfützen-Overlap behoben: passant, labrador, anderer-hund, taube
-    haben jetzt pauseAt-x ≥ 50 (raus aus Pfütze x:23.7-43.6); ihre
-    Hotspot-Rects und interactAt-Punkte sind außerhalb der Pfütze
-  - Portrait-PNGs (tessa-portrait.png, fufu-portrait.png) sind in der UI
-    integriert: 88×88 statt 60×60, Portrait-Spalte breiter (Grid
-    0.9/1.1/1.3), bottom-row min-height 220, name 10pt
-  - Alte ungenutzte tessa.jpg/fufu.jpg-Imports entfernt (-333 kB Bundle)
-  - Vertrauen-Gating: „Bellen" auf den fremden Hund startet das Würde-
-    Duell jetzt nur, wenn Achievement „Gegenseitiges Vertrauen" schon
-    erspielt wurde (= beide Hunde haben einander geschnüffelt). Sonst
-    schickt der Hund euch erst zurück zum Schnüffeln. Quest-Hint und
-    Info-Tafel-Text spiegeln das.
+**Engine-Foundation (Phasen 1–1.6):**
+- Level-Schema (`src/levels/parkplatz/*`), A*-Pathfinding (`useWalk`),
+  HotspotEditor (Ctrl+Shift+H/W/O/E/S), AssetManifest mit Live-Validierung
+- Story-Premise „Tor öffnen → Park → Knochen holen" implementiert,
+  Quest-Hints führend statt SCUMM-vage
+- Item-Namen philosophisch konsistent (FLAUSCHE-Fell, Sokratische Socke,
+  Stockphilosoph, Kaffeebecher der Erleuchtung)
+- Hund-zu-Hund-Interaktion mit Achievements
+- „Gehe zu" via Click, Multi-NPC-Companion-System
+- NPC-Größen: Menschen `defaultScale: 1.8`, Tiere 1.0, **Röchelieu jetzt
+  1.5** (vorher 1.2)
+- Jogger/Postbote mit `pauseAt` sichtbar; Röchelieu-Position auf Hotspot
+  synchronisiert; ID-Mismatch (`roechelieu` vs `röchelieu`) gefixt
+
+**Phase 1.9 (Teilbundle 2 + 5 + 6, vollständig durch):**
+- NPC-Pfützen-Overlap behoben
+- Portrait-PNGs in UI: **jetzt 140×140** (vorher 88×88), Button 156 breit,
+  Name 11pt — Portrait-Spalte breiter
+- Vertrauen-Gating: „Bellen" auf fremden Hund nur nach Schnüffel-Achievement
+- Alte tessa.jpg/fufu.jpg-Imports entfernt
+
+**Phase 4 (Polish-Kern, neu umgesetzt):**
+- **Tor-Visual komplett:** [src/components/Gate.tsx](src/components/Gate.tsx)
+  - SVG-Stand-In + automatischer PNG-Override (`gate-left.png` / `gate-right.png`
+    sind beide vom User generiert und in `src/assets/`)
+  - 3D-rotateY-Animation 82° in 1100 ms, Cubic-Bezier ease-out
+  - Perspective auf `.gate-root` selbst (`.scene` hat `filter` → stacking-context
+    blockiert 3D-Kinder; war wesentlicher Bug-Fix)
+  - Opacity-Fadeout der Hälften in den letzten 350 ms → kein Doppel-Tor
+  - Crossfade zwischen `scene-bg.png` und `scene-bg-gate-open.png` (1100 ms
+    `opacity`-Transition) synchron zur Tor-Animation
+  - Tür-Knirsch-SFX `'gate-open'` (bandpass-Sweep 420→180 Hz + Sägezahn-Wobble
+    95→58 Hz + Thud bei +1.0 s)
+  - DEV-Toggle-Button oben rechts (magenta, nur `import.meta.env.DEV`)
+- **Tessa + Fufu PNG-Sprites:** [src/sprite/TessaSprite.tsx](src/sprite/TessaSprite.tsx),
+  [src/sprite/FufuSprite.tsx](src/sprite/FufuSprite.tsx)
+  - PNG-First mit SVG-Fallback, gemeinsamer Resolver
+    [src/sprite/dogAssetResolver.ts](src/sprite/dogAssetResolver.ts)
+  - Alle 6 Sprites pro Hund vorhanden: idle, walk-right, walk-left (gespiegelt),
+    walk-up, walk-down, bark
+  - **Tessa rendert 25% größer** als Fufu (`TESSA_SIZE_MULTIPLIER = 1.25` in
+    TessaSprite.tsx) — sie ist der größere Hund
+  - CSS-Animationen greifen weiter (idle-breathe, walk-bounce), weil `<img>`
+    die Klasse `dog-svg` bekommt
+- **MP3-Musik-System:** [src/audio.ts](src/audio.ts) +
+  [src/musicSelector.ts](src/musicSelector.ts)
+  - 6 Tracks in [src/music/](src/music/): `stage-chill`, `stage-flausch`,
+    `stage-normal`, `stage-dackel`, `stage-finale`, `duel-finale` (~14 MB total)
+  - Auto-Mapping via `selectMusicTrack(state)` mit Prioritätsregel
+    (Credits/Finale > Duel-Opponent > Röchelieu/Stage3 > Dackel-Event >
+    Stage 2/1/Default)
+  - Crossfade 600 ms aus / 800 ms ein, Volume 0.42
+  - `loop = false` + `onended`-Restart (kein hartes Loop-Seam)
+  - Race-safe gegen schnelle State-Wechsel
+  - Chiptune-Code intakt, aber Scheduler nicht mehr gestartet — kann später
+    als nostalgischer Toggle reaktiviert werden
+  - `musicMasterGain` als gemeinsamer Eltern-Gain → `setMusicOn` togglt beide
+    Music-Pfade synchron
+- **Bell-Duell-Inhalt (25 Pairs) durchgegangen mit User (Mai 2026):**
+  - `BELL_DUEL_EASY` (12): 9 editiert, 3 behalten — mehr Lokalisierung
+    (Kassel-Südstadt), Insider (MORPHEUS), schärferer Sprachwitz
+  - `BELL_DUEL_RHYME` (8): komplett unverändert
+  - `BELL_DUEL_BOSS` (5): 2 behalten, 3 editiert/komplett neu — Boss-23 mit
+    politisch-medizinischem Doppelwitz („Brustkorb, der um Republik bittet"),
+    Boss-24 + Boss-25 neu in adliger Diktion. CMI-Hommage in Pair 25 jetzt im
+    Spirit statt 1:1 (Kommentar im Code entsprechend angepasst)
 
 **Was vom Plan offen ist:**
-- **Phase 1.9 (Rest, Punkte 1/3/4)** — siehe §5 unten
-- **Phase 4** (Polish): NPC-Sprite-Sheets (4-Frame Walk), Tessa/Fufu
-  PNG-Sprites, **Tor-Öffnungs-Animation** (`gate-left.png` +
-  `gate-right.png` — Assets noch nicht generiert, war so geplant),
-  PNG-Foreground-Occlusion, Atmosphäre (Wind, Vögel, Pfütze-Reflex)
-- **Phase 5**: Single-HTML-Build & Deploy (Anmerkung: User hat
-  klargestellt, dass das Spiel **niemals öffentlich deployt** wird —
-  Single-HTML-Build bleibt also für Privat-Sharing relevant, kein
-  Hosting auf Netlify/GitHub Pages)
+- **Phase 1.9 Rest:**
+  - Punkt 3: Röchelieu-Boss V2 — beide Hunde gegen ihn, härtere Pair-Pools
+    (siehe Bell-Duell-V2-Plan)
+  - Punkt 4: Dackel + Seniorin visuell synchron (Companion-Offset)
+- **Phase 4 (Rest):** NPC-Sprite-Sheets (4-Frame Walk), bark-Animation triggern
+  (PNG vorhanden, kein Controller), PNG-Foreground-Occlusion, Atmosphäre
+  (Wind, Vögel, Pfütze-Reflex)
+- **Phase 5:** Single-HTML-Build & Deploy (User hat klargestellt: niemals
+  öffentlich, nur Privat-Sharing → kein Hosting auf Netlify/GitHub Pages)
 - **Phase 6 (Backlog, Langzeit) — Bell-Duell V2:** Insult-Sword-Fighting-
   Mechanik (gelerntes Konter-Vokabular pro Tier, Hybrid-Lehrmodus) +
   Content-Schärfung aller 24 Bell-Duell-Pairs nach Pair-für-Pair-Triage
@@ -125,9 +154,8 @@ Spiel ist durchspielbar von Stage 0 bis Stage 4. Aktueller Stand:
   `NPCEventDefinition` + Scene.tsx Render-Pfad branched auf
   `float === true` für linear-interpolated Position. Bestehende NPCs
   bleiben statisch, Float-NPCs werden nach und nach umgestellt.
-- **Side-Issue (Mini-Fix):** Quest-Hint Stage 2 in `App.tsx:47` verrät
-  die Lösung des Wächterin-Rätsels („Wächterin (Taube) bezähmen" → das
-  „(Taube)" weglassen). Details auch im Bell-Duell-Plan-File §Side-Issue.
+- **Side-Issue (erledigt):** Quest-Hint Stage 2 in `App.tsx:47` sagt jetzt
+  „Wächterin des Weges bezähmen" — das verräterische „(Taube)" ist raus.
 
 ---
 
@@ -135,44 +163,42 @@ Spiel ist durchspielbar von Stage 0 bis Stage 4. Aktueller Stand:
 
 („Spur" der letzten Iteration für den neuen Chat.)
 
-- **Phase 1.7 — Quest-Rework:** Story-Premise „Tor öffnen", Item-
-  Umbenennungen, dynamische Schilder-/Tafel-Texte, `gateOpen`-Flag,
-  Knochen-Hotspot hinter Tor verschoben, 3 statt 4 Sub-Quests in
-  Stage 2.
-- **Phase 1.8 — Playtest-Bundle:** NPC-Größen-Skalierung für Menschen,
-  Jogger+Postbote pauseAt, Multi-NPC-Companion-Schema (Dackel beim
-  Seniorin-Event), Röchelieu-Position auf Hotspot abgestimmt, Combine-
-  Fehlertext verbessert, Asset-Größen-Commitment in ASSET_PROMPTS.md.
-- **Röchelieu ID-Hotfix:** `events.ts` und `quest.ts` benutzten
-  `roechelieu-arrives` (oe) statt `röchelieu-arrives` (ö, Konvention im
-  Rest des Codes). Wurde im Lookup nicht gefunden → Boss erschien
-  nie sichtbar. Gefixt.
-- **CSS-Fix für scene-bg:** zwei Iterationen — aspect-ratio-Versuch hat
-  scene auf 0 kollabieren lassen (kein Bild sichtbar), zurück auf
-  `width/height: 100%` + `background-size: 100% 100%`. Tradeoff: leichte
-  Streckung wenn Container ≠ 16:9, dafür kein Crop und Hotspots passen.
-- `npm run typecheck` und `npm run build` laufen sauber.
-- Spiel ist von Anfang bis Stage 4 durchspielbar.
+- **Tor-Visual komplett:** Gate.tsx mit SVG-Stand-In + PNG-Override, 3D-rotateY
+  Animation, perspective auf gate-root (war nötig wegen `.scene` filter-stacking),
+  Opacity-Fadeout, scene-bg-Crossfade, Knirsch-SFX. User hat zwischenzeitlich
+  `gate-left.png`, `gate-right.png` und `scene-bg-gate-open.png` generiert —
+  alle drei jetzt im Spiel sichtbar.
+- **Tessa/Fufu PNG-Sprites:** Refactor von prozeduralem SVG auf PNG-First mit
+  SVG-Fallback. Tessa 25% größer dargestellt (sie ist der größere Hund).
+- **MP3-Musik-System:** 6 Tracks ersetzen Chiptune-Loop. Auto-Mapping auf
+  Game-State, Crossfade, race-safe. Chiptune-Code intakt aber passiv.
+- **Bell-Duell-Content:** 25 Pairs einzeln mit User durchgegangen. EASY-Gruppe
+  primär geschärft (Kassel-Lokalisierung, Insider-Witze, knappere Repliken).
+  BOSS-Gruppe stark editiert (politisch-medizinischer Doppelwitz, neuere
+  aristokratische Diktion). RHYME unverändert.
+- **Röchelieu jetzt `defaultScale: 1.5`** (vorher 1.2) für mehr Boss-Präsenz.
+- **Portraits 140×140** (vorher 88×88), Buttons 156 breit, Name 11pt.
+- `npm run typecheck` und `npm run build` laufen sauber. MP3s und PNG-Assets
+  alle im dist/.
 
 ---
 
 ## 5. Was als nächstes zu tun ist
 
-**Phase 1.9 — Playtest-Bundle 2** (Punkte 2, 5, 6 sind erledigt,
-siehe §3 oben — hier nur noch der Rest):
+**Phase 1.9 Rest:**
 
-1. **Tor öffnet sich visuell nicht** — Phase-4-Asset (gate-left/right)
-   noch nicht generiert. Workaround: knochen-prop mit CSS-Glow/Pulse
-   sichtbarer machen, oder Tor-Hotspot visuell hervorheben.
-3. **Röchelieu-Boss: beide Hunde gegen ihn, härtere Pairs** — Multi-Dog-
-   Boss-Variante mit 6 Würde-Punkten und schwierigeren Pair-Pool.
-4. **Dackel + Seniorin nicht visuell synchron** — Companion-Offset
-   feinjustieren ODER `npc-seniorin.png` neu generieren mit Dackel
-   im Bild.
+1. **Röchelieu-Boss V2:** Multi-Dog-Boss-Variante mit 6 Würde-Punkten und
+   schwierigerem Pair-Pool. Beide Hunde gegen Röchelieu. (Plan-File:
+   `~/.claude/plans/ich-finde-dieses-duell-mutable-aho.md`.)
+2. **Dackel + Seniorin nicht visuell synchron:** Companion-Offset feinjustieren
+   ODER `npc-seniorin.png` neu rendern mit Dackel im Bild.
 
 **Phase 4 (Polish, später):**
-- NPC-Sprite-Sheets (4 Frames Walk)
-- Tessa/Fufu PNG-Sprites (statt prozedural)
+- NPC-Sprite-Sheets (4 Frames Walk-Cycle — aktuell statische Sprites)
+- bark-Animation triggern bei „Bellen"-Verb (PNG vorhanden, kein Controller setzt
+  derzeit den State)
+- Atmosphäre-NPCs floaten (jogger, radfahrer, postbote, labrador, kind) — slow
+  horizontal drift via CSS-Transition
 - Tor-Animation: `gate-left.png` + `gate-right.png` rotieren bei
   Röchelieu-Spawn — Assets noch nicht generiert, war so geplant
 - Foreground-Occlusion-PNG-Overlay (zusätzlich zu Polygon-Occluder)
@@ -263,6 +289,13 @@ npm run build
 
 # Single-HTML-Build (für Download/Share):
 npm run build:single
+
+# Portable Windows .exe bauen (Standalone-App, läuft ohne Install):
+npm run build:exe
+# Ergebnis: release/TessaUndFufu-Portable.exe (~113 MB, inkl. Chromium)
+
+# Electron-Schnelltest ohne EXE-Bake (lädt dist-single in Electron-Window):
+npm run electron
 
 # TypeScript checken ohne Build:
 npm run typecheck

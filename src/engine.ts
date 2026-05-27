@@ -46,6 +46,7 @@ export function createInitialState(): GameState {
     normalDuelWon: false,
     stockSockeCombined: false,
     röchelieuActive: false,
+    röchelieuPending: false,
     röchelieuDefeated: false,
     knochenVisible: false,
     gateOpen: false,
@@ -635,6 +636,13 @@ function resolveBark(
   }
 
   if (id === 'dackel' && !state.duel) {
+    if (!state.achievementsUnlocked.includes('gegenseitiges-vertrauen')) {
+      return {
+        narration:
+          'Der Dackel knurrt, hält dann aber inne. „Erst schnüffelt ihr euch ab. Dann redet ihr mit mir."',
+        sfx,
+      };
+    }
     return {
       narration: 'Der Dackel knurrt und stellt sich. Es geht los.',
       sfx,
@@ -937,34 +945,34 @@ export function actionSentence(
 }
 
 export function checkQuestProgress(state: GameState): Partial<GameState> | null {
-  // Hauptpfad: Stage 2 → 3, wenn alle drei Prüfungen erfüllt sind
+  // Hauptpfad: Stage 2 → 3 (Bridge-Phase), wenn alle drei Prüfungen
+  // erfüllt sind. Setzt nur röchelieuPending — der eigentliche Spawn von
+  // Röchelieu erfolgt erst nach 3s (App.tsx useEffect auf röchelieuPending).
+  // Gibt dem Spieler einen Moment, den Übergang zu spüren.
   if (
     state.questStage === 2 &&
     state.taubeDistracted &&
     state.normalDuelWon &&
     state.stockSockeCombined &&
-    !state.röchelieuActive
+    !state.röchelieuActive &&
+    !state.röchelieuPending
   ) {
     return {
       questStage: 3,
-      röchelieuActive: true,
+      röchelieuPending: true,
       narration:
-        'Drei Prüfungen bestanden. Aus dem Schatten des noch geschlossenen Tors humpelt eine Silhouette: Röchelieu, der heisere Mops. Der letzte Hüter. Khrrr.',
+        'Drei Prüfungen bestanden. Die Wiese hält den Atem an. Etwas naht.',
       narrationSpeaker: 'narrator',
-      currentRandomEvent: {
-        id: 'röchelieu-arrives',
-        startedAt: Date.now(),
-        ttl: 999999,
-        hotspotId: 'röchelieu',
-      },
     };
   }
 
-  // Self-Repair: questStage steht auf 3, aber röchelieuActive ist falsch
-  // (State-Desync) → reaktivieren, falls noch nicht besiegt
+  // Self-Repair: questStage steht auf 3, aber weder röchelieuActive noch
+  // röchelieuPending — der Spawn wurde verschluckt (State-Desync nach
+  // Reload/Bug) → direkt reaktivieren ohne Bridge.
   if (
     state.questStage === 3 &&
     !state.röchelieuActive &&
+    !state.röchelieuPending &&
     !state.röchelieuDefeated
   ) {
     return {

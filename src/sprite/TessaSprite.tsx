@@ -1,9 +1,12 @@
 import { DogAnimState } from '../types';
+import { AssetStatus } from '../scene/AssetManifest';
+import { resolveDogSprite } from './dogAssetResolver';
 import './dog-sprite.css';
 
 interface Props {
   state: DogAnimState;
   scale?: number;
+  status?: AssetStatus | null;
 }
 
 const FUR = '#c69152';
@@ -13,22 +16,47 @@ const BLESS = '#f5e4c4';
 const SNOUT = '#3a2820';
 const OUTLINE = '#1a0f08';
 
-export function TessaSprite({ state, scale = 1 }: Props) {
-  const flipped = state === 'walk-left';
+/** Tessa is a larger dog than Fufu — render her 25% larger so the size
+ *  difference between the two characters reads correctly. */
+const TESSA_SIZE_MULTIPLIER = 1.25;
+
+export function TessaSprite({ state, scale = 1, status }: Props) {
+  const { url, flip } = resolveDogSprite('tessa', state, status ?? null);
+  // .flipped wrapper class drives CSS scaleX(-1) on .dog-svg (used for both <img> and <svg>).
+  // For PNG: flip == true when we mirror walk-right asset for walk-left state.
+  // For SVG fallback: preserve legacy behavior (flip = state === 'walk-left').
+  const flippedClass = url ? flip : state === 'walk-left';
+  const effectiveScale = scale * TESSA_SIZE_MULTIPLIER;
+
   return (
     <div
-      className={`dog-sprite tessa-sprite state-${state} ${flipped ? 'flipped' : ''}`}
-      style={{ transform: `translate(-50%, -100%) scale(${scale})` }}
+      className={`dog-sprite tessa-sprite state-${state} ${flippedClass ? 'flipped' : ''}`}
+      style={{ transform: `translate(-50%, -100%) scale(${effectiveScale})` }}
     >
-      <svg viewBox="0 0 100 100" className="dog-svg" width="120" height="120">
-        <ellipse cx="50" cy="96" rx="28" ry="3" fill="rgba(0,0,0,0.3)" />
+      {url ? (
+        <img
+          src={url}
+          alt="Tessa"
+          className="dog-svg"
+          draggable={false}
+          style={{
+            width: 120,
+            height: 120,
+            imageRendering: 'pixelated',
+            pointerEvents: 'none',
+          }}
+        />
+      ) : (
+        <svg viewBox="0 0 100 100" className="dog-svg" width="120" height="120">
+          <ellipse cx="50" cy="96" rx="28" ry="3" fill="rgba(0,0,0,0.3)" />
 
-        {state === 'walk-up' || state === 'walk-down' ? (
-          <TessaFrontBack state={state} />
-        ) : (
-          <TessaSide state={state} />
-        )}
-      </svg>
+          {state === 'walk-up' || state === 'walk-down' ? (
+            <TessaFrontBack state={state} />
+          ) : (
+            <TessaSide state={state} />
+          )}
+        </svg>
+      )}
     </div>
   );
 }
