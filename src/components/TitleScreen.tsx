@@ -1,8 +1,24 @@
 import { TITLE_URL } from '../assets';
 import { worldArt } from '../world/art';
+import './TitleScreen.css';
 
 export function TitleScreen({ onStart, onContinue }: { onStart: () => void; onContinue?: () => void }) {
-  return <main className="title-screen" style={{ backgroundImage: `url(${worldArt('title') ?? TITLE_URL})` }}>
+  return <main className="title-screen title-screen--fufu-plan">
+    <div className="title-scene">
+      <img className="title-scene-art" src={worldArt('title') ?? TITLE_URL}
+        alt="Tessa und Fufu am See. Ein kleiner schwarzer Hund steht weit entfernt auf dem Weg zum Tempel." />
+      <img className="title-distant-dog" src={worldArt('npc-sunny')} alt="" aria-hidden="true" />
+      <aside className="title-fufu-thought" aria-label="Fufus kühner Plan">
+        <span className="title-thought-label">Fufu denkt</span>
+        <p>„Der Hund da hinten.<br />Ich sollte mich vorstellen.“</p>
+      </aside>
+      <svg className="title-thought-trail" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <ellipse cx="936" cy="705" rx="10" ry="8" />
+        <ellipse cx="968" cy="729" rx="8" ry="6" />
+        <ellipse cx="999" cy="749" rx="6" ry="4.5" />
+        <ellipse cx="1032" cy="762" rx="4" ry="3" />
+      </svg>
+    </div>
     <div className="title-copy">
       <p className="eyebrow">Die Karlsaue ruft. Fufu erwägt eine Antwort.</p>
       <h1>Tessa <span>&amp; Fufu</span></h1>
@@ -10,7 +26,7 @@ export function TitleScreen({ onStart, onContinue }: { onStart: () => void; onCo
       <p>Ein gelbes Tor, ein uralter Baum und eine Insel voller Versprechen.
         Zwei Hündinnen treten die Reise an. Eine davon hat Brombeeren eingeplant.</p>
       <blockquote>„Ich habe einen Plan.“ <span>— Tessa</span><br />
-        „Meiner führt weiter.“ <span>— Fufu</span></blockquote>
+        „Ich gehe schon mal vor.“ <span>— Fufu</span></blockquote>
       {onContinue && <button className="start-adventure" onClick={onContinue}>Spaziergang fortsetzen</button>}
       <button className={onContinue ? 'new-adventure' : 'start-adventure'} onClick={onStart}>{onContinue ? 'Von vorne schnüffeln' : 'Leinen los!'}</button>
       <p className="title-instructions">Verb wählen. Objekt anklicken. Unfug ausprobieren.<br />

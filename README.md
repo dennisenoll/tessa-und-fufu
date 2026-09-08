@@ -2,7 +2,7 @@
 
 Ein deutsches SCUMM-Point-and-Click-Abenteuer mit zwei Hunden, zehn Verben, sieben Orten der Karlsaue und erstaunlich viel Gesprächsbedarf. Die Erweiterung vom 8. September 2026 führt vom gelben Tor über Eiche, Schildkröten und Brombeeren zur Brücke und Schwaneninsel. Der Kirschgarten/Baumkreis ist ein optionaler Seitenpfad. **Der Knochen wartet erst am Inseltempel.**
 
-Dies ist die laufende Erweiterung. Neue Ortsfotos, Dennis’ konkrete Rückruf-Regie und die vollständige ElevenLabs-Produktion stehen noch aus. Der aktuelle kleine Stand enthält bereits die zusammenhängende Geschichte und beide Inselwege; er enthält **noch kein fertig entwickeltes Rückrufsystem**. Siehe [Arbeitsstand](STATUS.md), [Plan](PLAN.md) und [Prüfbericht](docs/QA.md).
+Dies ist ein **geprüfter spielbarer Zwischenstand** mit Dennis’ neuen Ortsfotos und seiner bestätigten Rückruf-Regie. Kirschgarten-/Brombeerbilder, neun Lernfragen, „Hundeerziehung 101“ und Rückruf sind eingebunden; die geänderten Szenen wurden im Browser bedient und neu gebaut. Die tatsächliche ElevenLabs-Produktion und Dennis’ persönliche Ortsabnahme bleiben offen. Siehe [Arbeitsstand](STATUS.md), [Erfolgscheckliste](PLAN.md) und [Prüfbericht](docs/QA.md).
 
 ## Starten
 
@@ -14,7 +14,7 @@ Nach einem neuen Build stehen diese Ausgabeziele zur Verfügung:
 - `dist-single/index.html`: eine HTML-Datei mit eingebetteten Bildern und vorhandener Musik.
 - `release/TessaUndFufu-Portable.exe`: portable Windows-Ausgabe.
 
-Alle drei Ausgaben wurden für diesen Stand neu gebaut. Die Einzeldatei wurde im Browser gestartet und mit Speichern/Fortsetzen geprüft; 14 Paketprüfungen bestätigen die eingebetteten Medien und die Übereinstimmung der Windows-Ausgabe. Das Windows-Fenster selbst wurde noch nicht durchgespielt. Einzelheiten und verbleibende Prüfungen stehen im [Prüfbericht](docs/QA.md).
+Die überarbeiteten Ausgaben wurden am **8. September 2026** neu gebaut: **3.501 automatische Prüfungen**, Typprüfung und **14 Paketprüfungen** bestanden. Die Paketprüfung um 09:26:53 Uhr MESZ bestätigt die lokal eingebetteten Medien einschließlich der beiden Ersatzkulissen. Tor, neue Duelle, Rückruf, neun Lernfragen und Brombeerbegegnung wurden im Browser geprüft. Die vollständigen Wetterwege bis zum Ende gehören zum gesondert dokumentierten früheren Stand bei `9e1ac31`; sie wurden nach dieser Überarbeitung nicht nochmals vollständig gespielt. Das Windows-Fenster selbst wurde bisher nicht durchgespielt. Einzelheiten stehen im [Prüfbericht](docs/QA.md).
 
 ## Steuerung
 
@@ -22,7 +22,7 @@ Alle drei Ausgaben wurden für diesen Stand neu gebaut. Die Einzeldatei wurde im
 2. „Benutze“ verbindet Inventarstück und Szenenobjekt, auch in umgekehrter Auswahlreihenfolge. „Kombiniere“ verbindet zwei Inventarstücke. Die Porträts wechseln zwischen den Hunden.
 3. **Tessa bellt. Fufu bleibt still:** Ihre Würde erscheint als Blick und Gedanken. Für die Bell-Duelle Tessa wählen.
 4. **Karte & Notizen** zeigt Orte, direkte Wege und das Journal. Erreichbare Nachbarorte können angeklickt werden. **Spuren zeigen** macht Interaktionsbereiche sichtbar. „Gedanken ordnen“ liefert einen nächsten Hinweis.
-5. Escape verwirft einen laufenden Auftrag bzw. schließt das vordere Dialogfenster. Eine neue Aktion oder ein Hundwechsel ersetzt den vorherigen Laufauftrag.
+5. Escape verwirft einen gewöhnlichen Auftrag bzw. schließt das vordere Dialogfenster. Eine neue Aktion oder ein Hundwechsel ersetzt gewöhnliche Laufaufträge; die kurzen inszenierten Eintritts- und Rückrufläufe werden bis zu ihrem Ziel geschützt.
 6. Duelle bieten **vier Antworten**, höchstens **drei Runden** und benötigen **zwei Rundensiege**. Die ausgleichende Antwort verursacht einen Rundengleichstand. Ohne zwei Siege endet das Duell unentschieden; Niederlage und Gleichstand sind wiederholbar. Nach dem Lesen der Reaktion führt „Nächster Schlagabtausch“ weiter.
 
 Auf der **Brücken-Spielfläche**: A/D oder Pfeiltasten laufen, W/Pfeil hoch/Leertaste springen, S vorsichtig gehen, **Q** den Hund wechseln. Tab bedient die Schaltflächen. Die sichtbaren Richtungsknöpfe dienen auch der Touchbedienung. Beide Hunde müssen einzeln hinüber; jeder sichere Stein setzt ihren eigenen Zwischenstand. Die zuschaltbare **Sprunghilfe** führt Stein für Stein weiter. Escape führt zurück ans Ufer. Die Weltreise verläuft vom südlichen Zugang aus Richtung Siebenbergen nordwärts zur Insel; der Sprungabschnitt ist dafür seitlich dargestellt.
@@ -39,21 +39,23 @@ Der **vorhandene lokale Soundtrack** begleitet Orte, Duelle und Finale. Das ist 
 
 1. Tessas Fell mit der Wiese benutzen und die Info-Tafel ansehen. Tessa an Fufu und Fufu an Tessa schnüffeln lassen. Als Tessa Mila anbellen und zwei Runden gewinnen.
 2. Taube mit Stock oder Leckerli ablenken, alternativ dreimal als Tessa anbellen. Am Müll schnüffeln; Socke mit Stock kombinieren. Falls der Stock bereits im Hybrid steckt, bleibt die Taubenlösung durch Bellen oder Leckerli verfügbar.
-3. Röchelieu als Tessa herausfordern, zwei Runden gewinnen und den Siegesdialog schließen. Das Tor führt zur Eiche, noch nicht zum Knochen. Basti, Sunny und Morpheus können zuvor optional auftauchen; Fufus Brombeer-Ausrede beendet das Gespräch ohne Duell.
+3. Röchelieu als Tessa herausfordern, zwei Runden gewinnen und den Siegesdialog schließen. Das Tor führt zur Eiche, noch nicht zum Knochen. Basti, Sunny und Morpheus erscheinen erst am Brombeerbusch.
 4. An der Eiche die große Höhle oder den Eremiten beobachten. Die getrennte Geocache-Nische ansehen und den Zettel abschreiben. Nichts aus dem Lebensraum nehmen. Die Notiz kann auch nach dem Brombeerbesuch nachgeholt werden.
 5. **Zuerst die Schildkröten am Ast kennenlernen**, dann zum Brombeerbusch gehen. Fufu wählen, den Helfermenschen ansprechen und pflücken lassen. Basti mit Fufus Brombeer-Ausrede verabschieden; bei Morpheus Abstand halten. Mit Beeren und Eichen-Notiz zu den Schildkröten zurückkehren und die Beeren anbieten.
 6. **Frostweg:** Als Fufu im Schildkrötengespräch den Frostgedanken wählen. **Wasseruhr-Weg:** Die Wasseruhr erklären lassen, über die Eiche zum Tor zurückkehren, die Zauberkurbel aus dem Kasten nehmen und bei den Schildkröten mit dem Wasserzeichen benutzen. Ein tatsächlich geöffneter Weg bleibt für diesen Durchlauf erhalten.
 7. Zum südlichen Brückenanfang gehen. Beide Hunde über die sicheren Steine bringen, bei Bedarf mit Sprunghilfe; danach die Schwaneninsel betreten.
 8. Am Tempel gemeinsam suchen: Tessa schnüffelt, Fufu behält den Überblick. Den sichtbar gewordenen Knochen in der Nische nehmen.
 
-Optional ab Eiche: Kirschgarten besuchen. Tessa bleibt unten am Stamm, der Waschbär oben. Die drei Beobachtungsfragen beantworten; falsche Antworten dürfen wiederholt werden. Anschließend zum Hauptweg zurückkehren und die Schildkröten nach dem Bonus-Hinweis fragen. Frieda bietet Fufu eine optionale Spielpause. Das Quiz und der Seitenpfad ersetzen kein bereits abgenommenes praktisches Rückrufsystem.
+Optional ab Eiche: Kirschgarten besuchen. Tessa bleibt unten am Stamm, der Waschbär oben. Neun Lernfragen behandeln Verhalten und Lernen; falsche Antworten dürfen wiederholt werden. Die aufklappbaren Karten „Hundeerziehung 101“ erklären die Begriffe. Frieda bietet Fufu eine optionale Spielpause.
+
+Der davon unabhängige Rückruf folgt Dennis’ bestätigter Szene: Tessas Rückblick abwarten, das zuvor geübte Signal **„Zuuuuuu mir“** geben und ihr Ankommen mit einem Leckerli belohnen. Wer ohne Belohnung weitergeht, erlebt Tessas Rückkehr zum Stamm und kann es erneut versuchen. Erfolg, Fehlversuch, Wiederholung sowie erhaltener Abschluss nach Neuladen und Wiederbesuch wurden im Browser geprüft. Die Szene ist keine allgemeine Rückrufgarantie.
 
 </details>
 
 ## Prüfen, bauen und zusammenarbeiten
 
 ```text
-npm test                # Welt, Duelle, Speicherstände, Brückenphysik, Musik, Sprachspieler
+npm test                # Welt, Duellregie, Rückruf, Speicherstände, Brücke, Musik, Sprachspieler
 npm run typecheck       # TypeScript
 npm run build           # Browserausgabe in dist/
 npm run build:single    # eingebettete HTML-Datei in dist-single/
@@ -65,7 +67,8 @@ Die Codex-Erweiterung liegt auf **`codex/karlsaue-expansion`** in der isolierten
 
 - [Higgsfield-Bildwelt und Produktionsbelege](docs/WORLD_ART.md)
 - [Reale Vorlagen, Quellen und Grenzen](docs/WORLD_SOURCES.md)
+- [Quellen der Lernfragen und Lernkarten](docs/DOG_LEARNING_SOURCES.md)
 - [ElevenLabs-Auftrag für Claude Code](docs/CLAUDE_AUDIO_PROMPT.md)
 - [Aktuelle Prüfungen und verbleibende Abnahme](docs/QA.md)
 
-Der Kirschgarten nutzt bisher ältere Nutzerfotos; der Brombeerbereich bleibt bis zu aktuellen Bodenaufnahmen vorläufig. Die Brücke folgt Dennis’ bestätigter Süd-Nord-Richtung, ihre Bauform ist eine frei gestaltete Spielrekonstruktion. Alte Bildoriginale und Produktionsbelege bleiben getrennt von den kompakten Laufzeitdateien erhalten.
+Die aktuellen Kulissen nutzen drei neue Ortsfotos. Dennis bestätigte für Brombeeren: Wasser links, hoher Busch rechts, Fufu als eigene Figur und der Tempel klein und teilweise verdeckt dahinter. Der Kirschgarten folgt dem grünen Baumkreis mit Bänken und ohne Wasser. Die Brücke folgt Dennis’ bestätigter Süd-Nord-Richtung, ihre Bauform ist eine frei gestaltete Spielrekonstruktion. Fotovorlagen und Generierungsoriginale bleiben getrennt von den kompakten Laufzeitdateien.

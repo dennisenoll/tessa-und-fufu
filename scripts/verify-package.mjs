@@ -17,7 +17,7 @@ const report = {
   checks: [], limitations: [
     'Static package audit; it does not run Electron or replace browser gameplay, keyboard, sound or visual testing.',
     'Exact-byte private-photo checks detect supplied originals; source/archive path checks complement them, not a general image-recognition privacy claim.',
-    'Remote literals used solely as React error-documentation links or XML namespaces are not runtime downloads.',
+    'Remote literals used solely as reference links, React error-documentation links or XML namespaces are not runtime downloads.',
   ],
 };
 const check = (name, passed, detail) => { report.checks.push({ name, passed, ...(detail === undefined ? {} : { detail }) }); };
@@ -85,8 +85,11 @@ try {
 
   const remoteLiterals = [...new Set(html.match(/https?:[^\s"<>`]+/g) ?? [])];
   const inertUrls = new Set(['https://reactjs.org/docs/error-decoder.html?invariant=', 'http://www.w3.org/1999/xlink', 'http://www.w3.org/XML/1998/namespace', 'http://www.w3.org/2000/svg', 'http://www.w3.org/1998/Math/MathML', 'http://www.w3.org/1999/xhtml']);
+  // Exact learning-source hyperlinks are opened only by the reader; media remains local.
+  const referenceLinks = new Set(['https://openstax.org/books/psychology-2e/pages/6-2-classical-conditioning', 'https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning', 'https://avsab.org/resources/position-statements/']);
   report.remoteLiterals = remoteLiterals;
-  check('No remote CDN/provider/resource URL in bundled HTML', remoteLiterals.every(url => inertUrls.has(url)), remoteLiterals.filter(url => !inertUrls.has(url)));
+  report.referenceLinks = remoteLiterals.filter(url => referenceLinks.has(url));
+  check('No remote asset/provider URL beyond exact documentation hyperlinks', remoteLiterals.every(url => inertUrls.has(url) || referenceLinks.has(url)), remoteLiterals.filter(url => !inertUrls.has(url) && !referenceLinks.has(url)));
   check('No reference-photo or originals-archive path in bundled HTML', !/new_asset_photo_grundlagen|iCloud Photos|assets[\\/]world[\\/]originals|cloudfront\.net|higgsfield\.ai|api\.elevenlabs/i.test(html));
 
   const archiveFiles = asar.listPackage(asarPath);

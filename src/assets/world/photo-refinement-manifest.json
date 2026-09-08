@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "createdAt": "2026-09-08",
+  "purpose": "Refine the two playable backgrounds from the three new user photographs.",
+  "status": "completed",
+  "userConfirmed": {
+    "kirschgarten": "Kirschgarten/Baumkreis; no water. Ground photograph plus upward canopy photograph.",
+    "brombeeren": "Exact new photograph view confirmed: water left, bramble wall right; add Fufu as independent runtime sprite and a small partly obscured temple behind bush edge."
+  },
+  "originalPhotoPolicy": "Source photos remain outside Git and the game package. Original generated PNG outputs are archived locally in ignored originals/.",
+  "references": [
+    {
+      "name": "Kirschgarten_Baumkreis.jpeg",
+      "sourceRelativePath": "new_asset_photo_grundlagen/iCloud Photos/Kirschgarten_Baumkreis.jpeg",
+      "mediaId": "f1fd7ea7-ea54-4fc2-826c-9a003b0a982c",
+      "sourceFileId": "file_00000000179081f4845b6009a21dd882",
+      "bytes": 3689715,
+      "role": "Ground-level geography, irregular tree circle, green benches, gravel path."
+    },
+    {
+      "name": "Baumkreis_Kirschgarten_bottom_up.JPEG",
+      "sourceRelativePath": "new_asset_photo_grundlagen/iCloud Photos/Baumkreis_Kirschgarten_bottom_up.JPEG",
+      "mediaId": "970d0acb-db28-4747-80df-cd655d37fea2",
+      "sourceFileId": "file_00000000a1e481f481c0aa5c9f96c481",
+      "bytes": 12998017,
+      "role": "Green canopy and high central sky opening only; not a replacement ground camera."
+    },
+    {
+      "name": "brombeer_Bush_mit_Tessa.jpg",
+      "sourceRelativePath": "new_asset_photo_grundlagen/iCloud Photos/brombeer_Bush_mit_Tessa.jpg",
+      "mediaId": "b71d4594-fe53-4606-b072-5aa962d6baf5",
+      "sourceFileId": "file_00000000454082109aa1096aba533d88",
+      "bytes": 742462,
+      "role": "Confirmed shore view, water left, dense tall bush right, grass strip, faint distant temple."
+    }
+  ],
+  "jobs": [
+    {
+      "index": 1,
+      "params": {
+        "model": "nano_banana_pro",
+        "aspect_ratio": "16:9",
+        "resolution": "2k",
+        "count": 1,
+        "prompt": "Create ONE finished 16:9 playable background for the 2D point-and-click adventure Tessa & Fufu. The FIRST reference is a newly supplied real photograph of the Kirschgarten/Baumkreis in Karlsaue, Kassel: FOLLOW THIS LOCATION FAITHFULLY. The SECOND reference is looking vertically upward at the same tree circle; use it ONLY for the dense interlocking green canopy and the small central opening of blue sky, NOT as the camera angle. The THIRD reference is the previous game background and supplies ONLY its accomplished late-1990s SCUMM hand-painted pixel-art language: crisp clustered pixels, dark readable contour, rich subtle shading; do not copy its invented layout, open skyline or autumn-yellow palette. Redraw a natural ground-level panoramic view of this real intimate tree circle. Mature irregular thick gray-brown trunks around a circular gray gravel clearing/path; dark green wooden park benches facing inward around the circle, including the BACK of one green bench in the near middle foreground and distant front-facing green benches. Living green grass beyond, deep green leafy ceiling filling the top half, sparse warm sunlight filtering through, dense foliage at the edges with only a modest high central sky opening. The circle is surrounded by open park meadow visible between trunks, no water anywhere. Main two near trunks frame left at roughly x18% and right at roughly x84%; right trunk reaches walkable ground at y78%. From the right near tree a clearly readable thick gently horizontal branch projects left into upper central space at roughly x66% y30%, leaving room for a separately drawn raccoon to sit on it. This is ordinary tree anatomy, not a wooden platform. Show a fully reachable empty patch of ground just left of that trunk root for a separately drawn dog looking upward, and a continuous unobstructed near grass/gravel strip across the lower 20% for walking sprites. Preserve the reference's green benches, irregular tree placement and sheltered atmosphere, adapt by widening landscape rather than stretching the portrait. REMOVE the photographed dog; background only: absolutely no animals, people, raccoon, dog silhouettes, lettering, signs, interface, border, collage, photoreal patches. Do not create an orchard, pink blossoms, rows of ornamental cherry trees, water, distant temple, elaborate gardens or wooden walkway.",
+        "medias": [
+          {
+            "role": "image",
+            "value": "f1fd7ea7-ea54-4fc2-826c-9a003b0a982c"
+          },
+          {
+            "role": "image",
+            "value": "970d0acb-db28-4747-80df-cd655d37fea2"
+          },
+          {
+            "role": "image",
+            "value": "492603a4-32bb-4f78-8afe-422fe8ffa342"
+          }
+        ]
+      },
+      "jobId": "e1243ee5-de49-4ed8-9b45-be644824ece6",
+      "runtimeFilename": "kirschgarten.webp",
+      "status": "completed",
+      "reportedModel": "nano_banana_2",
+      "accepted": true,
+      "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_065224_e1243ee5-de49-4ed8-9b45-be644824ece6.png",
+      "archive": "originals/kirschgarten-photo-refinement-e1243ee5.png",
+      "sourceSha256": "1918d81271cf2b954fd408d869745eafa237921b55c1b5cc40f3a6ebb0893af9"
+    },
+    {
+      "index": 2,
+      "params": {
+        "model": "nano_banana_pro",
+        "aspect_ratio": "16:9",
+        "resolution": "2k",
+        "count": 1,
+        "prompt": "Create ONE finished 16:9 playable background for the 2D point-and-click adventure Tessa & Fufu. FIRST reference is the exact real blackberry shore photograph with Tessa; reproduce THIS VIEW and its spatial order faithfully, expanded gently to panoramic 16:9. Second reference provides ONLY our accomplished late-1990s SCUMM hand-painted pixel-art style, crisp clustered pixels, subtle dark contours and rich natural shading; reject its inaccurate broad gravel path and low bushes. Third reference supplies ONLY the architectural design of the distant small white classical temple with muted green copper dome on Schwaneninsel. Real location composition: calm water IMMEDIATELY LEFT; a tall dense natural WALL of tangled blackberry canes fills the RIGHT half, sloping down into distance at center; heavy clusters of recognisable ripe almost-black purple blackberries at human hand height; a NARROW uneven grass-and-dirt shore strip lies between hedge and water in the lower foreground. Opposite shore dark green trees; a nearer tree-covered point narrows the water in the middle distance; blue summer sky and softly textured cream-gray clouds in upper left. Camera looks diagonally along the shore with the water on its left and hedge on its right. At the far receding left edge of the blackberry hedge, approximately x43% y48%, a SMALL PART of the pale classical temple is visible BEHIND the vegetation as subtly suggested in the real photo: only a little muted green roof/dome and pale upper wall/column fragment, mostly occluded, realistic distant scale with visible fragment less than 4% of image width. Do not move the temple into the foreground or turn it into a dominant landmark. Keep the foreground grass strip clear enough for two separate dog sprites with feet around y84-92%, one near x40%, another near x64%; the shore edge slopes from x0% y88% toward x32% y67%. The bush rises from lower-right ground, not from the water; preserve the height and density shown in the actual photo. Late-summer green vegetation, soft pleasant light, readable ground details. REMOVE the photographed dog completely and do not paint any replacement: Tessa and Fufu are separate animated game sprites added later. Absolutely no people, animals, dogs, ducks, raccoon, bicycle, boats, signs, lettering, interface, borders, extra buildings, broad gravel path, fence or boardwalk. Whole image drawn consistently in sophisticated pixel art with no photographic remnants.",
+        "medias": [
+          {
+            "role": "image",
+            "value": "b71d4594-fe53-4606-b072-5aa962d6baf5"
+          },
+          {
+            "role": "image",
+            "value": "b9c2d516-46a9-4ce4-a8fd-179a9da6624c"
+          },
+          {
+            "role": "image",
+            "value": "bf7d474c-66cc-4dbc-88de-14406a9c0e7c"
+          }
+        ]
+      },
+      "jobId": "792ebfe7-9904-4eb9-97f1-9d1cef198599",
+      "runtimeFilename": "brombeeren.webp",
+      "status": "completed",
+      "reportedModel": "nano_banana_2",
+      "accepted": false,
+      "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_065224_792ebfe7-9904-4eb9-97f1-9d1cef198599.png",
+      "archive": "originals/brombeeren-photo-refinement-792ebfe7.png",
+      "sourceSha256": "21f2409270dfc33eac6a54820065724d50b4e3cae808c5614cd4bc599da17f24",
+      "rejectedBecause": "Temple visible footprint about 5.5 percent of image width; too large and insufficiently hidden relative to requested subtle distant hint."
+    },
+    {
+      "index": 3,
+      "params": {
+        "model": "nano_banana_pro",
+        "aspect_ratio": "16:9",
+        "resolution": "2k",
+        "count": 1,
+        "prompt": "Precise local correction of this finished pixel-art game background. Preserve the entire composition and painted pixels outside the tiny temple area: tall blackberry hedge on RIGHT, water LEFT, grass shore foreground, clouds, trees, colours and pixel-art style unchanged. The pale temple near x46% y47% is currently MUCH too large and too exposed. Replace ONLY that temple and immediate edge of surrounding vegetation: put it much farther in the distance, reducing its apparent total visible width to about 2.5 percent of image width (roughly HALF its current width) and make it mostly hidden behind the left edge of the bramble hedge and distant greenery. Only a LITTLE upper segment of a muted green copper dome and a sliver of pale wall should peek above/around foliage; hide its colonnade and most pediment. The viewer should have to notice the distant hint, not see a whole building; keep it at the same approximate horizon level. Leave the entire foreground grass strip and all other objects intact. No dog, no animal, no person, no text, no other new object. Maintain crisp coherent SCUMM hand-painted pixel art. This is a subtle temple scale/occlusion correction ONLY, not a new composition.",
+        "medias": [
+          {
+            "role": "image",
+            "value": "792ebfe7-9904-4eb9-97f1-9d1cef198599"
+          }
+        ]
+      },
+      "jobId": "7ac9a574-d31e-4f89-8d77-db08284aab32",
+      "runtimeFilename": "brombeeren.webp",
+      "status": "completed",
+      "reportedModel": "nano_banana_2",
+      "accepted": true,
+      "resultUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_065412_7ac9a574-d31e-4f89-8d77-db08284aab32.png",
+      "archive": "originals/brombeeren-photo-refinement-temple-7ac9a574.png",
+      "sourceSha256": "4156c9b4bf37eff712efc34f06ba2a7f5a036515beb285e117ef7db8942402c8",
+      "acceptanceNote": "Improved partial occlusion of temple. Visible fragment remains about 4 percent of image width, rather than requested 2.5 percent; deliberately documented, no claim of exact photo reconstruction."
+    }
+  ],
+  "processing": {
+    "method": "Higgsfield sandbox: Pillow RGB conversion, whole-image resize from 2752x1536 to 1600x900 using LANCZOS; WebP quality 92, method 6. No local retouching or cropping.",
+    "runtime": [
+      {
+        "filename": "kirschgarten.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 455162,
+        "sha256": "459daf15884c0299892cbeb35017ea21c810dde8ac5dbca0fc56498925de4500",
+        "derivedMediaId": "1481692a-59b6-4eac-96e0-5929892b825e",
+        "sourceJobId": "e1243ee5-de49-4ed8-9b45-be644824ece6"
+      },
+      {
+        "filename": "brombeeren.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 257202,
+        "sha256": "8f4ab4ea3b093ed325dd0ce06381c77eacca989ed0355c7ff8362bf43afb5d4a",
+        "derivedMediaId": "8453e099-2f5e-46d0-9395-98ac5bb1b726",
+        "sourceJobId": "7ac9a574-d31e-4f89-8d77-db08284aab32"
+      }
+    ]
+  },
+  "observedLandmarks": {
+    "kirschgarten": {
+      "coordinateSystem": "Image percentages, origin top left; recommendations are visual estimates for root gameplay calibration.",
+      "treeRoot": {
+        "x": 76,
+        "y": 88
+      },
+      "raccoonBranchContact": {
+        "x": 62,
+        "y": 32
+      },
+      "tessaFeetSuggestion": {
+        "x": 65,
+        "y": 89
+      },
+      "frontBenchBounds": {
+        "left": 40,
+        "right": 60,
+        "top": 71,
+        "bottom": 84
+      },
+      "foregroundWalkStrip": {
+        "top": 91,
+        "bottom": 95
+      },
+      "checks": [
+        "Green irregular mature tree circle with sheltered crown and small high sky opening.",
+        "Multiple green wooden benches, central near bench viewed from behind.",
+        "Gravel circular clearing and free near walking strip.",
+        "No water, dogs, people or raccoon baked into backdrop."
+      ]
+    },
+    "brombeeren": {
+      "coordinateSystem": "Image percentages, origin top left; recommendations are visual estimates for root gameplay calibration.",
+      "templeVisibleBounds": {
+        "left": 45.5,
+        "right": 49.8,
+        "top": 41.5,
+        "bottom": 53.5
+      },
+      "templeLookHotspotCenter": {
+        "x": 47.7,
+        "y": 47.5
+      },
+      "tessaFeetSuggestion": {
+        "x": 43,
+        "y": 89
+      },
+      "fufuFeetSuggestion": {
+        "x": 66,
+        "y": 93
+      },
+      "berryPickingAreaSuggestion": {
+        "left": 65,
+        "right": 85,
+        "top": 55,
+        "bottom": 76
+      },
+      "foregroundWalkAreaSuggestion": {
+        "left": 34,
+        "right": 95,
+        "top": 91,
+        "bottom": 96
+      },
+      "shoreEdgeApproximatePoints": [
+        {
+          "x": 3,
+          "y": 100
+        },
+        {
+          "x": 15,
+          "y": 91
+        },
+        {
+          "x": 28,
+          "y": 83
+        },
+        {
+          "x": 37,
+          "y": 76
+        }
+      ],
+      "checks": [
+        "Water immediately left, high dense blackberry wall right, narrow grassy shore foreground.",
+        "Distant temple partially hidden by receding bush edge.",
+        "No broad gravel path or boardwalk.",
+        "No baked-in dog, person, bicycle or other character."
+      ]
+    }
+  },
+  "limitations": [
+    "Panoramic composition is a gameplay adaptation of reference photographs, not a metric reconstruction.",
+    "Dogs and raccoon are not baked into backgrounds; root integrates independent runtime sprites.",
+    "Temple scale correction only partly followed exact prompt: visible fragment approx. 4 percent wide, more legible than the faint photographic hint."
+  ],
+  "verification": {
+    "allSourceReferencesVisuallyInspected": true,
+    "allFinalGeneratedOutputsVisuallyInspected": true,
+    "runtimeWebpFilesVisuallyInspected": true,
+    "runtimeFileSha256MatchesCloudExport": true,
+    "sourcePngDimensions": [
+      2752,
+      1536
+    ],
+    "runtimeDimensions": [
+      1600,
+      900
+    ],
+    "generationCount": 3,
+    "acceptedBackgroundCount": 2,
+    "discardedGenerationCount": 1,
+    "rawPhotosAddedToRepo": false,
+    "codeOrExistingManifestsEdited": false
+  }
+}

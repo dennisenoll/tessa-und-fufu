@@ -1,6 +1,6 @@
 # Karlsaue – Bildwelt und Herkunft
 
-Die Erweiterung verwendet tatsächlich mit Higgsfield erzeugte, einzeln visuell geprüfte Grafiken. Die Laufzeitdateien liegen in `src/assets/world/`. `manifest.json` dokumentiert die erste Produktionsserie mit allen Prompts, Referenzen, Job-IDs und verworfenen Versuchen; `technical-audit.json` hält Abmessungen und Transparenzprüfungen fest. Die angefragte Modellbezeichnung war `nano_banana_pro`, der Dienst meldete bei abgeschlossenen Ergebnissen `nano_banana_2`.
+Die Erweiterung verwendet **27 tatsächlich mit Higgsfield erzeugte Laufzeitgrafiken**: 10 WebP-Dateien und 17 PNG-Dateien. Sie liegen in `src/assets/world/`. `manifest.json` dokumentiert die erste Produktionsserie, `motion-manifest.json` die Ergänzungen und `photo-refinement-manifest.json` die aktuelle Überarbeitung zweier Kulissen. Referenzen, Bildausgaben und zusammengesetzte neue Szenen wurden visuell geprüft. Dennis’ persönliche Ortsabnahme bleibt davon getrennt. Die angefragte Modellbezeichnung war `nano_banana_pro`, der Dienst meldete bei abgeschlossenen Ergebnissen `nano_banana_2`.
 
 ## Gemeinsame Gestaltung
 
@@ -12,8 +12,8 @@ Detaillierte Pixelgrafik im Stil später 1990er-Point-and-Click-Adventures: kont
 |---|---|
 | `eiche.webp` | Tatsächliches Eichenfoto als Referenz. Der gewaltige Stamm mit Höhlung beherrscht die linke Bildmitte; begehbarer Vordergrund. |
 | `schildkroeten.webp` | Westufer-Foto mit schrägem gefallenem Stamm im Vordergrund; Blick zur Schwaneninsel. Schildkröten bleiben separat. |
-| `kirschgarten.webp` | Die beiden älteren, vom Nutzer als Kirschgarten/Baumkreis benannten Außen-/Innenfotos: reife Bäume, grünes Parkmobiliar, Kieswege. Für das Spiel wurde die Anordnung neu komponiert. Kein Nachweis exakter metrischer Geometrie. Neue Fotos können diese Kulisse verfeinern. |
-| `brombeeren.webp` | Vorläufiger gestalterischer Uferentwurf. Der konkrete Brombeerstandort ist noch nicht fotografisch bestätigt. Nicht als originalgetreue Ortsrekonstruktion ausgeben. |
+| `kirschgarten.webp` | Aktuell ersetzt anhand von `Kirschgarten_Baumkreis.jpeg` und `Baumkreis_Kirschgarten_bottom_up.JPEG`: unregelmäßiger grüner Baumkreis, grüne Bänke, Kiesfläche und geschütztes Blätterdach. Die Aufnahme nach oben liefert nur die Kronenreferenz, keinen neuen Bodenblick. Kein Wasser. Panorama als spielbare Anpassung, keine metrische Rekonstruktion. |
+| `brombeeren.webp` | Aktuell ersetzt anhand von `brombeer_Bush_mit_Tessa.jpg` und Dennis’ bestätigter Blickrichtung: Wasser links, hohe Brombeerwand rechts, schmaler Grasstreifen, kleiner teilweise verdeckter Tempel dahinter. Tessa und Fufu bleiben getrennte Figuren. Die Tempelansicht wurde gezielt korrigiert; ihr sichtbarer Anteil ist weiterhin etwas größer als die feine Fotovorlage. |
 | `schwaneninsel.webp` | Nutzerreferenz mit weißem Rundtempel und kupfergrüner Kuppel. Künstlerische spielbare Sicht, keine Vermessung. |
 | `bruecke.webp` | Ausdrücklich fiktive historische Brückenrekonstruktion mit südlichem Zugang und nördlicher Inselrichtung. Keine Behauptung über das Aussehen einer realen alten Brücke. |
 | `bruecke-frost.webp` | Zusammenhängende vereiste Variante derselben fiktiven Brücke. |
@@ -33,7 +33,7 @@ Bei Karim und Frieda enthielten erste direkte Fotoreferenz-Generierungen stören
 - 22 finale Dateien der ersten Serie wurden ausgewählt; verworfene Bilder mit Text, fotografischen Resten oder falscher Komposition sind keine Laufzeitdateien.
 - Alle 13 Figuren-PNGs der ersten Serie haben nachgewiesene vollständige Transparenz außerhalb der Figur und deckende Innenbereiche.
 - Die Originalgenerierungen und Verarbeitungsarchive liegen ausschließlich unter `world/originals/`, damit die Quelldateien nachvollziehbar bleiben. Dieser Ordner gehört nicht in den Laufzeit-Asset-Import oder in veröffentlichte Pakete.
-- Änderungen an Ortskenntnis erfordern eine neue Bildfreigabe. Besonders Brombeeren, Brückenbauform und die genaue räumliche Anordnung im Kirschgarten sind bewusst gekennzeichnet.
+- Neue Ortskenntnis wird in den Referenznotizen und Produktionsmanifesten festgehalten. Dennis’ Bestätigung der Brombeer-Kamerarichtung ist dokumentiert; bei weiteren konkreten Unklarheiten wird die Ortszuordnung mit ihm geklärt. Die Brückenbauform bleibt ausdrücklich fiktiv.
 - Menschliche Portraits und Hundeähnlichkeit bleiben künstlerische Annäherungen. Neue vom Nutzer bestätigte Merkmale sollten zuerst in den Referenznotizen ergänzt werden.
 
 ## Zweite Serie: Bewegung, Seniorin und Titel
@@ -47,3 +47,17 @@ Tessas sichtbare Höhe beträgt etwa 236 Pixel innerhalb der 320er-Zelle; Fufus 
 `title.webp` verbindet beide Helden rechts, Fufus hellblaue Augen und eine offene linke Fläche mit dem Abendlicht der Karlsaue. Der Tempel und die Uferwege sind eine künstlerische Komposition, kein exakter Aussichtspunkt.
 
 Der Helfermensch wird aus `Dennis_der_Hundetrainer.JPEG` abgeleitet: Dutt, dunkeloliver Hoodie und der vorhandene weiße THE WALKING DAD-Aufdruck. Seine pflückende Haltung und der auf dem Foto nicht sichtbare untere Körperbereich sind gestalterische Ergänzungen. Er besitzt normale menschliche Arme; die Wortwahl „Teleskop-Armaffe“ beschreibt nur Fufus Dialogwitz.
+
+## Aktuelle Fotokorrektur: drei Jobs, zwei Ersatzkulissen
+
+Drei neue Originalfotos ergänzen den lokalen Referenzbestand auf 27 Dateien. Sie bleiben außerhalb von Git und Laufzeitpaket. Die folgenden echten Higgsfield-Jobs ersetzen zwei vorhandene WebP-Dateien; die Gesamtzahl der Laufzeitgrafiken bleibt 27.
+
+| Job | Ergebnis | Verwendung |
+|---|---|---|
+| `e1243ee5-de49-4ed8-9b45-be644824ece6` | Kirschgarten nach neuer Boden- und Kronenaufnahme | Als `kirschgarten.webp` übernommen. |
+| `792ebfe7-9904-4eb9-97f1-9d1cef198599` | Brombeerufer nach neuem Foto | Erster Versuch verworfen: Tempel zu groß und zu offen sichtbar. |
+| `7ac9a574-d31e-4f89-8d77-db08284aab32` | Gezielte Korrektur von Tempelgröße und Verdeckung | Als `brombeeren.webp` übernommen. |
+
+Die neuen Fotoreferenzen, Prompts, Job-IDs, Original- und Laufzeitprüfsummen, beobachteten Orientierungspunkte sowie der verworfene Versuch stehen in `photo-refinement-manifest.json`. Die 2752 × 1536 Pixel großen Ergebnisse wurden ohne lokale Retusche oder Beschnitt auf 1600 × 900 gebracht und als WebP exportiert. Beide endgültigen Bilder und die exportierten Dateien wurden visuell angesehen; die Prüfsummen stimmen mit den Cloud-Exporten überein.
+
+Die Tempelkorrektur ist nicht exakt: Der sichtbare Gebäudeteil umfasst ungefähr vier Prozent der Bildbreite statt der angeforderten 2,5 Prozent. Diese Abweichung bleibt dokumentiert. Fufu, Tessa, Waschbär und Menschen sind nicht in die Kulissen eingebrannt. Gehflächen wurden an Uferzone und Baumkreis angepasst; die zusammengesetzten Szenen mit Figuren, Bänken und verdecktem Tempel wurden im Browser geprüft. Dennis’ abschließende Einschätzung der Originaltreue steht noch aus.

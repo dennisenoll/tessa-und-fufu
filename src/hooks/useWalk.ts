@@ -16,9 +16,10 @@ export interface WalkState {
 }
 
 export interface UseWalkResult extends WalkState {
-  walkTo: (target: Point, opts?: { bypassWalkbox?: boolean }) => Promise<void>;
+  walkTo: (target: Point, opts?: { bypassWalkbox?: boolean; speedPercentPerSecond?: number }) => Promise<void>;
   setPosition: (p: Point) => void;
   stop: () => void;
+  getPosition: () => Point;
 }
 
 function dist(a: Point, b: Point): number {
@@ -55,7 +56,7 @@ export function useWalk(
   const startTimeRef = useRef<number>(0);
   const resolveRef = useRef<(() => void) | null>(null);
   const rafRef = useRef<number | null>(null);
-  const speed = opts.speedPercentPerSecond ?? 25;
+  const speedRef = useRef(opts.speedPercentPerSecond ?? 25);
 
   const cleanup = () => {
     if (rafRef.current !== null) {
@@ -87,7 +88,7 @@ export function useWalk(
     }
 
     const elapsed = (performance.now() - startTimeRef.current) / 1000;
-    const traveled = elapsed * speed;
+    const traveled = elapsed * speedRef.current;
 
     let acc = 0;
     for (let i = 0; i < path.length - 1; i++) {
@@ -116,7 +117,7 @@ export function useWalk(
 
   const walkTo = (
     target: Point,
-    walkOpts?: { bypassWalkbox?: boolean },
+    walkOpts?: { bypassWalkbox?: boolean; speedPercentPerSecond?: number },
   ): Promise<void> =>
     new Promise<void>((resolve) => {
       cleanup();
@@ -144,6 +145,7 @@ export function useWalk(
       }
 
       pathRef.current = path;
+      speedRef.current = walkOpts?.speedPercentPerSecond ?? opts.speedPercentPerSecond ?? 25;
       startTimeRef.current = performance.now();
       resolveRef.current = resolve;
 
@@ -181,5 +183,5 @@ export function useWalk(
 
   useEffect(() => cleanup, []);
 
-  return { ...walk, walkTo, setPosition, stop };
+  return { ...walk, walkTo, setPosition, stop, getPosition: () => positionRef.current };
 }

@@ -1,0 +1,28 @@
+.dog-learning-notes { margin: 12px 0 0; padding: 0; min-width: 0; color: #e8e2cb; font: 14px/1.5 Georgia,serif; }
+.dog-learning-notes .dog-learning-intro { margin: 0 0 8px; font-weight: bold; color: #e1ce93; }
+.dog-learning-notes .dog-learning-intro span { display: block; font-size: 12px; font-style: italic; font-weight: normal; color: #bdcbbd; }
+.dog-learning-notes .dog-learning-card { margin: 6px 0; border: 1px solid #657360; border-radius: 6px; background: #19332c; }
+.dog-learning-notes .dog-learning-card > summary { padding: 9px 11px; cursor: pointer; font-weight: bold; color: #e2cf9b; overflow-wrap: anywhere; }
+.dog-learning-notes .dog-learning-card > summary:hover { background: #294738; }
+.dog-learning-notes .dog-learning-card > summary:focus-visible { outline: 2px solid #f4d98c; outline-offset: 2px; border-radius: 4px; }
+.dog-learning-notes .dog-learning-content { padding: 0 11px 9px; overflow-wrap: anywhere; }
+.dog-learning-notes .dog-learning-content h4 { margin: 12px 0 5px; font-size: 14px; color: #f0ddb0; }
+.dog-learning-notes .dog-learning-content p { margin: 7px 0; font: inherit; }
+.dog-learning-notes .dog-learning-example { padding-left: 9px; border-left: 2px solid #8baf94; color: #cfddcd; }
+.dog-learning-notes .dog-learning-quadrants { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; padding: 0; margin: 12px 0; }
+.dog-learning-notes .dog-learning-quadrant { padding: 10px; border: 1px solid #657360; border-radius: 4px; background: #223c32; }
+.dog-learning-notes .dog-learning-quadrant dt { font-weight: bold; color: #f0ddb0; line-height: 1.3; }
+.dog-learning-notes .dog-learning-quadrant dt span { display: inline-block; width: 18px; color: #d8bb77; }
+.dog-learning-notes .dog-learning-quadrant dd { margin: 8px 0 0; font-size: 13px; }
+.dog-learning-notes .dog-learning-quadrant dd strong { color: #ecdfbe; }
+.dog-learning-notes .dog-learning-quadrant dd p { color: #c9d6c8; font-size: 12px; }
+.dog-learning-notes .dog-learning-key { color: #ecdfbe; }
+.dog-learning-notes .dog-learning-content ul { margin: 8px 0; padding-left: 19px; }
+.dog-learning-notes .dog-learning-content li { margin: 5px 0; }
+.dog-learning-notes a { color: #cbdcae; text-underline-offset: 3px; }
+.dog-learning-notes a:focus-visible { outline: 2px solid #f4d98c; outline-offset: 2px; }
+@media (max-width: 540px) {
+  .dog-learning-notes { font-size: 13px; }
+  .dog-learning-notes .dog-learning-quadrants { grid-template-columns: 1fr; }
+  .dog-learning-notes .dog-learning-quadrant dd { font-size: 13px; }
+}

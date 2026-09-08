@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Scene } from './components/Scene';
 import { WorldScene } from './components/WorldScene';
+import { DogLearningNotes } from './components/DogLearningNotes';
 import { WorldMap, MiniMap } from './components/WorldMap';
 import { BridgeCrossing } from './components/BridgeCrossing';
 import { WORLD_LOCATIONS, getWorldChoices, chooseWorldDialog, getWorldExits, getWorldHotspots, getWorldObjective, getRaccoonQuestion, getWorldWalkboxes, travelTo, completeBridge } from './world/world';
 import { WorldSceneId } from './types';
+import { getRecallPhase, getRecallTarget, completeRecallReturn, completeRecallRelapse, chooseRecallAction } from './world/raccoonRecall';
+import { DOG_WALK_SPEED, getDogAnchorReason, getEntryRun } from './world/dogMovement';
 import { speech } from './speech';
 import { VerbBar } from './components/VerbBar';
 import { Inventory } from './components/Inventory';
@@ -42,7 +45,7 @@ const worldEntries: Record<WorldSceneId, { tessa: Point; fufu: Point }> = {
   parkplatz: parkplatzLevel.dogStartPositions,
   eiche: { tessa: { x: 18, y: 89 }, fufu: { x: 28, y: 94 } },
   schildkroeten: { tessa: { x: 14, y: 79 }, fufu: { x: 24, y: 85 } },
-  brombeeren: { tessa: { x: 20, y: 92 }, fufu: { x: 42, y: 95 } },
+  brombeeren: { tessa: { x: 43, y: 89 }, fufu: { x: 35, y: 96 } },
   kirschgarten: { tessa: { x: 21, y: 91 }, fufu: { x: 31, y: 91 } },
   bruecke: { tessa: { x: 34, y: 92 }, fufu: { x: 24, y: 94 } },
   schwaneninsel: { tessa: { x: 34, y: 88 }, fufu: { x: 23, y: 90 } },
@@ -101,9 +104,12 @@ export function App() {
   stateRef.current = state;
   const actionEpoch = useRef(0);
   const actionBusy = useRef(false);
+  const entryRunRef = useRef<{ dog: DogId; promise: Promise<void> } | null>(null);
+  const recallRunRef = useRef<{ dog: DogId; promise: Promise<void> } | null>(null);
+  const recallPhase = getRecallPhase(state);
   const worldScene = state.world.scene;
   const worldLocation = WORLD_LOCATIONS[worldScene];
-  const worldChoices = getWorldChoices(state);
+  const worldChoices = getWorldChoices(state).filter(choice => !(state.world.dialog === 'raccoon-recall' && recallPhase === 'arrived' && choice.id === 'close'));
   const worldExits = getWorldExits(state);
   const worldFloor = getWorldWalkboxes(worldScene);
   const isGate = worldScene === 'parkplatz';
@@ -152,33 +158,78 @@ export function App() {
   const tessaWalk = useWalk(parkplatzLevel.dogStartPositions.tessa, {
     walkboxes: isGate ? parkplatzLevel.walkboxes : worldFloor,
     blocked: isGate ? parkplatzLevel.blockedAreas : [],
-    speedPercentPerSecond: 28,
+    speedPercentPerSecond: DOG_WALK_SPEED.tessa,
   });
   const fufuWalk = useWalk(parkplatzLevel.dogStartPositions.fufu, {
     walkboxes: isGate ? parkplatzLevel.walkboxes : worldFloor,
     blocked: isGate ? parkplatzLevel.blockedAreas : [],
-    speedPercentPerSecond: worldScene === 'brombeeren' && state.world.flags.fufuBerryFocus ? 40 : 17,
+    speedPercentPerSecond: DOG_WALK_SPEED.fufu,
   });
   const tessaWalkRef = useRef(tessaWalk);
   const fufuWalkRef = useRef(fufuWalk);
   tessaWalkRef.current = tessaWalk;
   fufuWalkRef.current = fufuWalk;
 
+  const stopPlayerWalks = () => {
+    if (entryRunRef.current?.dog !== 'tessa' && recallRunRef.current?.dog !== 'tessa') tessaWalkRef.current.stop();
+    if (entryRunRef.current?.dog !== 'fufu' && recallRunRef.current?.dog !== 'fufu') fufuWalkRef.current.stop();
+  };
+
   useEffect(() => {
+    let currentEntry = true;
+    entryRunRef.current = null;
+    recallRunRef.current = null;
     actionEpoch.current++;
     actionBusy.current = false;
     setHoverTarget(null);
     speech.setScene(worldScene);
     tessaWalkRef.current.setPosition(worldEntries[worldScene].tessa);
     fufuWalkRef.current.setPosition(worldEntries[worldScene].fufu);
-    if (worldScene === 'kirschgarten') {
-      void tessaWalkRef.current.walkTo({ x: 58, y: 79 });
-      setTessaBarking(true);
-      const timer = window.setTimeout(() => setTessaBarking(false), 2200);
-      return () => window.clearTimeout(timer);
+    setTessaBarking(false);
+    const entry = !titleOpen ? getEntryRun(stateRef.current) : null;
+    if (entry) {
+      const walker = entry.dog === 'tessa' ? tessaWalkRef.current : fufuWalkRef.current;
+      const promise = walker.walkTo(entry.target, { speedPercentPerSecond: entry.speed });
+      entryRunRef.current = { dog: entry.dog, promise };
+      void promise.then(() => {
+        if (!currentEntry) return;
+        entryRunRef.current = null;
+      });
     }
-    if (worldScene === 'brombeeren') void fufuWalkRef.current.walkTo({ x: 75, y: 92 });
-  }, [worldScene]);
+    return () => { currentEntry = false; entryRunRef.current = null; };
+  }, [worldScene, titleOpen]);
+
+  useEffect(() => {
+    const target = getRecallTarget(stateRef.current);
+    if (titleOpen || !target) return;
+    let alive = true;
+    const phase = getRecallPhase(stateRef.current);
+    const run = { dog: 'tessa' as const, promise: Promise.resolve() };
+    const arrival = entryRunRef.current?.promise;
+    recallRunRef.current = run;
+    actionEpoch.current++;
+    actionBusy.current = false;
+    run.promise = (async () => {
+      if (arrival) await arrival;
+      if (!alive || recallRunRef.current !== run) return;
+      const walker = tessaWalkRef.current;
+      await walker.walkTo(target, { speedPercentPerSecond: phase === 'relapsing' ? 55 : DOG_WALK_SPEED.tessa });
+      const current = stateRef.current;
+      const foot = walker.getPosition();
+      if (!alive || recallRunRef.current !== run || current.world.scene !== 'kirschgarten' || getRecallPhase(current) !== phase || Math.hypot(foot.x - target.x, foot.y - target.y) > .6) return;
+      recallRunRef.current = null;
+      const next = phase === 'relapsing' ? completeRecallRelapse(current) : completeRecallReturn(current);
+      stateRef.current = next;
+      setState(next);
+    })();
+    return () => {
+      alive = false;
+      if (recallRunRef.current === run) {
+        recallRunRef.current = null;
+        tessaWalkRef.current.stop();
+      }
+    };
+  }, [worldScene, titleOpen, recallPhase]);
 
   useEffect(() => {
     if (!titleOpen && state.narration && state.audioStarted) speech.playText(state.narration, state.narrationSpeaker ?? 'narrator');
@@ -221,6 +272,10 @@ export function App() {
     const ticket = ++actionEpoch.current;
     actionBusy.current = true;
     const actingDog = stateRef.current.activeDog;
+    const actionScene = stateRef.current.world.scene;
+    const entry = recallRunRef.current ?? entryRunRef.current;
+    if (entry?.dog === actingDog && action.verb !== 'look') await entry.promise;
+    if (ticket !== actionEpoch.current || actionScene !== stateRef.current.world.scene || actingDog !== stateRef.current.activeDog) return;
     const worldTarget = action.primaryKind === 'hotspot' || action.primaryKind === 'dog'
       ? { id: action.primary, kind: action.primaryKind }
       : action.secondaryKind === 'hotspot' ? { id: action.secondary, kind: action.secondaryKind } : null;
@@ -239,7 +294,7 @@ export function App() {
           worldTarget.id === 'tessa' ? tessaWalkRef.current : fufuWalkRef.current;
         target = { x: targetDogWalk.position.x, y: targetDogWalk.position.y };
       }
-      if (target && worldTarget.id !== actingDog && !(stateRef.current.world.scene === 'kirschgarten' && actingDog === 'tessa' && stateRef.current.world.flags.tessaAtTrunk)) {
+      if (target && worldTarget.id !== actingDog && !getDogAnchorReason(stateRef.current, actingDog)) {
         const walker =
           actingDog === 'tessa'
             ? tessaWalkRef.current
@@ -332,8 +387,7 @@ export function App() {
       return;
     actionEpoch.current++;
     actionBusy.current = false;
-    tessaWalkRef.current.stop();
-    fufuWalkRef.current.stop();
+    stopPlayerWalks();
     startAudioIfNeeded();
     audio.playSFX('click');
     setState((s) => ({ ...s, selectedVerb: v, pending: null }));
@@ -401,8 +455,16 @@ export function App() {
   const handleSceneClick = (x: number, y: number) => {
     const s = stateRef.current;
     if (mapOpen || bridgeOpen || s.duel || s.passantDialogOpen || s.showCredits || s.gameEnded) return;
-    if (s.world.scene === 'kirschgarten' && s.activeDog === 'tessa' && s.world.flags.tessaAtTrunk) {
-      setState(st => ({ ...st, narration: 'Tessa bleibt am Stamm und blickt nach oben. Fufu kann sich inzwischen umsehen.', narrationSpeaker: 'narrator', pending: null, selectedVerb: null }));
+    if (s.world.scene === 'kirschgarten' && s.activeDog === 'tessa' && getRecallPhase(s) === 'arrived') {
+      commitWorld(chooseRecallAction({ ...s, world: { ...s.world, dialog: 'raccoon-recall' } }, 'recall-skip-reward'));
+      return;
+    }
+    const anchorReason = getDogAnchorReason(s, s.activeDog) ?? (entryRunRef.current?.dog === s.activeDog
+      ? `${s.activeDog === 'fufu' ? 'Fufu verfolgt gerade ihren Brombeerplan' : 'Tessa läuft bereits zum Stamm'}. Gleich ist sie angekommen.` : null);
+    if (anchorReason) {
+      actionEpoch.current++;
+      actionBusy.current = false;
+      setState(st => ({ ...st, narration: anchorReason, narrationSpeaker: 'narrator', pending: null, selectedVerb: null }));
       return;
     }
     actionEpoch.current++;
@@ -638,8 +700,7 @@ export function App() {
       if (e.key === 'Escape' && !stateRef.current.duel && !stateRef.current.passantDialogOpen) {
         actionEpoch.current++;
         actionBusy.current = false;
-        tessaWalkRef.current.stop();
-        fufuWalkRef.current.stop();
+        stopPlayerWalks();
         setState((s) => ({ ...s, pending: null, selectedVerb: null }));
       }
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
@@ -775,8 +836,7 @@ export function App() {
     if (mapOpen || bridgeOpen || stateRef.current.duel || stateRef.current.passantDialogOpen || stateRef.current.gameEnded) return;
     actionEpoch.current++;
     actionBusy.current = false;
-    tessaWalkRef.current.stop();
-    fufuWalkRef.current.stop();
+    stopPlayerWalks();
     audio.playSFX('click');
     setState((s) => ({ ...s, activeDog: d, pending: null, selectedVerb: null }));
   };
@@ -803,7 +863,11 @@ export function App() {
   const commitWorld = (next: GameState) => {
     actionEpoch.current++;
     actionBusy.current = false;
-    tessaWalkRef.current.stop(); fufuWalkRef.current.stop();
+    if (next.world.scene !== stateRef.current.world.scene || next.gameEnded !== stateRef.current.gameEnded) {
+      entryRunRef.current = null;
+      recallRunRef.current = null;
+      tessaWalkRef.current.stop(); fufuWalkRef.current.stop();
+    } else stopPlayerWalks();
     speech.stop();
     stateRef.current = next; setState(next);
   };
@@ -811,6 +875,14 @@ export function App() {
     if (stateRef.current.duel || stateRef.current.passantDialogOpen || stateRef.current.gameEnded) return;
     commitWorld(travelTo(stateRef.current, target));
     setMapOpen(false);
+  };
+  const handleWorldChoice = (choiceId: string) => {
+    const current = stateRef.current;
+    if (current.world.dialog === 'raccoon-recall' && entryRunRef.current?.dog === 'tessa') {
+      commitWorld({ ...current, narration: 'Tessa läuft noch zum Stamm. Dennis wartet am Weg; erst danach beobachtet er ihre Blickrichtung.', narrationSpeaker: 'narrator' });
+      return;
+    }
+    commitWorld(chooseWorldDialog(current, choiceId));
   };
   if (titleOpen) return <TitleScreen onContinue={savedGame ? enterGame : undefined} onStart={() => {
     const fresh = createInitialState();
@@ -825,7 +897,7 @@ export function App() {
         <div className="place-title"><span>Karlsaue · Kassel</span><strong>{worldLocation.title}</strong></div>
         <div className="adventure-tools">
           <span className="world-weather-label">{({ klar: 'Spaziergang im Grünen', daemmerung: 'Die Dämmerung kommt', frost: 'Fufus frostige Idee', abgelassen: 'Ein überraschend trockener Teich' })[state.world.weather]}</span>
-          <button onClick={() => { actionEpoch.current++; actionBusy.current = false; tessaWalkRef.current.stop(); fufuWalkRef.current.stop(); setMapOpen(true); }} disabled={!!state.duel || state.passantDialogOpen || state.gameEnded} className="map-tool"><MiniMap state={state} /><span>Karte & Notizen</span></button>
+          <button onClick={() => { actionEpoch.current++; actionBusy.current = false; stopPlayerWalks(); setMapOpen(true); }} disabled={!!state.duel || state.passantDialogOpen || state.gameEnded} className="map-tool"><MiniMap state={state} /><span>Karte & Notizen</span></button>
           <button onClick={() => setShowHotspots(!showHotspots)} aria-pressed={showHotspots}>Spuren {showHotspots ? 'aus' : 'zeigen'}</button>
           {speech.getStatus().availableLines > 0 && <button onClick={() => { speech.setEnabled(!speechEnabled); setSpeechEnabled(!speechEnabled); }}>Stimmen {speechEnabled ? 'an' : 'aus'}</button>}
         </div>
@@ -905,9 +977,10 @@ export function App() {
         />
       </div>
       {worldChoices.length > 0 && !mapOpen && !bridgeOpen && <section className="world-conversation" aria-label="Gespräch" role="dialog" aria-modal="false">
-        <p className="conversation-caption">{state.world.dialog === 'waschbaer-quiz' ? getRaccoonQuestion(state)?.question ?? 'Ein Gedanke bleibt' : state.world.dialog === 'basti' ? 'Basti: „Wo ich dich gerade treffe …“' : 'Ein paar wohlgewählte Worte'}</p>
+        <p className="conversation-caption">{state.world.dialog === 'waschbaer-quiz' ? getRaccoonQuestion(state)?.question ?? 'Hundeerziehung 101 · geschafft' : state.world.dialog === 'raccoon-recall' ? 'Tessa zurückholen · erst schauen, dann rufen' : state.world.dialog === 'basti' ? 'Basti: „Wo ich dich gerade treffe …“' : 'Ein paar wohlgewählte Worte'}</p>
         {state.narration !== (state.world.dialog === 'waschbaer-quiz' ? getRaccoonQuestion(state)?.question : null) && <p className="conversation-line">{state.narration}</p>}
-        <div>{worldChoices.map(choice => <button key={choice.id} onClick={() => commitWorld(chooseWorldDialog(stateRef.current, choice.id))}>{choice.label}</button>)}</div>
+        <div>{worldChoices.map(choice => <button key={choice.id} onClick={() => handleWorldChoice(choice.id)}>{choice.label}</button>)}</div>
+        {state.world.dialog === 'waschbaer-quiz' && <DogLearningNotes />}
       </section>}
       {mapOpen && <WorldMap state={state} onClose={() => setMapOpen(false)} onTravel={handleTravel} />}
       {bridgeOpen && <BridgeCrossing weather={state.world.weather} onLeave={() => setBridgeOpen(false)} onComplete={() => { setBridgeOpen(false); commitWorld(completeBridge(stateRef.current)); }} />}

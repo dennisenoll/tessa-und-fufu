@@ -1,3 +1,4 @@
+import { DogLearningNotes } from './DogLearningNotes';
 import { useEffect, useRef } from 'react';
 import { GameState, WorldSceneId } from '../types';
 import { WORLD_LOCATIONS, getWorldExits } from '../world/world';
@@ -22,7 +23,7 @@ export function WorldMap({ state, onClose, onTravel }: { state: GameState; onClo
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { e.stopImmediatePropagation(); closeHandler.current(); }
       if (e.key === 'Tab') {
-        const buttons = Array.from(frameRef.current?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)') ?? []);
+        const buttons = Array.from(frameRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), summary, a[href]') ?? []);
         const first = buttons[0], last = buttons[buttons.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
         if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
@@ -65,6 +66,7 @@ export function WorldMap({ state, onClose, onTravel }: { state: GameState; onClo
         </div>
         <aside className="world-journal"><h3>Was wir wissen</h3><p className="journal-intro">Fufu führt Buch. Tessa hält das für apportierbar.</p>
           {state.world.journal.length ? <ol>{state.world.journal.map((entry, i) => <li key={i}>{entry}</li>)}</ol> : <p>Die erste Spur wartet am gelben Tor.</p>}
+          {state.world.visited.includes('kirschgarten') && <DogLearningNotes />}
           <p className="map-legend">● Hier sind wir · ◆ Besucht · ◇ Noch unbekannt<br />Helle Orte sind über einen direkten Weg erreichbar.</p>
         </aside>
       </div>

@@ -1,3 +1,4 @@
+import { resetRecallForEntry } from './world/raccoonRecall';
 import { createInitialState } from './engine';
 import { GameState, WorldState } from './types';
 import { createWorldState, WORLD_SCENE_IDS } from './world/world';
@@ -65,6 +66,7 @@ export function loadGame(): GameState | null {
         narration = 'Euer bisheriger Tor-Sieg bleibt erhalten. Die Aue ist größer geworden: An der Eiche geht die Suche weiter, der legendäre Knochen wartet nun auf der Schwaneninsel.';
       }
     }
+    if (state.world.scene === 'kirschgarten') state = resetRecallForEntry(state);
     return { ...state, startTime: Date.now() - Math.max(0, data.elapsed), nextRandomEventAt: Date.now() + 12000,
       showCredits: state.gameEnded, narration, narrationSpeaker: 'narrator', knochenVisible: false };
   } catch { return null; }

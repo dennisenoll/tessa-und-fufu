@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { GameState } from '../types';
 import { UseWalkResult } from '../hooks/useWalk';
+import { getRecallPhase } from '../world/raccoonRecall';
+import './RaccoonRecall.css';
 import { getWorldHotspots } from '../world/world';
 import { TessaSprite } from '../sprite/TessaSprite';
 import { FufuSprite } from '../sprite/FufuSprite';
@@ -29,6 +31,9 @@ export function WorldScene({ state, tessaWalk, fufuWalk, tessaBarking, showHotsp
   const [scale, setScale] = useState(1);
   const scene = state.world.scene;
   const hotspots = getWorldHotspots(state);
+  const recallPhase = getRecallPhase(state);
+  const lookingUp = scene === 'kirschgarten' && ['fixated', 'observing'].includes(recallPhase);
+  const lookingBack = scene === 'kirschgarten' && ['oriented', 'arrived', 'complete'].includes(recallPhase);
   const [loaded, setLoaded] = useState(false);
   const bg = scene === 'bruecke' ? worldArt(state.world.weather === 'frost' ? 'bruecke-frost' : 'bruecke-trocken') ?? worldArt(scene) : worldArt(scene);
   useEffect(() => {
@@ -52,6 +57,10 @@ export function WorldScene({ state, tessaWalk, fufuWalk, tessaBarking, showHotsp
     onClick={e => { const r = e.currentTarget.getBoundingClientRect(); onWalk((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100); }}>
     {!loaded && <div className="world-loading">Die Karlsaue entfaltet sich …</div>}
     <div className="world-weather" aria-hidden="true" />
+    {scene === 'kirschgarten' && <div className="recall-observation" aria-live="polite">
+      <span className="recall-person-mark">Dennis am Weg · Leckerli bereit</span>
+      <span className="recall-dog-state">{({ fixated: 'Tessa fixiert den Ast', observing: 'Weniger Spannung · Blick noch oben', oriented: 'Tessa schaut zurück zu Dennis', returning: 'Tessa kommt zu Dennis', arrived: 'Angekommen · jetzt belohnen', relapsing: 'Ohne Leckerli zurück zum Baum', complete: 'Zurückgekommen und belohnt' })[recallPhase]}</span>
+    </div>}
     {hotspots.map(h => {
       const sprite = npcArt(h.id);
       const startled = h.id === 'waschbaer' && state.world.flags.raccoonStartled;
@@ -66,10 +75,10 @@ export function WorldScene({ state, tessaWalk, fufuWalk, tessaBarking, showHotsp
     {(['tessa', 'fufu'] as const).map(dog => {
       const walker = dog === 'tessa' ? tessaWalk : fufuWalk;
       const dogScale = scale * (.64 + Math.max(0, walker.position.y - 55) / 100);
-      const replacement = dog === 'tessa' && scene === 'kirschgarten' && state.world.flags.tessaAtTrunk
+      const replacement = dog === 'tessa' && lookingUp
         ? worldArt('tessa-bark-up') ?? worldArt('tessa-idle') : worldArt(`${dog}-idle`);
       return <div key={dog} className={`world-dog ${state.activeDog === dog ? 'active' : ''}`} style={{ left: `${walker.position.x}%`, top: `${walker.position.y}%`, zIndex: Math.round(walker.position.y * 10) + 3 }}>
-        {replacement ? <HeroSprite dog={dog} walking={walker.walking} direction={walker.direction} scale={dogScale} barkUp={dog === 'tessa' && !walker.walking && (tessaBarking || (scene === 'kirschgarten' && state.world.flags.tessaAtTrunk))} />
+        {replacement ? <HeroSprite dog={dog} walking={walker.walking} direction={dog === 'tessa' && !walker.walking && lookingBack ? 'left' : walker.direction} scale={dogScale} barkUp={dog === 'tessa' && !walker.walking && (scene === 'kirschgarten' ? lookingUp : tessaBarking)} />
           : dog === 'tessa' ? <TessaSprite state={tessaBarking ? 'bark' : walker.animState} scale={dogScale} status={status} />
           : <FufuSprite state={walker.animState} scale={dogScale} status={status} />}
         {state.activeDog !== dog && <button className="world-dog-target" aria-label={`${dog === 'tessa' ? 'Tessa' : 'Fufu'} ansprechen`} style={{ width: 105 * dogScale, height: 100 * dogScale }} onClick={e => { e.stopPropagation(); onPick(dog, 'dog'); }} />}

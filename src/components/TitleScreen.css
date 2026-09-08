@@ -1,0 +1,142 @@
+.title-screen.title-screen--fufu-plan {
+  min-height: max(100dvh, 56.25vw);
+  background: #0b2024;
+  isolation: isolate;
+}
+
+.title-screen--fufu-plan .title-scene {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  transform: translateY(-50%);
+  z-index: -2;
+}
+
+.title-screen--fufu-plan .title-scene-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.title-screen.title-screen--fufu-plan::before {
+  display: none;
+}
+
+.title-screen--fufu-plan .title-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0b2024f5 0%, #0b2024dc 25%, #0b202440 58%, transparent 80%);
+  pointer-events: none;
+}
+
+.title-screen--fufu-plan .title-distant-dog {
+  position: absolute;
+  z-index: 1;
+  left: 57%;
+  top: 54.5%;
+  width: 3.7%;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 1px #24352699);
+}
+
+.title-screen--fufu-plan .title-fufu-thought {
+  position: absolute;
+  z-index: 1;
+  bottom: 23%;
+  left: 39%;
+  width: 18%;
+  box-sizing: border-box;
+  padding: 10px 10px 12px;
+  border: 2px solid #a88952;
+  border-radius: 45% 40% 42% 38% / 32% 39% 34% 35%;
+  color: #233537;
+  background: #fff1cd;
+  box-shadow: 3px 4px 0 #132b2c80;
+  text-align: center;
+}
+
+.title-screen--fufu-plan .title-thought-trail {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.title-screen--fufu-plan .title-thought-trail ellipse {
+  fill: #fff1cd;
+  stroke: #a88952;
+  stroke-width: 2;
+}
+
+.title-screen--fufu-plan .title-thought-label {
+  display: block;
+  color: #725a37;
+  font: bold clamp(9px, .85vw, 12px)/1.3 ui-monospace, Consolas, monospace;
+  letter-spacing: .05em;
+  margin-bottom: 5px;
+}
+
+.title-screen--fufu-plan .title-fufu-thought p {
+  margin: 0;
+  font: italic clamp(13px, 1.3vw, 19px)/1.35 Georgia, serif;
+}
+
+@media (max-width: 1200px) {
+  .title-screen.title-screen--fufu-plan {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 26px;
+  }
+
+  .title-screen--fufu-plan .title-scene::after {
+    display: none;
+  }
+
+  .title-screen--fufu-plan .title-scene {
+    position: relative;
+    top: auto;
+    transform: none;
+    flex: none;
+    z-index: auto;
+  }
+
+  .title-screen--fufu-plan .title-fufu-thought {
+    left: 11%;
+    width: 45%;
+    padding: 8px 9px 10px;
+  }
+
+  .title-screen--fufu-plan .title-fufu-thought p {
+    font-size: clamp(11px, 2.65vw, 19px);
+  }
+
+  .title-screen--fufu-plan .title-copy {
+    width: auto;
+    margin: 24px 7vw 30px;
+  }
+
+  .title-screen--fufu-plan .title-copy .eyebrow {
+    margin-bottom: 16px;
+  }
+
+  .title-screen--fufu-plan .title-footer {
+    position: static;
+    margin: 0 7vw;
+    line-height: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-screen--fufu-plan .start-adventure:hover {
+    transform: none;
+  }
+}

@@ -227,7 +227,7 @@ export interface GameState {
 
 export type WorldSceneId = 'parkplatz' | 'eiche' | 'schildkroeten' | 'brombeeren' | 'kirschgarten' | 'bruecke' | 'schwaneninsel';
 export type WorldWeather = 'klar' | 'daemmerung' | 'frost' | 'abgelassen';
-export type WorldDialogId = 'cache' | 'basti' | 'schildkroeten' | 'mensch' | 'waschbaer-quiz' | 'tempel' | null;
+export type WorldDialogId = 'cache' | 'basti' | 'schildkroeten' | 'mensch' | 'waschbaer-quiz' | 'raccoon-recall' | 'tempel' | null;
 export interface WorldState {
   scene: WorldSceneId;
   visited: WorldSceneId[];

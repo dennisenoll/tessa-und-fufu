@@ -2,10 +2,11 @@ import { build } from 'esbuild';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 await mkdir('tmp/qa', { recursive: true });
-await Promise.all(['engine', 'savegame', 'world/world', 'walkbox'].map((name) => build({ entryPoints: [`src/${name}.ts`], bundle: true, platform: 'node', format: 'esm', outfile: `tmp/qa/${name.replace('/', '-')}.mjs` })));
+await Promise.all(['engine', 'savegame', 'world/world', 'world/dogMovement', 'walkbox'].map((name) => build({ entryPoints: [`src/${name}.ts`], bundle: true, platform: 'node', format: 'esm', outfile: `tmp/qa/${name.replace('/', '-')}.mjs` })));
 const { createInitialState, resolve, applyResult, checkQuestProgress, buildDuel, answerDuel, settleDuel } = await import('../tmp/qa/engine.mjs');
 const { travelTo, getWorldChoices, chooseWorldDialog, completeBridge, getWorldExits, getWorldHotspots, getWorldObjective, getWorldWalkboxes, WORLD_LOCATIONS, RACCOON_QUESTIONS } = await import('../tmp/qa/world-world.mjs');
 const { isWalkable, findPath } = await import('../tmp/qa/walkbox.mjs');
+const { DOG_WALK_SPEED, getEntryRun, getDogAnchorReason } = await import('../tmp/qa/world-dogMovement.mjs');
 const { saveGame, loadGame } = await import('../tmp/qa/savegame.mjs');
 let checks = 0;
 const expect = (actual, expected, description) => { assert.deepEqual(actual, expected, description); checks++; };
@@ -14,7 +15,7 @@ const expect = (actual, expected, description) => { assert.deepEqual(actual, exp
 const sceneEntries = {
   eiche: [{ x: 18, y: 89 }, { x: 28, y: 94 }],
   schildkroeten: [{ x: 14, y: 79 }, { x: 24, y: 85 }],
-  brombeeren: [{ x: 20, y: 92 }, { x: 42, y: 95 }],
+  brombeeren: [{ x: 43, y: 89 }, { x: 35, y: 96 }],
   kirschgarten: [{ x: 21, y: 91 }, { x: 31, y: 91 }],
   bruecke: [{ x: 34, y: 92 }, { x: 24, y: 94 }],
   schwaneninsel: [{ x: 34, y: 88 }, { x: 23, y: 90 }],
@@ -23,7 +24,8 @@ expect(isWalkable({ x: 60, y: 60 }, getWorldWalkboxes('schildkroeten'), []), fal
 expect(isWalkable({ x: 95, y: 78 }, getWorldWalkboxes('schildkroeten'), []), false, 'Far right waterline cannot use generic y=78 floor');
 expect(isWalkable({ x: 75, y: 79 }, getWorldWalkboxes('brombeeren'), []), false, 'Fufu cannot stand inside the blackberry bush');
 expect(isWalkable({ x: 75, y: 92 }, getWorldWalkboxes('brombeeren'), []), true, 'Fufu can focus on berries from the visible path');
-expect(isWalkable({ x: 58, y: 79 }, getWorldWalkboxes('kirschgarten'), []), true, 'Tessa reaches the trunk foot without climbing');
+expect(isWalkable({ x: 65, y: 91 }, getWorldWalkboxes('kirschgarten'), []), true, 'Tessa reaches the trunk foot without climbing');
+expect(isWalkable({ x: 50, y: 79 }, getWorldWalkboxes('kirschgarten'), []), false, 'Foreground bench is not a walkable floor');
 expect(isWalkable({ x: 50, y: 60 }, getWorldWalkboxes('bruecke'), []), false, 'Adventure walk does not bypass bridge crossing');
 expect(isWalkable({ x: 17, y: 68 }, getWorldWalkboxes('schwaneninsel'), []), false, 'Island water at left is not walkable');
 for (const [scene, entries] of Object.entries(sceneEntries)) {
@@ -122,17 +124,12 @@ for (const opponent of ['normal', 'dackel', 'röchelieu']) {
 let dackel = { ...createInitialState(), duel: buildDuel('dackel') };
 dackel = win(dackel); expect(dackel.normalDuelWon, false, 'Dackel does not replace required Mila trial');
 
-let cameo = createInitialState();
-expect(getWorldHotspots(cameo).some((h) => h.id === 'basti'), false, 'Gate trio does not crowd the introduction');
-cameo = { ...cameo, normalDuelWon: true, questStage: 2, activeDog: 'fufu' };
-expect(getWorldHotspots(cameo).filter((h) => ['basti', 'sunny', 'morpheus'].includes(h.id)).length, 3, 'Trio can appear after Mila trial');
-expect(getWorldHotspots({ ...cameo, röchelieuPending: true }).some((h) => h.id === 'basti'), false, 'Trio does not crowd the boss entrance');
-cameo = act(cameo, 'talk', 'basti'); cameo = choose(cameo, 'basti-berries');
-expect(cameo.world.flags.gateBastiEvaded, true, 'Early cameo has its own exit flag');
-expect(cameo.world.flags.bastiEvaded, undefined, 'Early cameo does not skip later blackberry encounter');
-expect(getWorldHotspots(cameo).some((h) => h.id === 'basti'), false, 'Early trio leaves after the excuse');
-expect(cameo.world.flags.morpheusAvoided, true, 'Early encounter also respects distance');
-expect(getWorldExits({ ...createInitialState(), normalDuelWon: true, gateOpen: true })[0].locked, false, 'Optional early Basti encounter never blocks the gate');
+// Basti, Sunny and Morpheus first appear at the later blackberry scene.
+for (const stage of [createInitialState(), { ...createInitialState(), normalDuelWon: true, questStage: 2 }, { ...createInitialState(), gateOpen: true, questStage: 4 }]) {
+  expect(getWorldHotspots(stage).some(h => ['basti', 'sunny', 'morpheus'].includes(h.id)), false, 'Trio is absent from every gate stage');
+  expect(act(stage, 'talk', 'basti').world.dialog, null, 'Remote Basti cannot open dialogue at the gate');
+}
+expect(getWorldExits({ ...createInitialState(), normalDuelWon: true, gateOpen: true })[0].locked, false, 'Gate is independent of later Basti encounter');
 
 const checkpoints = [];
 for (const route of ['frost', 'drain']) {
@@ -151,6 +148,10 @@ for (const route of ['frost', 'drain']) {
   s = act(s, 'talk', 'schildkroetenfamilie'); s = choose(s, 'turtles-berries');
   expect(s.world.flags.berriesGiven, undefined, 'No invented offering from empty inventory');
   s = choose(s, 'close'); s = travel(s, 'brombeeren');
+  expect(getEntryRun(s)?.dog, 'fufu', 'First berry visit triggers Fufu rather than Tessa');
+  expect(getEntryRun(s).speed > DOG_WALK_SPEED.fufu, true, 'Berry approach is faster than Fufu normal walk');
+  expect(!!getDogAnchorReason(s, 'fufu'), true, 'Fufu waits at berries until the human picks them');
+  expect(getDogAnchorReason(s, 'tessa'), null, 'Tessa stays independently movable at berries');
   for (const verb of ['bark', 'take', 'use', 'sniff']) expect(act(s, verb, 'morpheus').duel, null, `Morpheus never starts a ${verb} duel`);
   s = act(s, 'talk', 'basti'); s = choose(s, 'basti-berries');
   expect(s.world.flags.bastiEvaded, undefined, 'Bromberry excuse requires Fufu');
@@ -158,8 +159,15 @@ for (const route of ['frost', 'drain']) {
   expect(travelTo(s, 'schildkroeten').world.scene, 'brombeeren', 'Need a polite conversational exit');
   s = { ...s, activeDog: 'fufu' }; s = act(s, 'talk', 'teleskopmensch'); s = choose(s, 'pick-berries');
   expect(s.inventory.includes('spiel-brombeeren'), true, 'Human arms collect berries for Fufu');
+  expect(s.world.flags.fufuBerryFocus, false, 'Picking ends the persistent berry focus');
+  expect(getDogAnchorReason(s, 'fufu'), null, 'Fufu can leave the bush after picking');
+  expect(getEntryRun(s), null, 'Completed berry task cannot keep Fufu in her arrival sprint');
   s = act(s, 'talk', 'basti'); s = choose(s, 'basti-berries');
   expect(s.world.flags.morpheusAvoided, true, 'Avoid held-object risk by giving space');
+  s = travel(s, 'schildkroeten');
+  s = travel(s, 'brombeeren');
+  expect(getEntryRun(s), null, 'Revisiting picked berries does not restart a compulsory sprint');
+  expect(s.world.flags.fufuBerryFocus, false, 'Revisit keeps completed berry focus cleared');
   s = travel(s, 'schildkroeten');
   if (route === 'drain') {
     s = act(s, 'talk', 'schildkroetenfamilie'); s = choose(s, 'turtles-berries');
@@ -168,6 +176,10 @@ for (const route of ['frost', 'drain']) {
     s = act(s, 'look', 'geocache'); s = choose(s, 'cache-observe');
     s = travel(s, 'kirschgarten');
     expect(s.world.flags.tessaAtTrunk, true, 'Tessa remains at trunk; never climbs');
+    expect(getEntryRun(s)?.dog, 'tessa', 'Raccoon arrival belongs to Tessa');
+    expect(getEntryRun(s).speed > DOG_WALK_SPEED.tessa, true, 'Tessa uses turbo only for the triggered approach');
+    expect(!!getDogAnchorReason(s, 'tessa'), true, 'Ordinary movement is not a pretend retrieval');
+    expect(getDogAnchorReason(s, 'fufu'), null, 'Fufu can explore while Tessa remains at the trunk');
     expect(getWorldHotspots(s).some((h) => h.id === 'frieda'), true, 'Frieda appears in the Kirschgarten');
     s = act(s, 'talk', 'frieda');
     expect(s.world.flags.friedaPlayed, true, 'Fufu can accept an optional play pause');

@@ -8,9 +8,11 @@ Die maßgebliche Orientierung kommt von Dennis’ beschrifteter Karte `MAP_terra
 
 Dennis hat den **Kirschgarten als Baumkreis** benannt und die Brückenrichtung **Süden → Norden, aus Richtung Insel Siebenbergen zur Schwaneninsel** ausdrücklich klargestellt. Es gibt keine gelieferten Aufnahmen der ehemaligen Brückenüberreste oder des genauen früheren Bauwerks. Form, Pfeiler, Lücken und Sprungstrecke der Spielbrücke sind deshalb frei gestaltet. Die Karte im Spiel ist schematisch; ihre Bildkoordinaten sind keine Vermessung.
 
-Vorhandene ältere Kirschgarten-Ansichten: `Kirschgarten_Baumkreis_1_von_außen.jpeg` sowie `Kirschgarten_Baumkreis_1_von_innen_mit_Tessa_und_FRIDA.jpeg`. Neue Ortsfotos sollen Blickwinkel und markante Formen präzisieren. Die Brombeer-Kulisse bleibt bis zu aktuellen Bodenaufnahmen vorläufig. Die Schildkröten-/Inselbilder geben Bezugspunkte; zusätzliche erfundene Ufertechnik wird nicht als real vorhanden behauptet.
+Die älteren Kirschgarten-Ansichten bleiben als Produktionshistorie erhalten. Die aktuellen Ersatzkulissen beruhen auf drei neu gelieferten Fotos: `Kirschgarten_Baumkreis.jpeg`, `Baumkreis_Kirschgarten_bottom_up.JPEG` und `brombeer_Bush_mit_Tessa.jpg`. Der Referenzbestand enthält damit 27 Dateien. Die Bodenaufnahme zeigt den grünen Baumkreis mit grünen Bänken und Kiesfläche ohne Wasser; die Aufnahme nach oben ergänzt die Baumkronen.
 
-Die Produktionsbelege der tatsächlich erzeugten Bilder, Referenzdateien, Higgsfield-Job-IDs und Prompttexte stehen in `src/assets/world/manifest.json`. Das angeforderte Modell und das vom Dienst gemeldete Modell werden dort getrennt festgehalten.
+Dennis bestätigte für den Brombeerblick ausdrücklich **Wasser links, hohen Busch rechts**, Fufu als zusätzliche eigenständige Figur sowie den kleinen, teilweise hinter dem Busch verdeckten Tempel. Diese Blickrichtung wurde in der neuen Kulisse umgesetzt. Eine gezielte Higgsfield-Korrektur verringerte Größe und Sichtbarkeit des Tempels; seine Darstellung ist noch etwas deutlicher als im Foto. Panoramabreite und begehbarer Vordergrund bleiben Anpassungen für das Spiel, keine Vermessung. Die Schildkröten-/Inselbilder geben weitere Bezugspunkte; erfundene Ufertechnik wird nicht als real vorhanden behauptet.
+
+Die Produktionsbelege stehen in `src/assets/world/manifest.json`, `motion-manifest.json` und `photo-refinement-manifest.json`. Letzteres dokumentiert drei weitere tatsächliche Higgsfield-Jobs für zwei ersetzte Kulissen einschließlich des verworfenen ersten Brombeerversuchs. Angefordertes und gemeldetes Modell, Referenzen, Prompttexte und verbleibende Bildabweichungen sind getrennt festgehalten. Rohfotos werden nicht ins Spiel oder Git übernommen.
 
 ## Eiche und Eremit
 
@@ -21,16 +23,18 @@ Die Produktionsbelege der tatsächlich erzeugten Bilder, Referenzdateien, Higgsf
 ## Figuren
 
 - Sunny und Morpheus werden anhand von `BASTI_SUNNY(schwarz)_MORPHEUS_GEFAEHRLICH_(rechts).JPEG` und Dennis’ Erläuterung unterschieden: Sunny freundlich, dunkles Fell mit helleren Beinpartien; Morpheus cremefarben mit Gegenstand im Fang. Spielerisches Verhalten: Abstand halten, Gegenstand belassen, kein Duell. Die Dateibezeichnung ist keine medizinische Quelle.
-- Basti erhält Fahrrad und lange Gespräche als persönliche Erzählmerkmale. Sprechrollen sind fiktiv; weder eine Stimme noch eine Diagnose oder ein Akzent wird aus dem Foto konstruiert.
+- Basti erhält Fahrrad und lange Gespräche als persönliche Erzählmerkmale. Auf Dennis’ Wunsch beginnt die Begegnung mit Basti, Sunny und Morpheus erst am Brombeerbusch; ihr früherer Tor-Auftritt ist entfernt. Sprechrollen sind fiktiv; weder eine Stimme noch eine Diagnose oder ein Akzent wird aus dem Foto konstruiert.
 - Mila ist Karims Schäferhündin; Referenzbilder bestimmen ihr Aussehen. Die formale Duellrhetorik ist frei geschriebene Hunde-Gedankenkomik.
 - `Tessa_und_Frieda.JPEG` und die mit `FRIDA` benannte Kirschgarten-Aufnahme verwenden verschiedene Schreibweisen. Aktuell steht im Spiel „Frieda“. Schwarzes welliges Fell und weiße Brust sind die sichtbaren Merkmale, die Spielpause die gewählte kleine Interaktion. Keine zusätzliche reale Biografie wird behauptet.
 - Fufu bellt nicht. Ihre Stimme ist ein Gedanken-Overlay. Tessa bleibt am Waschbärenbaum auf dem Boden; sie kann nicht klettern.
 
-## Hundeverhalten und offene Regie
+## Hundeverhalten, Lernkarten und bestätigte Rückruf-Regie
 
-Das Quiz behandelt allgemeine Unterscheidungen: Appetenz als Bereitschaft/Suchverhalten, gelernte Reizverknüpfung und Beobachtung mehrerer Körpersignale im Kontext. Es behauptet keine feste „Drei-Sekunden-Regel“, keine sichere Prognose aus einer einzelnen Geste und keine universelle Rückrufsequenz. Die drei Antworten allein sind **keine praktische Trainingsabnahme**.
+Das integrierte Quiz enthält neun Fragen. Die zusätzlichen Karten „Hundeerziehung 101“ trennen klassische Reizverknüpfung, operante Konsequenzen, Verstärkung/Bestrafung und Dennis’ konkrete Parkbeispiele. Der fachliche Definitionsabgleich mit OpenStax und der AVSAB-Stellungnahme ist in [DOG_LEARNING_SOURCES.md](DOG_LEARNING_SOURCES.md) dokumentiert. Er ist keine systematische Literaturübersicht oder Messung dieser Hunde. Das Spiel behauptet keine feste „Drei-Sekunden-Regel“, sichere Prognose aus einer einzelnen Geste oder universelle Rückrufgarantie. Lesen der Karten beantwortet keine Quizfrage; das Quiz löst den Rückruf nicht automatisch.
 
-Das vom Nutzer genannte [GitHub-Repository](https://github.com/dennisenoll/wood-reef-arrow-solar) ist ein Kontextverweis. Die im Hauptauftrag gesichteten Inhalte lieferten keine hinreichend spezifische, freigegebene Rückruf-Regie für Tessa am sichtbaren Waschbären. Dennis’ persönliche Angaben bleiben dafür maßgeblich. Die konkrete Retrieval-Phase wird erst darauf aufgebaut; `retrievalPending` kennzeichnet den offenen Produktionspunkt.
+Dennis hat die konkrete Rückruf-Regie inzwischen vorgegeben: auf Tessas Rückblick warten, dann das vorher eingeübte Signal **„Zuuuuuu mir“** geben und ihre Ankunft unmittelbar mit einem Leckerli belohnen. Geht Dennis ohne Belohnung weiter, läuft Tessa in dieser Spielszene wieder zum Stamm. Der erneute Versuch ist möglich, der erfolgreiche Abschluss wird gespeichert. Der Ablauf ist unabhängig vom Lernquiz. Modul und Integration sind automatisch geprüft; früher Rufversuch, Rückkehr, Rückfall, erneuter Erfolg und gespeicherter Abschluss wurden im Browser bedient. Die gesonderte Grenze der nachträglich ergänzten Anlauf-Sperre steht in [QA.md](QA.md). `retrievalPending` beschreibt den noch nicht erfolgreich abgeschlossenen Spielvorgang, keine fehlende persönliche Auskunft.
+
+Das vom Nutzer genannte [GitHub-Repository](https://github.com/dennisenoll/wood-reef-arrow-solar) bleibt ein Kontextverweis. Maßgeblich für diese Szene sind Dennis’ bestätigte Angaben, nicht eine daraus abgeleitete allgemeine Trainingsmethode. Seine „1.000-Euro-Regel“ ist eine Entscheidungshilfe im Beispiel und kein wissenschaftlich validierter Schwellenwert.
 
 ## Magie und kreative Inspiration
 

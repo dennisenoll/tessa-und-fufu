@@ -4,11 +4,11 @@ Stand: 08.09.2026. Produktionsvorbereitung und Laufzeitschnittstelle sind implem
 
 ## Geprüfter Zugang
 
-Die in dieser Codex-Sitzung angebotenen Werkzeuge enthalten Higgsfield `generate_audio` mit `model: text2speech_v2` und `variant: elevenlabs`. Dafür sind eine echte ausgewählte `voice_id` und der zugehörige `voice_type` nötig. Der Stimmenpicker verlangt eine Auswahl im nächsten Nutzerturn; es liegt noch keine solche Auswahl vor. Während Dennis unterwegs ist, wurde weder ein beliebiger Stimmen-Identifier eingesetzt noch eine andere Engine als ElevenLabs unterschoben.
+Bei der Zugangsprüfung boten die Codex-Werkzeuge Higgsfield `generate_audio` mit `model: text2speech_v2` und `variant: elevenlabs`. Dafür sind eine echte ausgewählte `voice_id` und der zugehörige `voice_type` nötig. Der Stimmenpicker verlangt eine Auswahl im nächsten Nutzerturn; es liegt noch keine solche Auswahl vor. Während der bisherigen Vorbereitung wurde weder ein beliebiger Stimmen-Identifier eingesetzt noch eine andere Engine als ElevenLabs unterschoben.
 
 Higgsfields Sprachwerkzeug erzeugt laut eigener Beschreibung **keine Musik oder Soundeffekte**. In den verfügbaren direkten Tools ist kein separater ElevenLabs-Server vorhanden. Geprüft wurden außerdem nur passende Umgebungsvariablennamen, der installierte CLI-Befehl und die Servernamen bekannter Konfigurationsdateien: kein ElevenLabs-CLI-Befehl und keine passende API-Umgebungsvariable in diesem Prozess; Claudes globale Servernamen sind `firecrawl`, `exa`, `higgsfield`, `sistrix`. Daraus folgt keine Aussage über andere, ununtersuchte Anmeldungen. Schlüsselwerte wurden nicht gelesen oder ausgegeben.
 
-Der vorbereitete [Claude-Code-Auftrag](CLAUDE_AUDIO_PROMPT.md) nutzt Dennis' gewünschten Ausweichweg. Er liefert Medien in einen separaten Produktionsordner, ohne Git-Branches, Engine oder App gemeinsam zu bearbeiten.
+Der vorbereitete [Claude-Code-Auftrag](CLAUDE_AUDIO_PROMPT.md) nutzt Dennis' gewünschten Ausweichweg und wurde **noch nicht gesendet**. Er sieht Medien in einem separaten Produktionsordner vor, ohne Git-Branches, Engine oder App gemeinsam zu bearbeiten. Die neu hinzugekommenen Rückruf-, Lern-, Titel- und Duelltexte sind in seiner Extraktionsanweisung berücksichtigt; dadurch sind noch keine Aufnahmen entstanden.
 
 ## Rollen und Hörproben
 
@@ -29,6 +29,10 @@ Tessa, Fufu, Sunny, Morpheus, Röchelieu, Karlsaue und Siebenbergen werden im Pi
 ## Abdeckung und Dateien
 
 Der endgültige Sprechkatalog wird aus dem **fertigen Quellstand** der Erweiterung abgeleitet. Er umfasst alle vorgetragenen deutschen Charakterzeilen: Einführung, Betrachtungs- und Benutzungsantworten, Dialogzweige, Rätselreaktionen, Duelleröffnungen, gewählte Antworten, Zwischenregie, Sieg/Niederlage, Abbruch, Ortswechsel, wetterabhängige Texte, Hilfe innerhalb von Dialogen und Finale. Menübeschriftungen, technische Meldungen und noch nicht gewählte Antwortknöpfe müssen nicht automatisch vorgelesen werden. Nicht gesprochene Texte werden ausdrücklich im Abdeckungsbericht vermerkt.
+
+Die überarbeitete Fassung erweitert diesen Katalog: `raccoonRecall.ts` enthält Dennis’ bestätigte Sequenz mit dem exakten Signal **„Zuuuuuu mir“**, Rückkehr, Belohnung und Rückfall; `dogLearning.ts` enthält neun Fragen. App und Weltkarte zeigen zusätzliche Lernkarten. `duelPresentation.ts` und die Duelloberfläche ergänzen neun individuelle Regien und 36 Antwortposen. Hinzu kommen Fufus Titelgedanke und der ferne Hund. Basti, Sunny und Morpheus erscheinen erst am Brombeerbusch; entfernte Torzweige gehören nicht mehr zur Produktion.
+
+Alle tatsächlich gesprochenen Rückruf-, Lern- und Belltexte müssen erneut aus dem aktuellen Quellstand extrahiert und auf Commit plus Dateihashes bezogen werden. Posen, Lernkarten und Quellenlinks sind nicht automatisch Sprechtexte. Der vorherige Stand `9e1ac31` genügt nicht als vollständige Produktionsgrundlage. Der Bestand bleibt bei **0 neuen Aufnahmen**; 16 Rollenprofile und 24 SFX-Briefs sind Vorbereitung, keine Abdeckungsbestätigung der neuen Texte.
 
 Die IDs bleiben stabil, zum Beispiel `kirschgarten.tessa.trunk.v1`. Ändert sich der hörbare Text, erhält er eine neue Revision. Identischer Text derselben Figur kann eine Aufnahme wiederverwenden; gleicher Text unterschiedlicher Figuren benötigt eigene Clips. Dynamische Texte müssen in ihre erreichbaren Varianten aufgelöst werden, ohne Variablenklammern vorzulesen.
 
@@ -84,6 +88,8 @@ Die Integration entscheidet eine einzige aktuelle Stimmequelle: offenes Gespräc
 ## Geräusche und Atmosphären
 
 `src/speech/sfx-briefs.json` enthält **24 konkrete Produktionsbriefs** mit Dauer und Varianten: Fahrradklingel und Vorbeifahrt, Brombeer-Pflücken, Blattkontakt, Tessa am Stamm, Duellbellen, Turbo-Pfoten, Fufu-Schnüffeln, Waschbär-Laute und Knabbern, Astknacken, Schildkröten-Plumps, Wasserschieber, Frost, Brückenschritt, Mops-Schnauben, Bastis wortloses Nachdenken, Leinenclip, ferner Schwan, Knochenfund sowie vier getrennte Ortsatmosphären.
+
+Die neue Titel-, Duell- und Rückrufregie erfordert einen erneuten Abgleich der Auslöser: ferner Hund, differenzierte Bellreaktionen, Eintrittsläufe, Rückkehr, Leckerli und Rücklauf zum Stamm. Passende Motive dürfen aus dem vorhandenen Briefbestand stammen; fehlende Motive werden im getrennten Audio-Auftrag ergänzt. 36 Antwortposen bedeuten nicht automatisch 36 neue Geräuschdateien.
 
 Die Briefs werden über ElevenLabs' Sound-Effects-Zugang produziert, **nicht** über Higgsfield-TTS. Die Varianten verhindern eine identische Klingel oder einen identischen Pfotenschritt bei jeder Wiederholung. Ambiences sind 30-Sekunden-Schleifen mit zurückhaltenden Hintergrundereignissen. Stimmen, Vordergrund-SFX und Atmosphären bleiben getrennt, damit kein Wort von einer zufällig eingebrannten Klingel verdeckt wird.
 
