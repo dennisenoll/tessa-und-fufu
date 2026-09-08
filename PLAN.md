@@ -34,14 +34,14 @@ Der bestehende Einstiegsabschnitt erhält gezielten Feinschliff. Änderungen ent
 
 Der kleinste nützliche Stand ist die zusammenhängend spielbare Erweiterung mit beiden Inselwegen, vorläufiger Ortsgrafik und lesbaren Dialogen. Dieser Stand ersetzt nicht das Endziel mit originalgetreu abgenommenen Kulissen und umfangreicher tatsächlicher Vertonung.
 
-- [ ] Originale Level-1-Rätsel in beiden Reihenfolgen lösen; frühere Fehler bleiben behoben.
-- [ ] Beide Wetterwege samt Rückweg zum Tor in der fertigen Oberfläche bis zum Knochen durchspielen.
-- [ ] Jeden Duelltyp mit Sieg, Niederlage und Gleichstand prüfen; richtige Rollen und sichtbare Reaktionen.
-- [ ] Frühen Basti-Auftritt, spätere Flucht und Morpheus-Abstand ohne Duell prüfen; Frieda bleibt optional.
+- [x] Originale Level-1-Rätsel in beiden Reihenfolgen prüfen; automatische Reihenfolgeprüfungen und erneute Browser-Durchläufe bestanden.
+- [x] Beide Wetterwege samt Rückweg zum Tor in der Oberfläche bis zum Knochen durchspielen: Wasseruhr mit Sprunghilfe, Frost mit tatsächlichen kurzen Tastatureingaben ohne Hilfe.
+- [x] Jeden Duelltyp mit Sieg, Niederlage und Gleichstand automatisch prüfen; Rollen und sichtbare Reaktionen zusätzlich im Browser kontrollieren.
+- [x] Frühen Basti-Auftritt, spätere Flucht und Morpheus-Abstand ohne Duell prüfen; Frieda bleibt optional.
 - [ ] Kirschgarten aktuell bebildern; Tessa bleibt unten, Waschbär oben; Wissensphase wiederholbar; konkrete Retrieval-Regie mit Dennis abstimmen und umsetzen.
 - [ ] Vergleich der endgültigen Kulissen mit bestätigten Ortsfotos; bei der Brücke nur den belegten Verlauf beanspruchen.
-- [ ] Weltkarte, Wege, Journal, Objektkombinationen, Speicherstände und alte Spielstandmigration prüfen.
-- [ ] Brücke mit Tastatur, Touch und Sprunghilfe prüfen; kein Start-/Neustartfehler nach Rückkehr.
+- [x] Weltkarte, Wege, Journal, Objektkombinationen, Speicherstände und alte Spielstandmigration prüfen.
+- [ ] Brücke mit Tastatur, Touch und Sprunghilfe prüfen; Tastatur und Sprunghilfe bestanden, vollständige Bedienung auf einem echten Touchgerät steht aus.
 - [ ] Tatsächliche ElevenLabs-Aufnahmen aller festgelegten Rollen/Zeilen und SFX vorlegen, dekodieren, hören und offline im Spiel kontrollieren.
 - [ ] Desktop und schmale Ansicht, Web-Build, Einzeldatei und Windows-Paket fertig prüfen; Ergebnisse ehrlich im neuen Prüfbericht festhalten.
 

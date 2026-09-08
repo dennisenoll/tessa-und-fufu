@@ -17,7 +17,7 @@ Zuletzt bestätigter Stand von `npm test`:
 
 Die Weltprüfung spielt beide Wetterwege auf Engine-Ebene bis zum Knochen durch: Frost sowie Kurbel-Rückweg über das Tor. Sie prüft auch verbrauchte Gegenstände, Fufus Schweigen, Morpheus ohne Duell, optionale Basti-/Frieda-Begegnungen, Fehler im Quiz und alte bzw. beschädigte Speicherstände. Der Knochen kann nicht mehr am Tor oder aus einer anderen Szene genommen werden.
 
-Die Brückenprüfung ist eine **Simulation der tatsächlichen Bewegungslogik**. Sie belegt vollständige Sprungfolgen bei den getesteten Bildraten, keinen durchgehenden manuellen WASD-Abschluss. Die Musikprüfung ist keine vollständige Hörabnahme. Die Audio-Prüfung belegt ausdrücklich keine fertig erzeugten Stimmen oder Geräusche.
+Die Brückenprüfung ist eine **Simulation der tatsächlichen Bewegungslogik** und belegt vollständige Sprungfolgen bei den getesteten Bildraten. Der zusätzliche vollständige Tastaturlauf in der tatsächlichen Browseroberfläche wird getrennt unten dokumentiert. Die Musikprüfung ist keine vollständige Hörabnahme. Die Audio-Prüfung belegt ausdrücklich keine fertig erzeugten Stimmen oder Geräusche.
 
 Die aktuelle Typprüfung, der Web-Build und `npm run build:exe` waren erfolgreich; dabei wurde auch die Einzel-HTML erzeugt. Zusätzlich bestanden **14/14 Prüfungen von `scripts/verify-package.mjs` ohne Fehler**. Sie bestätigen 27 Weltgrafiken innerhalb von 79 eingebetteten Medieninhalten. Die SHA-256-Abgleiche aller 27 Weltgrafiken stimmen; das aus der Portable-EXE gelesene `app.asar` entspricht dem gebauten Archiv, seine HTML entspricht der aktuellen Einzel-HTML. Die 24 geprüften privaten Referenzdateien wurden nicht als Originalbytes im Paket gefunden; es enthält keinen Rohfotoordner und keine externen Laufzeit-Assets. Dieser Paketnachweis ersetzt keinen tatsächlichen EXE-Spielstart.
 
@@ -33,9 +33,13 @@ Im Desktop-Browser wurde die Oberfläche tatsächlich bedient:
 6. Basti mit Fufus Ausrede verabschiedet, Morpheus mit Gegenstand beobachtet und die Brombeeren mithilfe des Menschen gepflückt.
 7. Zu den Schildkröten zurückgekehrt, die Beeren eingesetzt, Frost freigeschaltet und die Frostbrücke angesehen.
 
-Der Frostweg wurde im Browser noch nicht vollständig bis zum Abspann beendet. In einem zweiten tatsächlichen UI-Lauf wurde der Wasseruhr-Weg gewählt: Kurbel am Tor holen, zu den Schildkröten zurückkehren und das Wasser ablassen. Danach überquerten beide Hunde die trockene Brücke mit der Sprunghilfe, jeweils über vier weitere Steine. Der Übergang wartete auf beide Hunde. Gemeinsame Suche am Tempel und anschließendes Nehmen des Knochens führten zum Abspann: **7/7 Orte, zwei Duellsiege, kein Würdeverlust**.
+In einem zweiten tatsächlichen UI-Lauf wurde der Wasseruhr-Weg gewählt: Kurbel am Tor holen, zu den Schildkröten zurückkehren und das Wasser ablassen. Danach überquerten beide Hunde die trockene Brücke mit der Sprunghilfe, jeweils über vier weitere Steine. Der Übergang wartete auf beide Hunde. Gemeinsame Suche am Tempel und anschließendes Nehmen des Knochens führten zum Abspann: **7/7 Orte, zwei Duellsiege, kein Würdeverlust**.
 
-Ein echter Sprung mit W war im Browser sichtbar. D und der Hundwechsel mit Q wurden ausprobiert; Tab wechselte regulär den Fokus. Die vollständige Brückenüberquerung im Browser wurde mit Sprunghilfe erreicht. **Ein durchgehender manueller WASD-Abschluss ist noch offen.**
+Ein weiterer vollständiger Browserlauf begann mit einem neuen Spiel und führte über Tor, Eiche, den ersten Schildkrötenbesuch, Brombeeren und Beerenabgabe zu Fufus Frost. **Tessa und Fufu überquerten anschließend sämtliche vier Lücken der Frostbrücke mit echten Tastatureingaben an der Oberfläche, während die Sprunghilfe ausgeschaltet war.** Kurze aufeinanderfolgende D-Eingaben führten jeweils zum sichtbaren Absprungpunkt; W und weitere D-Eingaben führten über die Lücke. Nach Tessas Ankunft wechselte die Steuerung automatisch zu Fufu. Der Abschlussknopf wurde erst freigegeben, nachdem auch Fufu alle Sprünge geschafft hatte.
+
+Sichtbare Positionen, Steinstatus und Abschlussansichten bestätigten diesen **vollständigen Tastaturlauf mit kurzen D-/W-Eingaben**. Der Lauf kam ohne direkte Eingriffe in den App-Zustand, Debugfunktionen oder Sprunghilfe aus. Langes menschliches Gedrückthalten wurde dabei nicht getestet. Anschließend wurden gemeinsame Tempelsuche, Knochen und Abspann erreicht. Der optionale Kirschgarten wurde in diesem Lauf nicht besucht: **6/7 Orte, zwei Duellsiege, ein Würdeverlust**. Der Würdeverlust entstand durch eine schwache erste Mila-Antwort, auf die zwei Rundensiege folgten. Die Fehler- und Warnprotokolle dieses Laufs waren leer.
+
+Damit sind beide Wetterwege in der tatsächlichen Oberfläche bis zum Ende bestätigt: Wasseruhr mit Sprunghilfe und Frost mit Tastatureingaben ohne Hilfe. Hundwechsel mit Q und regulärer Fokuswechsel mit Tab wurden zusätzlich ausprobiert. Der zusätzliche Frost-/Tastaturnachweis bezieht sich auf den unveränderten Quellstand von Commit `6a2dc66`; dafür wurden weder Code noch Builds geändert.
 
 Speichern, Neuladen und Fortsetzen wurden mit erhaltenem Fortschritt im Wasseruhr-Weg ausprobiert. Der korrigierte Neustart im Abspann beginnt jetzt tatsächlich ein neues Spiel am Tor. Die Karte ließ sich mit Escape schließen, der Fokus kehrte zur zugehörigen Schaltfläche zurück.
 
@@ -59,13 +63,12 @@ Zusammengesetzte Szenen wurden im Browser geprüft und korrigiert: Figuren auf f
 
 - [x] Sieben verbundene Orte, beide Lösungswege und wichtige Zugangssperren automatisch prüfen.
 - [x] Wasseruhr-Weg im Browser mit beiden Hunden und Sprunghilfe bis zum Knochen und Abspann spielen.
+- [x] Frostweg vom neuen Spiel bis zum Abspann spielen; beide Hunde über alle vier Brückenlücken mit kurzen D-/W-Tastatureingaben und ausgeschalteter Sprunghilfe führen.
 - [x] Echten Tastatursprung, Hundwechsel, regulären Fokuswechsel sowie Speichern/Fortsetzen und Neustart ausprobieren.
 - [x] 27 Higgsfield-Grafiken integrieren und die beschriebenen Szenen-, Figuren- und Laufdarstellungen prüfen.
 - [x] Tor, Inventar, Karte, Journal und Abspann in der schmalen Browseransicht prüfen und verbessern.
 - [x] Aktuelle Web-, Einzel-HTML- und Windows-Ausgaben erfolgreich bauen.
 - [x] Einzel-HTML im Browser mit Inventaraktion und Fortsetzen prüfen; alle 14 separaten Paketprüfungen bestehen.
-- [ ] Frostweg in der Oberfläche vollständig bis zum Abspann spielen.
-- [ ] Brücke mit durchgehender manueller WASD-Bedienung abschließen.
 - [ ] Vollständigen mobilen Durchlauf auf einem echten Gerät prüfen.
 - [ ] Tatsächlichen Start und Spielbetrieb der Windows-EXE prüfen.
 - [ ] Aktuelle Kirschgarten-/Brombeerfotos einarbeiten und die Übereinstimmung mit den realen Orten nachvollziehbar prüfen.
