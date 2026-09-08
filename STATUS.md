@@ -59,6 +59,6 @@ Die neu geprüfte HTML-Datei umfasst **36.984.463 Bytes**, die neue EXE **119.12
 
 - Dennis’ persönliche Einschätzung der dargestellten Orte. Fotovergleich, Bildprüfung und Szenenbedienung durch Codex sind abgeschlossen; sie ersetzen seine Ortskenntnis nicht.
 - Vollständigen mobilen Durchlauf auf einem echten Gerät sowie Start und Spielbetrieb im Windows-EXE-Fenster prüfen.
-- Tatsächliche ElevenLabs-Stimmen und SFX produzieren, integrieren und hören. Bestand weiterhin **0 neue Aufnahmen**, 16 Rollenprofile und 24 bestehende SFX-Briefs. Der Übergabeprompt verlangt die neuen Rückruf-, Lern-, Bell- und Titeltexte aus dem aktuellen Code; er wurde noch nicht gesendet.
+- ElevenLabs-Durchgang 1 produzieren, integrieren und hören: ausschließlich Bell-Duelle samt zugehörigen Hundelauten, Schildkröten, sämtliche Gedanken Fufus und Bastis Aussagen. Übrige Stimmen, Geräusche, Atmosphären und neue Musik sind im ersten Durchgang ausgeschlossen; ein zweiter Schritt ist optional und braucht einen neuen Auftrag. Bestand weiterhin **0 neue Aufnahmen**; 16 Rollenprofile und 24 SFX-Briefs sind ein Vorrat. Der eingegrenzte Übergabeprompt ist vorbereitet und noch nicht gesendet.
 
 Die Brücke folgt Dennis’ bestätigter Richtung **Süden → Norden, aus Richtung Siebenbergen zur Schwaneninsel**. Ihre Bauform bleibt eine Spielrekonstruktion ohne Foto der ehemaligen Anlage. Quellen, Lernbeispiele und fiktionale Elemente sind in [WORLD_SOURCES.md](docs/WORLD_SOURCES.md) getrennt beschrieben.

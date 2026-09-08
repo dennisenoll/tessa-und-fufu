@@ -30,7 +30,7 @@ Der bestehende Einstiegsabschnitt erhält gezielten Feinschliff. Änderungen ent
 - Gegenstände und Orte bleiben über SCUMM-Verben erreichbar. Verwendete Gegenstände werden zuverlässig geprüft; Fernauslösung von Rätseln in einer anderen Szene ist gesperrt. Fehlversuche zerstören keine wichtigen Gegenstände.
 - Higgsfield erzeugt Hintergründe, Figuren und Zustandsvarianten nach ausgewerteten Referenzen. Fotos und Personennamen werden als Vorlage genutzt, nicht als Gelegenheit für erfundene Biografie oder Diagnose. Drei neue Ortsfotos wurden in drei weiteren Higgsfield-Jobs verarbeitet; zwei Laufzeitkulissen sind ersetzt, die Gesamtzahl bleibt 27. Originale, Produktionsprompts, verworfener Versuch und verbleibende Bildabweichungen sind dokumentiert. Gehflächen sind an die engeren Kulissen angepasst und geprüft.
 - Frische Schritte und begrenzte Animationsphasen sollen den SCUMM-Stil halten. Leine, Fahrrad-Fahrtrichtung und Vordergrundschild werden in der echten Szene geprüft, ebenso Fufus langsamer Grundgang und ihr kurzer Brombeer-Fokus sowie Tessas Bodenposition am Waschbärenbaum.
-- ElevenLabs-Rollen zunächst über Hörproben besetzen. Danach alle tatsächlich gesprochenen Zeilen und Geräusche erzeugen, prüfen und lokal einbinden. Fehlende direkte Zugänge werden über den vorbereiteten Claude-Code-Auftrag bedient. Keine API-Schlüssel im Spiel, keine als ElevenLabs ausgegebene Ersatzstimme. Die Untertitel bleiben stets unabhängig verwendbar.
+- ElevenLabs-Durchgang 1: nur Bell-Duelle samt zugehörigen Hundelauten, Schildkröten, Fufus Gedanken und Basti über passende Hörproben besetzen und vollständig produzieren. Alle übrigen Stimmen, Geräusche, Atmosphären und neue Musik sind in diesem Durchgang ausgeschlossen und erst nach einem neuen Auftrag optional. Fehlende direkte Zugänge werden über den vorbereiteten Claude-Code-Auftrag bedient. Keine API-Schlüssel im Spiel, keine als ElevenLabs ausgegebene Ersatzstimme. Die Untertitel bleiben stets unabhängig verwendbar.
 
 ## Abnahme und kleinster nützlicher Zwischenstand
 
@@ -54,7 +54,7 @@ Der geprüfte spielbare Zwischenstand enthält die neuen Fotokulissen, Duellregi
 - [ ] **Vollständiger Offline-Handlungsdurchlauf:** die finale Einzeldatei wurde nicht komplett bis zum Abspann ohne Verbindung durchgespielt; bisherige Paket- und Bedienbelege sind oben getrennt genannt.
 - [ ] **Echtes Touchgerät:** vollständiger mobiler Durchlauf einschließlich Brückensteuerung auf einem physischen Gerät bisher ungeprüft; die schmale Browseransicht ersetzt ihn nicht.
 - [ ] **Windows-Fenster:** EXE-Inhalt geprüft, tatsächliches Starten und Spielen im EXE-Fenster bisher ungeprüft.
-- [ ] **Tatsächliche ElevenLabs-Produktion:** weiterhin 0 neue Aufnahmen. Stimmen/SFX müssen über den vorbereiteten, noch nicht gesendeten Claude-Code-Auftrag produziert, integriert, dekodiert und gehört werden. 16 Rollenprofile und 24 Briefs sind Vorbereitung.
+- [ ] **ElevenLabs-Durchgang 1:** Bell-Duelle samt zugehörigen Hundelauten, Schildkröten, sämtliche Gedanken Fufus und Basti vollständig produzieren, integrieren, dekodieren und hören. Weiterhin 0 neue Aufnahmen; der eingegrenzte Claude-Code-Auftrag ist vorbereitet, noch nicht gesendet. Die übrige Vertonung ist optional für Durchgang 2, jetzt ausgeschlossen und kein Kriterium für den Abschluss von Durchgang 1. 16 Rollenprofile und 24 Briefs bleiben ein Vorrat.
 
 ## Persönlicher Kontext und verbleibende Abstimmung
 
