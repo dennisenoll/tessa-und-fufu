@@ -14,24 +14,12 @@ export type MusicTrackKey =
   | 'duel-finale';
 
 /**
- * Pure mapping from game state to music track. Priority (top wins):
- *
- *   1. showCredits || gameEnded || questStage >= 4   → stage-finale
- *   2. active duel (state.duel != null && !finished):
- *        opponent === 'röchelieu'                    → duel-finale
- *        opponent === 'dackel'                       → stage-dackel
- *        opponent === 'normal'                       → stage-normal
- *   3. röchelieuActive || questStage === 3           → duel-finale
- *   4. currentRandomEvent?.id === 'seniorin-dackel'  → stage-dackel
- *   5. questStage === 2                              → stage-normal
- *   6. questStage === 1                              → stage-flausch
- *   7. default                                       → stage-chill
- *
- * Stays pure so it can be unit-tested without an AudioContext.
+ * End credits take priority, then an active duel, then the current location.
+ * Parking-lot quest flags must not leak its old finale into the wider adventure.
+ * Pure so the scene transitions can be checked without an AudioContext.
  */
 export function selectMusicTrack(state: GameState): MusicTrackKey {
-  // 1. Endgame / credits / post-Röchelieu
-  if (state.showCredits || state.gameEnded || state.questStage >= 4) {
+  if (state.showCredits || state.gameEnded) {
     return 'stage-finale';
   }
 
@@ -47,7 +35,24 @@ export function selectMusicTrack(state: GameState): MusicTrackKey {
     }
   }
 
-  // 3. Röchelieu has arrived but duel not yet started, or Stage 3
+  switch (state.world.scene) {
+    case 'eiche':
+    case 'schildkroeten':
+      return 'stage-chill';
+    case 'brombeeren':
+      return 'stage-flausch';
+    case 'kirschgarten':
+      return 'duel-finale';
+    case 'bruecke':
+      return 'stage-normal';
+    case 'schwaneninsel':
+      return 'stage-finale';
+  }
+
+  // The open gate is the start of the journey, not the end credits.
+  if (state.gateOpen || state.questStage >= 4) return 'stage-chill';
+
+  // Röchelieu's entrance belongs only to the original gate scene.
   if (state.röchelieuActive || state.questStage === 3) {
     return 'duel-finale';
   }
@@ -57,7 +62,7 @@ export function selectMusicTrack(state: GameState): MusicTrackKey {
     return 'stage-dackel';
   }
 
-  // 5. Stage 2 — bone investigation
+  // The three gate trials.
   if (state.questStage === 2) {
     return 'stage-normal';
   }

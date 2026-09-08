@@ -61,7 +61,8 @@ export function NPCSprite({
   const effectiveFlipped = floating
     ? floatTo!.x < floatFrom!.x
     : flipped;
-  const flipStyle = effectiveFlipped ? 'scaleX(-1)' : '';
+  // The cyclist source faces left; the other NPC originals face right.
+  const flipStyle = (id === 'fahrradfahrer' ? !effectiveFlipped : effectiveFlipped) ? 'scaleX(-1)' : '';
 
   const containerStyle: React.CSSProperties = {
     position: 'absolute',
@@ -105,6 +106,8 @@ export function NPCSprite({
             display: 'block',
             width: 128,
             height: 128,
+            objectFit: 'contain',
+            objectPosition: 'center bottom',
             imageRendering: 'pixelated',
             transform: flipStyle,
             pointerEvents: 'none',

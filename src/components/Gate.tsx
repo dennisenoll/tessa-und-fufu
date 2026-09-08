@@ -22,7 +22,7 @@ export function Gate({
 }: GateProps) {
   const pngLeft = getAssetUrl(status, 'gate-left');
   const pngRight = getAssetUrl(status, 'gate-right');
-  const debug = import.meta.env.DEV;
+  const debug = import.meta.env.DEV && new URLSearchParams(location.search).has('debug');
 
   useEffect(() => {
     if (debug) {

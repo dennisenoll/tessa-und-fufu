@@ -1,5 +1,6 @@
 import { GameState } from '../types';
 import { ACHIEVEMENT_LABELS } from '../gameData';
+import { worldArt } from './WorldScene';
 
 interface Props {
   state: GameState;
@@ -8,15 +9,16 @@ interface Props {
 
 export function EndCredits({ state, onClose }: Props) {
   return (
-    <div className="end-credits">
+    <div className="end-credits" role="dialog" aria-modal="true" aria-label="Spaziergang geschafft" onKeyDown={e => { if (e.key === 'Tab') e.preventDefault(); }} style={{ backgroundImage: worldArt('ending') ? `linear-gradient(#102128de, #102128f2), url(${worldArt('ending')})` : undefined, backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <div className="credits-inner">
         <h1>TESSA &amp; FUFU</h1>
-        <h2>BENUTZE FELL MIT WIESE</h2>
+        <h2>DER LEGENDÄRE KNOCHEN DER AUE</h2>
         <p className="credits-tagline">
-          Ein Parkplatz. Ein Tor. Zwei Hunde mit Haltung.
+          Eine ganze Karlsaue. Zwei Hunde mit Haltung. Ein wohlverdienter Knochen.
         </p>
         <hr />
         <dl className="stats">
+          <div><dt>Erkundete Schauplätze</dt><dd>{state.world.visited.length} / 7</dd></div>
           <div>
             <dt>Geschnüffelte Objekte</dt>
             <dd>{state.sniffedObjects.length}</dd>
@@ -52,7 +54,7 @@ export function EndCredits({ state, onClose }: Props) {
         <p className="outro">
           Manche Wiesen sind weicher als die Wahrheit, und das ist okay.
         </p>
-        <button className="credits-button" onClick={onClose}>
+        <button autoFocus className="credits-button" onClick={onClose}>
           Erneut spielen
         </button>
       </div>

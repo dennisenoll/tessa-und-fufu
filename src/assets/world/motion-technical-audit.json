@@ -1,0 +1,143 @@
+[
+  {
+    "file": "tessa-walk.png",
+    "width": 1280,
+    "height": 320,
+    "columns": 4,
+    "rows": 1,
+    "cellWidth": 320,
+    "cellHeight": 320,
+    "baseline": 310,
+    "direction": "right",
+    "frameMs": 150,
+    "sourceJob": "e95ad378-aae4-4d5a-97c9-0a404a596b5c",
+    "sourceRows": 2,
+    "selectedSourceCells": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "frameBounds": [
+      [
+        7,
+        76,
+        306,
+        310
+      ],
+      [
+        7,
+        74,
+        306,
+        310
+      ],
+      [
+        6,
+        76,
+        306,
+        310
+      ],
+      [
+        6,
+        74,
+        306,
+        310
+      ]
+    ],
+    "distinctFrameHashes": 4,
+    "alphaExtrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "file": "fufu-walk.png",
+    "width": 1280,
+    "height": 320,
+    "columns": 4,
+    "rows": 1,
+    "cellWidth": 320,
+    "cellHeight": 320,
+    "baseline": 310,
+    "direction": "right",
+    "frameMs": 150,
+    "sourceJob": "fa9b2e21-601a-49dc-b14d-a30264700440",
+    "sourceRows": 1,
+    "selectedSourceCells": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "frameBounds": [
+      [
+        18,
+        22,
+        306,
+        310
+      ],
+      [
+        6,
+        26,
+        306,
+        310
+      ],
+      [
+        13,
+        32,
+        306,
+        310
+      ],
+      [
+        16,
+        23,
+        306,
+        310
+      ]
+    ],
+    "distinctFrameHashes": 4,
+    "alphaExtrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "file": "npc-seniorin.png",
+    "width": 460,
+    "height": 640,
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "leash": "single hand-to-collar loop; extra coat strap removed"
+  },
+  {
+    "file": "title.webp",
+    "width": 1600,
+    "height": 900
+  }
+]

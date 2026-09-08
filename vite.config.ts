@@ -9,7 +9,9 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), ...(isSingle ? [viteSingleFile()] : [])],
     server: {
       port: 5173,
-      open: true,
+      open: false,
+      // Packaging locks temporary Windows files; these are never app sources.
+      watch: { ignored: ['**/release/**', '**/dist/**', '**/dist-single/**', '**/tmp/**', '**/.firecrawl/**', '**/src/assets/world/originals/**'] },
       host: true,
       allowedHosts: true,
     },

@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "electron": "electron .",
     "build:exe": "npm run build:single && electron-builder --win portable",
-    "test": "node scripts/test-engine.mjs"
+    "test": "node scripts/test-world.mjs && node scripts/test-bridge.mjs && node scripts/test-music.mjs && node scripts/validate-audio.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

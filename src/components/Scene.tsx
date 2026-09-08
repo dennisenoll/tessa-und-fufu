@@ -16,6 +16,10 @@ import { parkplatzLevel } from '../levels/parkplatz/level';
 import { depthScale } from '../walkbox';
 import { UseWalkResult } from '../hooks/useWalk';
 import { Gate } from './Gate';
+import { getWorldHotspots } from '../world/world';
+import { worldArt, npcArt } from './WorldScene';
+import { HeroSprite } from './HeroSprite';
+import { WorldProp } from './WorldProp';
 
 const GATE_GEOMETRY = {
   left: 43,
@@ -37,6 +41,7 @@ interface Props {
   fufuBarking?: boolean;
   onSceneClick?: (x: number, y: number) => void;
   onEditModeChange?: (active: boolean) => void;
+  showHotspots?: boolean;
 }
 
 export function Scene({
@@ -50,6 +55,7 @@ export function Scene({
   fufuBarking,
   onSceneClick,
   onEditModeChange,
+  showHotspots,
 }: Props) {
   const status = useAssetStatus(parkplatzAssets);
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -104,14 +110,14 @@ export function Scene({
 
   const dogsSorted = [
     { id: 'tessa' as const, y: tessaWalk.position.y, render: () => (
-      <TessaSprite
+      worldArt('tessa-idle') ? <HeroSprite dog="tessa" walking={tessaWalk.walking} direction={tessaWalk.direction} scale={tessaScale} barkUp={tessaBarking} /> : <TessaSprite
         state={tessaBarking ? 'bark' : tessaWalk.animState}
         scale={tessaScale}
         status={status}
       />
     )},
     { id: 'fufu' as const, y: fufuWalk.position.y, render: () => (
-      <FufuSprite
+      worldArt('fufu-idle') ? <HeroSprite dog="fufu" walking={fufuWalk.walking} direction={fufuWalk.direction} scale={fufuScale} /> : <FufuSprite
         state={fufuBarking ? 'bark' : fufuWalk.animState}
         scale={fufuScale}
         status={status}
@@ -122,7 +128,7 @@ export function Scene({
   return (
     <div
       ref={sceneRef}
-      className={`scene ${state.konamiActive ? 'konami' : ''} ${bgError ? 'scene-fallback' : ''}`}
+      className={`scene ${showHotspots ? 'show-hotspots' : ''} ${state.konamiActive ? 'konami' : ''} ${bgError ? 'scene-fallback' : ''}`}
       style={{
         backgroundImage: bgError ? undefined : `url(${bgUrl})`,
       }}
@@ -187,8 +193,10 @@ export function Scene({
       {state.fellWieseCount > 0 && getAssetUrl(status, 'fx-flauschwiese') && (
         <img className="fluffy-lawn" src={getAssetUrl(status, 'fx-flauschwiese')!} alt="Die Wiese ist jetzt flauschig" />
       )}
+      {state.fellWieseCount > 0 && <img src={bgUrl} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 3, pointerEvents: 'none', clipPath: 'polygon(5.7% 57.8%, 10.4% 57%, 10.4% 64.5%, 8.6% 65.2%, 8.6% 70%, 7.7% 70%, 7.7% 65.5%, 5.7% 66%)' }} />}
       <div className="puddle-ripples" aria-hidden="true" />
       <div className="scene-vignette" aria-hidden="true" />
+      {getWorldHotspots(state).map(h => <button key={h.id} className={`world-hotspot ${npcArt(h.id) ? 'with-figure' : ''}`} aria-label={h.name} style={{ left: `${h.x}%`, top: `${h.y}%`, width: `${h.w}%`, height: `${h.h}%`, zIndex: npcArt(h.id) ? Math.round((h.y + h.h) * 10) : 2 }} onMouseEnter={() => onHotspotHover(h.id)} onMouseLeave={() => onHotspotHover(null)} onClick={e => { e.stopPropagation(); onHotspotClick(h.id); }}>{npcArt(h.id) ? <img src={npcArt(h.id)} alt="" /> : <WorldProp id={h.id} />}<span className="world-target-label">{h.name}</span></button>)}
       {visibleProps.map((prop) => {
         const url = getAssetUrl(status, prop.asset);
         const spec = findSpec(prop.asset, status);
@@ -268,7 +276,7 @@ export function Scene({
         <div key={activeNpc.def.id}>
           <NPCSprite
             id={activeNpc.def.id}
-            url={getAssetUrl(status, activeNpc.def.spriteAsset)}
+            url={activeNpc.def.id === 'anderer-hund' ? worldArt('npc-mila') ?? getAssetUrl(status, activeNpc.def.spriteAsset) : activeNpc.def.id === 'seniorin-dackel' ? worldArt('npc-seniorin') ?? getAssetUrl(status, activeNpc.def.spriteAsset) : getAssetUrl(status, activeNpc.def.spriteAsset)}
             spec={findSpec(activeNpc.def.spriteAsset, status)}
             position={activeNpc.position}
             depth={parkplatzLevel.depth}
@@ -286,8 +294,9 @@ export function Scene({
             onHover={
               (over) => onHotspotHover(over ? npcTarget(activeNpc.def.id) : null)
             }
-            fallbackLabel={parkplatzLevel.hotspots.find((h) => h.id === npcTarget(activeNpc.def.id))?.name}
+            fallbackLabel={activeNpc.def.id === 'anderer-hund' ? 'Mila, Karims Schäferhündin' : parkplatzLevel.hotspots.find((h) => h.id === npcTarget(activeNpc.def.id))?.name}
           />
+          {activeNpc.def.id === 'anderer-hund' && worldArt('npc-karim') && <img className="karim-companion" src={worldArt('npc-karim')} alt="Karim begleitet Mila" />}
           {activeNpc.def.companions?.map((comp, i) => {
             const compSpec = findSpec(comp.spriteAsset, status);
             const effectiveSpec = compSpec
@@ -364,7 +373,7 @@ export function Scene({
             zIndex: Math.round(occluder.baselineY * 10),
             clipPath: `polygon(${occluder.polygon.map((p) => `${p.x}% ${p.y}%`).join(',')})` }} />
       ))}
-      {import.meta.env.DEV && (
+      {import.meta.env.DEV && new URLSearchParams(location.search).has('debug') && (
         <HotspotEditor scene={parkplatzLevel} onEditModeChange={onEditModeChange} />
       )}
       <AssetStatusOverlay status={status} />

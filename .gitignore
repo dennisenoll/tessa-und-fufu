@@ -10,3 +10,5 @@ release
 .env.local
 *.tsbuildinfo
 tmp/
+src/assets/world/originals/
+.firecrawl/

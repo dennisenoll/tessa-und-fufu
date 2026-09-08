@@ -36,6 +36,9 @@ export const VERB_ORDER: Verb[] = [
 ];
 
 export const ITEMS: Record<string, InventoryItem> = {
+  'eichen-notiz': { id: 'eichen-notiz', name: 'Abgeschriebene Eichen-Notiz', glyph: 'EN', color: '#ddc494', description: 'Eine Kopie aus der separaten Geocache-Nische. Drei Wellen, ein Gedanke, ein freier Platz für die Sonne. Der Cache blieb vollständig an seinem Ort.' },
+  'spiel-brombeeren': { id: 'spiel-brombeeren', name: 'Drei Zauber-Brombeeren', glyph: 'BB', color: '#9671bc', description: 'Eine Portion für die sprechenden Schildkröten. Fufu bewacht sie mit der Entschlossenheit einer Finanzaufsicht.' },
+  zauberkurbel: { id: 'zauberkurbel', name: 'Zauberkurbel', glyph: 'KU', color: '#c59b58', description: 'Aus dem übersehenen Kasten am gelben Tor. Passt zum Wasserzeichen bei den Schildkröten; kann Wasser offenbar zum Umdenken bewegen.' },
   knochen: {
     id: 'knochen', name: 'Der legendäre Knochen von Kassel', glyph: 'KN', color: '#f4d57a',
     description: 'So viel Aufwand für einen Knochen. Tessa würde es wieder tun. Fufu hat bereits eine Beschwerde formuliert.',
@@ -313,16 +316,16 @@ export const DYNAMIC_HOTSPOTS: Record<string, Hotspot> = {
   },
   'anderer-hund': {
     id: 'anderer-hund',
-    name: 'Fremder Hund',
+    name: 'Mila, Karims Schäferhündin',
     x: 22,
     y: 65,
     w: 9,
     h: 18,
-    look: 'Ein mittelgroßer Mischling. Hält sich für interessanter, als er ist.',
-    bark: 'Der fremde Hund hebt das Kinn. Es geht los.',
+    look: 'Mila, Karims Schäferhündin. Aufmerksam, sachlich und davon überzeugt, dass selbst eine Wiese eine Zuständigkeitsordnung braucht.',
+    bark: 'Mila hebt das Kinn. Karim sieht aus, als kenne er die nächste Ansprache bereits.',
     sniff: 'Trockenfutter, Mineralwasser, Selbstbild.',
     judge: 'Fufu urteilt: solide Provokation. Nicht ganz erstklassig.',
-    pee: 'Du pinkelst neben den fremden Hund. Diplomatie der höchsten Klasse. Er ist sprachlos.',
+    pee: 'Du markierst einen freien Grasbüschel mit Abstand zu Mila. Sie überlegt, ob dafür ein Formular fehlt.',
   },
   dackel: {
     id: 'dackel',
@@ -452,7 +455,7 @@ export const COMBOS: ComboDef[] = [
   {
     a: 'fufu-blick',
     b: 'anderer-hund',
-    result: 'Fufu fixiert ihn. Der fremde Hund nimmt die Herausforderung an.',
+    result: 'Fufu wirft Mila einen stillen Blick zu. Tessa übernimmt das anschließende Wortgefecht.',
     effect: { startDuel: 'normal' },
   },
   {
@@ -673,9 +676,9 @@ export const BELL_DUEL_EASY: BellDuelPair[] = [
     difficulty: 'easy',
   },
   {
-    provocation: 'Ich hab MORPHEUS den Stock geklaut.',
+    provocation: 'Ich habe sogar den Brunnen zum Schweigen gebracht.',
     correctCounter:
-      'Drei Katzen haben dich also bemerkt. Glückwunsch zur Existenz.',
+      'Das war der Hausmeister. Er nennt es Winterpause.',
     difficulty: 'easy',
   },
   {
@@ -944,7 +947,7 @@ export const RANDOM_EVENTS: RandomEvent[] = [
         hotspotId: 'anderer-hund',
       },
       narration:
-        'Ein fremder Hund taucht auf und mustert dich. Es liegt etwas in der Luft.',
+        'Karim kommt mit Mila vorbei. Mila mustert euch wie eine unangekündigte Betriebsprüfung.',
     }),
     spriteLabel: 'HUND',
   },
@@ -1031,7 +1034,7 @@ export const DOG_DESCRIPTIONS: Record<'tessa' | 'fufu', DogDescription> = {
   fufu: {
     look: 'Fufu. Akita-Mix. Beige-creme mit dunkler Maske, aufrechten Ohren, eingerolltem Schwanz. Trägt ihren Adel mit minimaler Anstrengung.',
     sniff: 'Sie riecht nach Spitzohren, Reisigfeuer und der präzisen Note einer ungestellten Frage.',
-    bark: 'Fufu bellt einmal. Knapp. Aristokratisch. Endgültig.',
+    bark: 'Fufu antwortet mit einem einzigen Blick. Knapp. Aristokratisch. Endgültig.',
     talk: 'Fufu antwortet mit einem einzelnen Wort: „Wuff." Du verstehst alles und nichts.',
     gaze: 'Fufu schaut Tessa lange an. Sie findet keinen Anlass zur Geste.',
     judge: 'Fufu urteilt: zu groß. Zu freundlich. Zu plüschig. Bestanden.',

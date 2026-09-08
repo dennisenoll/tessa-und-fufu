@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Scene } from './components/Scene';
+import { WorldScene } from './components/WorldScene';
+import { WorldMap, MiniMap } from './components/WorldMap';
+import { BridgeCrossing } from './components/BridgeCrossing';
+import { WORLD_LOCATIONS, getWorldChoices, chooseWorldDialog, getWorldExits, getWorldHotspots, getWorldObjective, getRaccoonQuestion, getWorldWalkboxes, travelTo, completeBridge } from './world/world';
+import { WorldSceneId } from './types';
+import { speech } from './speech';
 import { VerbBar } from './components/VerbBar';
 import { Inventory } from './components/Inventory';
 import { DialogBox } from './components/DialogBox';
@@ -25,12 +31,22 @@ import {
   PASSANT_DIALOG,
   RANDOM_EVENTS,
 } from './gameData';
-import { DogId, GameState, PendingAction, SFX, Verb } from './types';
+import { DogId, GameState, PendingAction, Point, SFX, Verb } from './types';
 import { audio } from './audio';
 import { selectMusicTrack } from './musicSelector';
 import { useWalk } from './hooks/useWalk';
 import { parkplatzLevel } from './levels/parkplatz/level';
 import { getInteractionPoint } from './scene/sceneHelpers';
+
+const worldEntries: Record<WorldSceneId, { tessa: Point; fufu: Point }> = {
+  parkplatz: parkplatzLevel.dogStartPositions,
+  eiche: { tessa: { x: 18, y: 89 }, fufu: { x: 28, y: 94 } },
+  schildkroeten: { tessa: { x: 14, y: 79 }, fufu: { x: 24, y: 85 } },
+  brombeeren: { tessa: { x: 20, y: 92 }, fufu: { x: 42, y: 95 } },
+  kirschgarten: { tessa: { x: 21, y: 91 }, fufu: { x: 31, y: 91 } },
+  bruecke: { tessa: { x: 34, y: 92 }, fufu: { x: 24, y: 94 } },
+  schwaneninsel: { tessa: { x: 34, y: 88 }, fufu: { x: 23, y: 90 } },
+};
 
 function questHint(state: GameState): string {
   if (state.gameEnded) return 'Geschafft. Schwanz hoch.';
@@ -55,11 +71,15 @@ function questHint(state: GameState): string {
       : 'Offene Prüfungen am Tor: ' + remaining.join(' · ');
   }
   if (state.questStage === 3) return 'Röchelieu blockiert das Tor — bell ihn nieder.';
-  if (state.questStage === 4) return 'Das Tor steht offen. Hol den Knochen.';
+  if (state.questStage === 4) return 'Das Tor steht offen. Die Eiche wartet auf uns.';
   return '';
 }
 
 export function App() {
+  const [mapOpen, setMapOpen] = useState(false);
+  const [bridgeOpen, setBridgeOpen] = useState(false);
+  const [showHotspots, setShowHotspots] = useState(false);
+  const [speechEnabled, setSpeechEnabled] = useState(true);
   const [titleOpen, setTitleOpen] = useState(true);
   const titleOpenRef = useRef(titleOpen);
   titleOpenRef.current = titleOpen;
@@ -81,6 +101,12 @@ export function App() {
   stateRef.current = state;
   const actionEpoch = useRef(0);
   const actionBusy = useRef(false);
+  const worldScene = state.world.scene;
+  const worldLocation = WORLD_LOCATIONS[worldScene];
+  const worldChoices = getWorldChoices(state);
+  const worldExits = getWorldExits(state);
+  const worldFloor = getWorldWalkboxes(worldScene);
+  const isGate = worldScene === 'parkplatz';
 
   // bark-Animation: when a dog barks (SFX bark-tessa/bark-fufu), flip the
   // sprite to its bark PNG for ~600ms, then back to whatever the walk hook
@@ -124,19 +150,39 @@ export function App() {
   }, []);
 
   const tessaWalk = useWalk(parkplatzLevel.dogStartPositions.tessa, {
-    walkboxes: parkplatzLevel.walkboxes,
-    blocked: parkplatzLevel.blockedAreas,
+    walkboxes: isGate ? parkplatzLevel.walkboxes : worldFloor,
+    blocked: isGate ? parkplatzLevel.blockedAreas : [],
     speedPercentPerSecond: 28,
   });
   const fufuWalk = useWalk(parkplatzLevel.dogStartPositions.fufu, {
-    walkboxes: parkplatzLevel.walkboxes,
-    blocked: parkplatzLevel.blockedAreas,
-    speedPercentPerSecond: 28,
+    walkboxes: isGate ? parkplatzLevel.walkboxes : worldFloor,
+    blocked: isGate ? parkplatzLevel.blockedAreas : [],
+    speedPercentPerSecond: worldScene === 'brombeeren' && state.world.flags.fufuBerryFocus ? 40 : 17,
   });
   const tessaWalkRef = useRef(tessaWalk);
   const fufuWalkRef = useRef(fufuWalk);
   tessaWalkRef.current = tessaWalk;
   fufuWalkRef.current = fufuWalk;
+
+  useEffect(() => {
+    actionEpoch.current++;
+    actionBusy.current = false;
+    setHoverTarget(null);
+    speech.setScene(worldScene);
+    tessaWalkRef.current.setPosition(worldEntries[worldScene].tessa);
+    fufuWalkRef.current.setPosition(worldEntries[worldScene].fufu);
+    if (worldScene === 'kirschgarten') {
+      void tessaWalkRef.current.walkTo({ x: 58, y: 79 });
+      setTessaBarking(true);
+      const timer = window.setTimeout(() => setTessaBarking(false), 2200);
+      return () => window.clearTimeout(timer);
+    }
+    if (worldScene === 'brombeeren') void fufuWalkRef.current.walkTo({ x: 75, y: 92 });
+  }, [worldScene]);
+
+  useEffect(() => {
+    if (!titleOpen && state.narration && state.audioStarted) speech.playText(state.narration, state.narrationSpeaker ?? 'narrator');
+  }, [state.narration, state.narrationSpeaker, state.audioStarted, titleOpen]);
 
   const startAudioIfNeeded = () => {
     if (titleOpenRef.current) return;
@@ -186,13 +232,14 @@ export function App() {
     ) {
       let target = null as null | { x: number; y: number };
       if (worldTarget.kind === 'hotspot') {
-        target = getInteractionPoint(parkplatzLevel, worldTarget.id);
+        const hotspot = getWorldHotspots(stateRef.current).find(h => h.id === worldTarget.id);
+        target = hotspot ? { x: hotspot.x + hotspot.w / 2, y: Math.max(78, hotspot.y + hotspot.h) } : getInteractionPoint(parkplatzLevel, worldTarget.id);
       } else if (worldTarget.id === 'tessa' || worldTarget.id === 'fufu') {
         const targetDogWalk =
           worldTarget.id === 'tessa' ? tessaWalkRef.current : fufuWalkRef.current;
         target = { x: targetDogWalk.position.x, y: targetDogWalk.position.y };
       }
-      if (target && worldTarget.id !== actingDog) {
+      if (target && worldTarget.id !== actingDog && !(stateRef.current.world.scene === 'kirschgarten' && actingDog === 'tessa' && stateRef.current.world.flags.tessaAtTrunk)) {
         const walker =
           actingDog === 'tessa'
             ? tessaWalkRef.current
@@ -206,6 +253,10 @@ export function App() {
     const currentState = stateRef.current;
     if (currentState.activeDog !== actingDog || currentState.duel || currentState.gameEnded) return;
     const result = resolve(action, currentState);
+    if (worldScene === 'bruecke' && action.primary === 'brueckenanfang' && action.verb !== 'look' && action.verb !== 'sniff') {
+      setBridgeOpen(true);
+      return;
+    }
     let next = applyResult(currentState, result);
     next = { ...next, pending: null, selectedVerb: null, nextRandomEventAt: Math.max(next.nextRandomEventAt, Date.now() + 12000) };
 
@@ -277,7 +328,7 @@ export function App() {
   };
 
   const handleVerbSelect = (v: Verb) => {
-    if (state.duel || state.passantDialogOpen || state.showCredits || state.gameEnded)
+    if (mapOpen || bridgeOpen || state.duel || state.passantDialogOpen || state.showCredits || state.gameEnded)
       return;
     actionEpoch.current++;
     actionBusy.current = false;
@@ -289,7 +340,7 @@ export function App() {
   };
 
   const handleTargetClick = (id: string, kind: 'item' | 'hotspot' | 'dog') => {
-    if (state.duel || state.passantDialogOpen || state.showCredits || state.gameEnded)
+    if (mapOpen || bridgeOpen || state.duel || state.passantDialogOpen || state.showCredits || state.gameEnded)
       return;
     startAudioIfNeeded();
     const verb = state.pending?.verb ?? state.selectedVerb;
@@ -349,7 +400,11 @@ export function App() {
 
   const handleSceneClick = (x: number, y: number) => {
     const s = stateRef.current;
-    if (s.duel || s.passantDialogOpen || s.showCredits || s.gameEnded) return;
+    if (mapOpen || bridgeOpen || s.duel || s.passantDialogOpen || s.showCredits || s.gameEnded) return;
+    if (s.world.scene === 'kirschgarten' && s.activeDog === 'tessa' && s.world.flags.tessaAtTrunk) {
+      setState(st => ({ ...st, narration: 'Tessa bleibt am Stamm und blickt nach oben. Fufu kann sich inzwischen umsehen.', narrationSpeaker: 'narrator', pending: null, selectedVerb: null }));
+      return;
+    }
     actionEpoch.current++;
     actionBusy.current = false;
     setState((st) => ({ ...st, pending: null, selectedVerb: null }));
@@ -363,7 +418,7 @@ export function App() {
     const current = stateRef.current;
     if (!current.duel || current.duel.finished) return;
     const { newDuel, correct } = answerDuel(current, idx);
-    audio.playSFX(correct ? 'hit' : 'fail');
+    audio.playSFX(newDuel.lastOutcome === 'draw' ? 'click' : correct ? 'hit' : 'fail');
     if (
       newDuel.opponent === 'röchelieu' &&
       !newDuel.finished &&
@@ -373,7 +428,7 @@ export function App() {
     }
 
     let next: GameState = { ...current, duel: newDuel };
-    if (!correct) {
+    if (newDuel.lastOutcome === 'lose') {
       next = { ...next, dignityLostTotal: next.dignityLostTotal + 1 };
     }
 
@@ -423,7 +478,7 @@ export function App() {
   useEffect(() => {
     const interval = setInterval(() => {
       const s = stateRef.current;
-      if (titleOpenRef.current || s.gameEnded || s.questStage >= 3 || s.duel || s.passantDialogOpen || s.röchelieuPending || s.röchelieuActive || actionBusy.current || document.hidden) return;
+      if (titleOpenRef.current || s.world.scene !== 'parkplatz' || s.gameEnded || s.questStage >= 3 || s.duel || s.passantDialogOpen || s.röchelieuPending || s.röchelieuActive || actionBusy.current || document.hidden) return;
 
       if (s.currentRandomEvent) {
         const ev = s.currentRandomEvent;
@@ -504,6 +559,8 @@ export function App() {
     [
       state.showCredits,
       state.gameEnded,
+      state.world.scene,
+      state.gateOpen,
       state.questStage,
       state.duel?.opponent,
       state.duel?.finished,
@@ -715,7 +772,7 @@ export function App() {
   ]);
 
   const handleSwitchDog = (d: DogId) => {
-    if (stateRef.current.duel || stateRef.current.passantDialogOpen || stateRef.current.gameEnded) return;
+    if (mapOpen || bridgeOpen || stateRef.current.duel || stateRef.current.passantDialogOpen || stateRef.current.gameEnded) return;
     actionEpoch.current++;
     actionBusy.current = false;
     tessaWalkRef.current.stop();
@@ -743,6 +800,18 @@ export function App() {
     setTitleOpen(false);
     startAudioIfNeeded();
   };
+  const commitWorld = (next: GameState) => {
+    actionEpoch.current++;
+    actionBusy.current = false;
+    tessaWalkRef.current.stop(); fufuWalkRef.current.stop();
+    speech.stop();
+    stateRef.current = next; setState(next);
+  };
+  const handleTravel = (target: WorldSceneId) => {
+    if (stateRef.current.duel || stateRef.current.passantDialogOpen || stateRef.current.gameEnded) return;
+    commitWorld(travelTo(stateRef.current, target));
+    setMapOpen(false);
+  };
   if (titleOpen) return <TitleScreen onContinue={savedGame ? enterGame : undefined} onStart={() => {
     const fresh = createInitialState();
     stateRef.current = fresh;
@@ -752,7 +821,16 @@ export function App() {
 
   return (
     <div className="game-shell" onClick={startAudioIfNeeded}>
-      {import.meta.env.DEV && (
+      <header className="adventure-header">
+        <div className="place-title"><span>Karlsaue · Kassel</span><strong>{worldLocation.title}</strong></div>
+        <div className="adventure-tools">
+          <span className="world-weather-label">{({ klar: 'Spaziergang im Grünen', daemmerung: 'Die Dämmerung kommt', frost: 'Fufus frostige Idee', abgelassen: 'Ein überraschend trockener Teich' })[state.world.weather]}</span>
+          <button onClick={() => { actionEpoch.current++; actionBusy.current = false; tessaWalkRef.current.stop(); fufuWalkRef.current.stop(); setMapOpen(true); }} disabled={!!state.duel || state.passantDialogOpen || state.gameEnded} className="map-tool"><MiniMap state={state} /><span>Karte & Notizen</span></button>
+          <button onClick={() => setShowHotspots(!showHotspots)} aria-pressed={showHotspots}>Spuren {showHotspots ? 'aus' : 'zeigen'}</button>
+          {speech.getStatus().availableLines > 0 && <button onClick={() => { speech.setEnabled(!speechEnabled); setSpeechEnabled(!speechEnabled); }}>Stimmen {speechEnabled ? 'an' : 'aus'}</button>}
+        </div>
+      </header>
+      {import.meta.env.DEV && new URLSearchParams(location.search).has('debug') && (
         <button
           onClick={(e) => {
             e.stopPropagation();
@@ -775,7 +853,7 @@ export function App() {
         </button>
       )}
       <div className="scene-wrap">
-        <Scene
+        {isGate ? <Scene
           state={state}
           glitter={glitter}
           onHotspotClick={handleHotspotClick}
@@ -788,11 +866,16 @@ export function App() {
           fufuBarking={fufuBarking}
           onSceneClick={handleSceneClick}
           onEditModeChange={setEditMode}
-        />
+          showHotspots={showHotspots}
+        /> : <WorldScene state={state} tessaWalk={tessaWalk} fufuWalk={fufuWalk} tessaBarking={tessaBarking} showHotspots={showHotspots} onPick={handleHotspotClick} onHover={id => setHoverTarget(id ? { id, kind: 'hotspot' } : null)} onWalk={handleSceneClick} />}
       </div>
       {state.narration && <div className="mobile-narration" role="status" aria-live="polite">
         {state.narrationSpeaker === 'tessa' ? 'Tessa: ' : state.narrationSpeaker === 'fufu' ? 'Fufu: ' : ''}{state.narration}
       </div>}
+      <nav className="world-paths" aria-label="Wege durch die Karlsaue">
+        {worldExits.map(exit => <button key={exit.id} disabled={!!state.duel || state.passantDialogOpen || state.gameEnded} className={exit.locked ? 'locked-path' : ''} title={exit.reason ?? exit.label} onClick={() => handleTravel(exit.target)}>{exit.locked ? '◇' : '→'} {exit.label}</button>)}
+        {worldScene === 'bruecke' && !state.world.flags.bridgeCompleted && <button className="cross-bridge-button" onClick={() => setBridgeOpen(true)}>Über die Brücke springen →</button>}
+      </nav>
       <div className="action-line-wrap">
         <div className="action-line">{actionLine}</div>
         <span className="save-indicator" title={saved ? 'Fortschritt bleibt beim Schließen erhalten' : 'Lokales Speichern ist nicht verfügbar'}>{saved ? '● Gespeichert' : '○ Ohne Speicher'}</span>
@@ -818,9 +901,16 @@ export function App() {
           onSwitch={handleSwitchDog}
           onToggleMusic={handleToggleMusic}
           onToggleFullscreen={handleToggleFullscreen}
-          questHint={questHint(state)}
+          questHint={isGate && state.questStage < 4 ? questHint(state) : getWorldObjective(state)}
         />
       </div>
+      {worldChoices.length > 0 && !mapOpen && !bridgeOpen && <section className="world-conversation" aria-label="Gespräch" role="dialog" aria-modal="false">
+        <p className="conversation-caption">{state.world.dialog === 'waschbaer-quiz' ? getRaccoonQuestion(state)?.question ?? 'Ein Gedanke bleibt' : state.world.dialog === 'basti' ? 'Basti: „Wo ich dich gerade treffe …“' : 'Ein paar wohlgewählte Worte'}</p>
+        {state.narration !== (state.world.dialog === 'waschbaer-quiz' ? getRaccoonQuestion(state)?.question : null) && <p className="conversation-line">{state.narration}</p>}
+        <div>{worldChoices.map(choice => <button key={choice.id} onClick={() => commitWorld(chooseWorldDialog(stateRef.current, choice.id))}>{choice.label}</button>)}</div>
+      </section>}
+      {mapOpen && <WorldMap state={state} onClose={() => setMapOpen(false)} onTravel={handleTravel} />}
+      {bridgeOpen && <BridgeCrossing weather={state.world.weather} onLeave={() => setBridgeOpen(false)} onComplete={() => { setBridgeOpen(false); commitWorld(completeBridge(stateRef.current)); }} />}
       {state.duel && (
         <BellDuel
           duel={state.duel}
@@ -838,7 +928,7 @@ export function App() {
       />
       <Toast toast={state.toast} />
       {state.showCredits && (
-        <EndCredits state={state} onClose={() => window.location.reload()} />
+        <EndCredits state={state} onClose={() => commitWorld({ ...createInitialState(), musicOn: stateRef.current.musicOn, audioStarted: stateRef.current.audioStarted })} />
       )}
     </div>
   );

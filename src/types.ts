@@ -64,6 +64,10 @@ export interface ComboDef {
 export interface BellDuelPair {
   provocation: string;
   correctCounter: string;
+  neutralCounter?: string;
+  weakCounter?: string;
+  absurdCounter?: string;
+  direction?: string;
   difficulty: 'easy' | 'rhyme' | 'boss';
 }
 
@@ -76,8 +80,13 @@ export interface BellDuelState {
   opponentDignity: number;
   options: string[];
   correctIndex: number;
+  drawIndex: number;
+  roundsWon: number;
+  roundsLost: number;
+  roundsPlayed: number;
+  lastOutcome: 'win' | 'draw' | 'lose' | null;
   perfect: boolean;
-  finished: 'win' | 'lose' | null;
+  finished: 'win' | 'draw' | 'lose' | null;
   closingLine?: string;
 }
 
@@ -153,6 +162,7 @@ export interface RandomEventState {
 }
 
 export interface GameState {
+  world: WorldState;
   activeDog: DogId;
   inventory: string[];
   selectedVerb: Verb | null;
@@ -213,6 +223,18 @@ export interface GameState {
   startTime: number;
 
   showCredits: boolean;
+}
+
+export type WorldSceneId = 'parkplatz' | 'eiche' | 'schildkroeten' | 'brombeeren' | 'kirschgarten' | 'bruecke' | 'schwaneninsel';
+export type WorldWeather = 'klar' | 'daemmerung' | 'frost' | 'abgelassen';
+export type WorldDialogId = 'cache' | 'basti' | 'schildkroeten' | 'mensch' | 'waschbaer-quiz' | 'tempel' | null;
+export interface WorldState {
+  scene: WorldSceneId;
+  visited: WorldSceneId[];
+  flags: Record<string, boolean>;
+  journal: string[];
+  weather: WorldWeather;
+  dialog: WorldDialogId;
 }
 
 // =====================================================================

@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "provider": "Higgsfield",
+  "requestedModel": "nano_banana_pro",
+  "reportedModel": "nano_banana_2",
+  "purpose": "Follow-up production: genuine four-phase walks, attached-leash correction, coherent title, helper NPC",
+  "creditsEstimatedPerGeneration": 2,
+  "requests": [
+    {
+      "index": 31,
+      "params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "aspect_ratio": "1:1",
+        "medias": [
+          {
+            "role": "image",
+            "value": "1f73b52d-3e8a-4344-a390-2707ca507ec9"
+          }
+        ],
+        "prompt": "SURGICAL GAME SPRITE CORRECTION of the attached senior lady and dachshund. Preserve the exact existing artwork, identities, clothing, poses and warm late-1990s adventure game drawn style: elderly slender lady with white bun, round glasses, dark grey-green long coat, dark green scarf and brown coat pocket; small smooth russet dachshund in front of her looking up/right. Both full bodies including all paws and shoes visible. ONE leash only: draw one thin warm-brown leather leash with a physically continuous gentle hanging curve from her lowered hand on the viewer's left/front to the dachshund's collar at the back of its neck. REMOVE the erroneous diagonal leash line which runs out of the frame on the right. Nothing may exit the canvas. Keep complete pair alone centered with padding on perfectly flat pure magenta #FF00FF background. No landscape, no shadow on background, no text, no border. Faithfully maintain all other details; clean discrete pixel-style outlines, not photorealistic."
+      }
+    },
+    {
+      "index": 32,
+      "params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "aspect_ratio": "21:9",
+        "medias": [
+          {
+            "role": "image",
+            "value": "6bf5fd19-f1e6-4cae-85ff-09a7897599de"
+          }
+        ],
+        "prompt": "A production animation spritesheet: EXACTLY FOUR equal-width columns in ONE horizontal row, no labels or grid lines. SAME Tessa dog from reference in EVERY cell: heavy large Leonberger female, red-gold long thick shaggy coat, dark black muzzle and nose, medium floppy ears, long shaggy tail hanging then gently curling, sturdy natural big-dog proportions. Full strict side view facing RIGHT. Coherent late-90s SCUMM pixel art, visible crisp pixel clusters, dark hand-drawn outlines, 12-color warm shaded coat palette, no photograph. WALK CYCLE with FOUR ACTUALLY DISTINCT sequential leg positions: frame1 CONTACT right-front paw stretched forward and right-rear stretched back, frame2 PASSING right-front planted under shoulder while left-rear swings forward, frame3 OPPOSITE CONTACT left-front stretched forward and left-rear stretched back, frame4 OPPOSITE PASSING left-front under shoulder while right-rear swings forward. All four feet correctly attached, show far legs darker and slightly staggered so phases visibly differ. Torso/head same size and shape in all4, relaxed mouth closed, NO turning. Same baseline in all cells, same camera and lighting, tiny natural body bob only. Every dog entirely inside its quarter, centers exactly12.5%,37.5%,62.5%,87.5% of width, fit every tail and nose with margins. Leave unused top and bottom empty, don't stretch dog vertically. Flat pure #FF00FF magenta everywhere outside characters, no shadows, no scene, no text, no extra dogs, no inset reference photograph. All four images equally finished."
+      }
+    },
+    {
+      "index": 33,
+      "params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "aspect_ratio": "21:9",
+        "medias": [
+          {
+            "role": "image",
+            "value": "c67ec42d-15b5-4e5e-85ad-c2f1b8a29931"
+          }
+        ],
+        "prompt": "A production animation spritesheet: EXACTLY FOUR equal-width columns in ONE horizontal row, no labels or grid lines. SAME Fufu dog from reference in EVERY cell: fluffy white Akita / spitz dog, compact sturdy proportions, white coat with soft silver-grey shaded belly, pale blue eyes, black nose, upright pointed ears with pale pink inside, richly fluffy curled tail. Full strict side view facing RIGHT. Coherent late-90s SCUMM pixel art, visible crisp pixel clusters, dark hand-drawn outlines, 12-color shaded white palette, no photograph. WALK CYCLE with FOUR ACTUALLY DISTINCT sequential leg positions: frame1 CONTACT right-front paw stretched forward and right-rear stretched back, frame2 PASSING right-front planted under shoulder while left-rear swings forward, frame3 OPPOSITE CONTACT left-front stretched forward and left-rear stretched back, frame4 OPPOSITE PASSING left-front under shoulder while right-rear swings forward. All four feet correctly attached, show far legs darker and slightly staggered so phases visibly differ. Torso/head same size and shape in all4, relaxed confident head carried level, mouth closed, NO turning. Same baseline in all cells, same camera and lighting, tiny natural body bob only. Every dog entirely inside its quarter, centers exactly12.5%,37.5%,62.5%,87.5% of width, fit every tail and nose with margins. Leave unused top and bottom empty, don't stretch dog vertically. Flat pure #FF00FF magenta everywhere outside characters, no shadows, no scene, no text, no extra dogs, no inset reference photograph. All four images equally finished."
+      }
+    },
+    {
+      "index": 34,
+      "params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "aspect_ratio": "16:9",
+        "medias": [
+          {
+            "role": "image",
+            "value": "6bf5fd19-f1e6-4cae-85ff-09a7897599de"
+          },
+          {
+            "role": "image",
+            "value": "c67ec42d-15b5-4e5e-85ad-c2f1b8a29931"
+          },
+          {
+            "role": "image",
+            "value": "bf7d474c-66cc-4dbc-88de-14406a9c0e7c"
+          }
+        ],
+        "prompt": "Create a gorgeous wide16:9 late-1990s high-end SCUMM point-and-click adventure TITLE BACKGROUND WITHOUT ANY TEXT. Authentic richly detailed pixel art with discrete textured color clusters, drawn contour, warm-gold sunset against cool teal shadows, painterly scenic composition but clearly pixel game art not photorealism. On the RIGHT THIRD ONLY stand the two faithful dog heroes at large foreground scale seen side/three-quarter looking confidently toward a path receding into the distance: Tessa the massive red-gold shaggy Leonberger with black muzzle and floppy ears, and Fufu a smaller fluffy WHITE Akita/spitz with pointed ears, curly tail and clearly PALE BLUE eyes. Fufu's blue near eye must be visible; head turned toward the distant right-middle path, alert and confident, not gazing at viewer. Both all-four-paws present and grounded on a park path, natural correct proportions. Left55% is uncluttered dark softly lit tree/sky/grass space for later title copy. Faithful Karlsaue atmosphere: deep green lake, distant small white round temple with copper-green dome partly hidden behind island trees, grand mature oaks and a distant tree-ring grove, winding gravel paths, golden haze, fine leaves. No houses, no mountains, no fantasy castle, no raccoons, no humans. Separate clear foreground heroes/midgroundpath/backgroundlake. NO text, letters, captions, logos, frames or UI. Repaint all references consistently into pixel art. The attached images specify dog identity and temple geometry, not collage placement. Beautiful inviting adventure opening."
+      }
+    },
+    {
+      "index": 35,
+      "params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "aspect_ratio": "1:1",
+        "medias": [
+          {
+            "role": "image",
+            "value": "e581d250-1658-4526-8c9a-fd9b32cea5a6"
+          }
+        ],
+        "prompt": "Precise edit to this exact senior lady and dachshund sprite. REMOVE ONLY the EXTRA orange diagonal strap that starts underneath the brown handbag on the LEFT side of her coat, runs down-right across the coat and then along the dog's back to its collar. Paint the missing coat fabric and dog fur seamlessly. There must be only ONE remaining leash: the existing short dark brown U-shaped leash from her extended hand (above the dog's ears) down to the dog's neck collar. Keep that hand-to-collar leash fully continuous. Do not replace it with a second line. Preserve granny, face, glasses, hair bun, clothes, handbag, hands, shoes, and the entire small dachshund exactly in the same pose, size, placement, color, and late90s adventure-cartoon style. Preserve solid pure #FF00FF magenta background. No new objects, no photo overlay, no text. Visual final check: left coat below handbag is uninterrupted grey cloth; only a single short brown U-loop is visible on the RIGHT between hand and collar."
+      }
+    },
+    {
+      "index": 36,
+      "params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "aspect_ratio": "2:3",
+        "medias": [
+          {
+            "role": "image",
+            "value": "c0b03b8b-938b-4002-96e5-812c238b16af"
+          },
+          {
+            "role": "image",
+            "value": "6bf5fd19-f1e6-4cae-85ff-09a7897599de"
+          }
+        ],
+        "prompt": "Draw ONE full-body human game NPC, not an animal, isolated on perfectly uniform pure #FF00FF magenta background. This is Dennis, the helpful human, shown from REAR THREE-QUARTER facing RIGHT, reaching his right normal human arm forward-up toward an imaginary blackberry bush beyond the right edge, pinching fingers as if picking a berry. Repaint the man from the FIRST reference into the same crisp late-90s SCUMM pixel-art style as the second reference (second reference is STYLE ONLY, do not draw that dog). Preserve observable identity only: medium brown/reddish hair gathered in a small top bun; dark nearly-black olive hoodie with folded hood, white large THE WALKING DAD print on back and white dog silhouette beneath. Slightly loose charcoal sports trousers, understated dark shoes. Human anatomy with two legs and two normal arms; right hand is raised naturally, left hand near waist holding a few tiny berries; relaxed helpful stance. His face is turned away and NOT visible, no invented face. Full figure from hair to complete soles, roughly three-quarters rear view, torso print legible, fitting with generous edge margins. Finely shaded pixel clusters, restrained palette, dark outline, grounded proportions. Do not copy any indoor photo background. No photo remnants, no inset, no dog, no chimpanzee or ape, no bushes or landscape, no ground shadow. Character only."
+      }
+    },
+    {
+      "index": 37,
+      "params": {
+        "model": "nano_banana_pro",
+        "resolution": "2k",
+        "aspect_ratio": "2:3",
+        "medias": [
+          {
+            "role": "image",
+            "value": "1410f3f3-b5c5-491e-bb5d-6af77f076e40"
+          }
+        ],
+        "prompt": "Very small precise revision of this EXACT pixelart human sprite: turn only his HEAD about25degrees farther away from the viewer so that only the BACK of his head, small brown hair bun, nape and at most a tiny ear rim are visible. NO facial profile: remove the visible eye, nose and cheek shape by this natural head rotation away. He still reaches toward the right with his right human hand. Preserve every other pixelart feature: single full-body person, pose, two arms/two legs, clothing, loose trousers, shoes, dark olive hoodie, white THE WALKING DAD back print, berries, warm crisp pixelart shading. Pure solid #FF00FF magenta background, no shadows or scenery. Entire body unchanged size/position. No inserted photo, no other subject, no text besides existing hoodie design. Face identity must not be invented or visible; fully rear view head."
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "index": 31,
+      "job_id": "e581d250-1658-4526-8c9a-fd9b32cea5a6",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_054130_e581d250-1658-4526-8c9a-fd9b32cea5a6.png"
+    },
+    {
+      "index": 32,
+      "job_id": "e95ad378-aae4-4d5a-97c9-0a404a596b5c",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_054130_e95ad378-aae4-4d5a-97c9-0a404a596b5c.png"
+    },
+    {
+      "index": 33,
+      "job_id": "fa9b2e21-601a-49dc-b14d-a30264700440",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_054129_fa9b2e21-601a-49dc-b14d-a30264700440.png"
+    },
+    {
+      "index": 34,
+      "job_id": "43adbf86-c845-4f74-a16c-072d0443953b",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_054130_43adbf86-c845-4f74-a16c-072d0443953b.png"
+    },
+    {
+      "index": 35,
+      "job_id": "ddd2c1d2-a097-4bd8-87c9-defe2c26f298",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_054258_ddd2c1d2-a097-4bd8-87c9-defe2c26f298.png"
+    },
+    {
+      "index": 36,
+      "job_id": "1410f3f3-b5c5-491e-bb5d-6af77f076e40",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_054416_1410f3f3-b5c5-491e-bb5d-6af77f076e40.png"
+    },
+    {
+      "index": 37,
+      "job_id": "b7213d90-2d6d-4d10-8c63-268d3c2f0b73",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_054650_b7213d90-2d6d-4d10-8c63-268d3c2f0b73.png"
+    }
+  ],
+  "accepted": [
+    {
+      "file": "tessa-walk.png",
+      "job_id": "e95ad378-aae4-4d5a-97c9-0a404a596b5c",
+      "columns": 4,
+      "rows": 1,
+      "cellWidth": 320,
+      "cellHeight": 320,
+      "baseline": 310,
+      "frameMs": 150,
+      "direction": "right",
+      "sourceRows": 2,
+      "sourceCellsZeroBased": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "note": "Generator returned two rows of4; curator selected four distinct phases. Four final cells are separately drawn, not translated idle."
+    },
+    {
+      "file": "fufu-walk.png",
+      "job_id": "fa9b2e21-601a-49dc-b14d-a30264700440",
+      "columns": 4,
+      "rows": 1,
+      "cellWidth": 320,
+      "cellHeight": 320,
+      "baseline": 310,
+      "frameMs": 150,
+      "direction": "right"
+    },
+    {
+      "file": "npc-seniorin.png",
+      "job_id": "ddd2c1d2-a097-4bd8-87c9-defe2c26f298",
+      "width": 460,
+      "height": 640,
+      "note": "Single continuous hand-to-collar leash. First correction31 rejected for two leashes. Original pair composition redrawn by image model; it is not a pixel-identical local edit."
+    },
+    {
+      "file": "title.webp",
+      "job_id": "43adbf86-c845-4f74-a16c-072d0443953b",
+      "width": 1600,
+      "height": 900,
+      "note": "Blue-eyed Fufu and Tessa right; left scene left open for title. Artistic Karlsaue composition, not an exact viewpoint."
+    },
+    {
+      "file": "npc-helfender-mensch.png",
+      "job_id": "b7213d90-2d6d-4d10-8c63-268d3c2f0b73",
+      "width": 322,
+      "height": 640,
+      "note": "Rear three-quarter head away. Photo-referenced dark olive hoodie and bun; raised picking hand and full lower body are artistic completion. First attempt36 rejected because visible facial profile was invented."
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "F:/CLAUDE CODE F/FUN/DOG PEE POINT CLICK/src/assets/npc-seniorin.png",
+      "media_id": "1f73b52d-3e8a-4344-a390-2707ca507ec9"
+    },
+    {
+      "path": "F:/CLAUDE CODE F/FUN/DOG PEE POINT CLICK/new_asset_photo_grundlagen/iCloud Photos/Dennis_der_Hundetrainer.JPEG",
+      "media_id": "c0b03b8b-938b-4002-96e5-812c238b16af",
+      "note": "Rear photo: dark olive hoodie, hairbun, white THE WALKING DAD graphic. Lower legs/shoes are artistic completion."
+    }
+  ],
+  "processing": "Higgsfield sandbox: chroma key, edge cleanup, identical per-sheet scale, fixed nose x306 and baseline y310, alpha PNG. Title WebP1600x900. Original GIF cycle previews under originals, excluded from runtime.",
+  "generationCount": 7,
+  "estimatedCreditsSpent": 14
+}

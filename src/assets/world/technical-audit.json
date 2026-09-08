@@ -1,0 +1,217 @@
+[
+  {
+    "name": "brombeeren.webp",
+    "width": 1600,
+    "height": 900,
+    "mode": "RGB",
+    "bytes": 299418,
+    "alphaRange": null
+  },
+  {
+    "name": "npc-mila.png",
+    "width": 588,
+    "height": 640,
+    "mode": "RGBA",
+    "bytes": 245976,
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "bruecke.webp",
+    "width": 1600,
+    "height": 900,
+    "mode": "RGB",
+    "bytes": 142162,
+    "alphaRange": null
+  },
+  {
+    "name": "schildkroeten.webp",
+    "width": 1600,
+    "height": 900,
+    "mode": "RGB",
+    "bytes": 276562,
+    "alphaRange": null
+  },
+  {
+    "name": "schwaneninsel.webp",
+    "width": 1600,
+    "height": 900,
+    "mode": "RGB",
+    "bytes": 324544,
+    "alphaRange": null
+  },
+  {
+    "name": "npc-basti.png",
+    "width": 523,
+    "height": 640,
+    "mode": "RGBA",
+    "bytes": 246539,
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "npc-sunny.png",
+    "width": 640,
+    "height": 502,
+    "mode": "RGBA",
+    "bytes": 145158,
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "npc-morpheus.png",
+    "width": 601,
+    "height": 640,
+    "mode": "RGBA",
+    "bytes": 287282,
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "fufu-idle.png",
+    "width": 607,
+    "height": 640,
+    "mode": "RGBA",
+    "bytes": 242075,
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "npc-waschbaer.png",
+    "width": 640,
+    "height": 530,
+    "mode": "RGBA",
+    "bytes": 287545,
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "npc-schildkroeten.png",
+    "width": 640,
+    "height": 396,
+    "mode": "RGBA",
+    "bytes": 251427,
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "portrait-fufu.png",
+    "width": 519,
+    "height": 640,
+    "mode": "RGBA",
+    "bytes": 255060,
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "portrait-tessa.png",
+    "width": 571,
+    "height": 640,
+    "mode": "RGBA",
+    "bytes": 411770,
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "bruecke-frost.webp",
+    "width": 1600,
+    "height": 900,
+    "mode": "RGB",
+    "bytes": 167156,
+    "alphaRange": null
+  },
+  {
+    "name": "eiche.webp",
+    "width": 1600,
+    "height": 900,
+    "mode": "RGB",
+    "bytes": 252370,
+    "alphaRange": null
+  },
+  {
+    "name": "ending.webp",
+    "width": 1600,
+    "height": 900,
+    "mode": "RGB",
+    "bytes": 258034,
+    "alphaRange": null
+  },
+  {
+    "name": "kirschgarten.webp",
+    "width": 1600,
+    "height": 900,
+    "mode": "RGB",
+    "bytes": 325512,
+    "alphaRange": null
+  },
+  {
+    "name": "bruecke-trocken.webp",
+    "width": 1600,
+    "height": 900,
+    "mode": "RGB",
+    "bytes": 165798,
+    "alphaRange": null
+  },
+  {
+    "name": "npc-karim.png",
+    "width": 223,
+    "height": 640,
+    "mode": "RGBA",
+    "bytes": 118122,
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "tessa-bark-up.png",
+    "width": 624,
+    "height": 640,
+    "mode": "RGBA",
+    "bytes": 242346,
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "npc-frieda.png",
+    "width": 640,
+    "height": 635,
+    "mode": "RGBA",
+    "bytes": 247076,
+    "alphaRange": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "tessa-idle.png",
+    "width": 640,
+    "height": 550,
+    "mode": "RGBA",
+    "bytes": 281767,
+    "alphaRange": [
+      0,
+      255
+    ]
+  }
+]

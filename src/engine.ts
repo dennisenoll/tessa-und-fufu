@@ -12,9 +12,6 @@ import {
 } from './types';
 import {
   ACHIEVEMENT_LABELS,
-  BELL_DUEL_BOSS,
-  BELL_DUEL_EASY,
-  BELL_DUEL_RHYME,
   COMBOS,
   DOG_DESCRIPTIONS,
   DOG_SELF_REFUSAL,
@@ -29,16 +26,19 @@ import {
   UNFITTING_DEFAULTS,
   VERB_FAILS,
 } from './gameData';
+import { createWorldState, findWorldHotspot, resolveWorldAction, travelTo } from './world/world';
+import { DACKEL_DUEL, GATE_DUEL, MILA_DUEL } from './world/duels';
 
 export function createInitialState(): GameState {
   return {
+    world: createWorldState(),
     activeDog: 'tessa',
     inventory: [...STARTING_INVENTORY],
     selectedVerb: null,
     pending: null,
     actionLine: 'Geh hin und schnüffel.',
     narration:
-      'Hinter dem Tor: der legendäre Knochen von Kassel. Davor: eine Wiese ohne Flausch. Tessa hält das für einen Missstand. Fufu hält Tessa für die zuständige Behörde.',
+      'Irgendwo in der Aue wartet ein legendärer Knochen. Davor: eine Wiese ohne Flausch. Tessa hält das für einen Missstand. Fufu denkt, Tessa sei die zuständige Behörde.',
     narrationSpeaker: 'narrator',
     questStage: 0,
     passantTalkedRight: false,
@@ -84,7 +84,7 @@ export function createInitialState(): GameState {
 export function findHotspot(id: string | undefined): Hotspot | undefined {
   if (!id) return undefined;
   return (
-    HOTSPOTS.find((h) => h.id === id) ?? DYNAMIC_HOTSPOTS[id]
+    HOTSPOTS.find((h) => h.id === id) ?? DYNAMIC_HOTSPOTS[id] ?? findWorldHotspot(id)
   );
 }
 
@@ -129,27 +129,18 @@ export function buildDuel(
   let opponentName: string;
 
   if (opponent === 'röchelieu') {
-    pairs = [...BELL_DUEL_BOSS];
+    pairs = [...GATE_DUEL];
     opponentName = 'Röchelieu, der heisere Mops';
   } else if (opponent === 'dackel') {
-    pairs = shuffle([...BELL_DUEL_EASY, ...BELL_DUEL_RHYME]).slice(0, 3);
+    pairs = [...DACKEL_DUEL];
     opponentName = 'Dackel';
   } else {
-    pairs = shuffle(BELL_DUEL_EASY).slice(0, 3);
-    opponentName = 'Fremder Hund';
+    pairs = [...MILA_DUEL];
+    opponentName = 'Mila, Karims Schäferhündin';
   }
 
   const first = pairs[0];
-  const decoyPool = [
-    ...BELL_DUEL_EASY,
-    ...BELL_DUEL_RHYME,
-    ...BELL_DUEL_BOSS,
-  ]
-    .filter((p) => p.correctCounter !== first.correctCounter)
-    .map((p) => p.correctCounter);
-
-  const decoys = shuffle(decoyPool).slice(0, 2);
-  const options = shuffle([first.correctCounter, ...decoys]);
+  const options = duelOptions(first);
   const correctIndex = options.indexOf(first.correctCounter);
 
   return {
@@ -157,13 +148,22 @@ export function buildDuel(
     opponentName,
     pairs,
     currentIndex: 0,
-    playerDignity: opponent === 'röchelieu' ? 6 : 3,
-    opponentDignity: opponent === 'röchelieu' ? 6 : 3,
+    playerDignity: 2,
+    opponentDignity: 2,
     options,
     correctIndex,
+    drawIndex: options.indexOf(first.neutralCounter!),
+    roundsWon: 0,
+    roundsLost: 0,
+    roundsPlayed: 0,
+    lastOutcome: null,
     perfect: true,
     finished: null,
   };
+}
+
+function duelOptions(pair: BellDuelPair): string[] {
+  return shuffle([pair.correctCounter, pair.neutralCounter ?? 'Wir belassen es höflich bei dieser Feststellung.', pair.weakCounter ?? 'Ich nehme alles zurück.', pair.absurdCounter ?? 'Ich bin ein diplomatischer Blumenkohl.']);
 }
 
 export function answerDuel(
@@ -176,13 +176,19 @@ export function answerDuel(
   }
   const duel = { ...state.duel };
   const correct = optionIndex === duel.correctIndex;
+  const draw = optionIndex === duel.drawIndex;
+  duel.roundsPlayed += 1;
+  duel.lastOutcome = correct ? 'win' : draw ? 'draw' : 'lose';
 
   if (correct) {
     duel.opponentDignity -= 1;
-  } else {
+    duel.roundsWon += 1;
+  } else if (!draw) {
     duel.playerDignity -= 1;
+    duel.roundsLost += 1;
     duel.perfect = false;
   }
+  if (draw) duel.perfect = false;
 
   if (duel.opponentDignity <= 0) {
     duel.finished = 'win';
@@ -198,22 +204,17 @@ export function answerDuel(
     return { newDuel: duel, correct };
   }
 
-  duel.currentIndex += 1;
-  if (duel.currentIndex >= duel.pairs.length) {
-    duel.currentIndex = duel.currentIndex % duel.pairs.length;
+  if (duel.roundsPlayed >= 3) {
+    duel.finished = 'draw';
+    duel.closingLine = 'Drei Runden. Niemand hat zwei gewonnen. Die Würde bleibt vorerst unentschieden — ein neues Wortgefecht ist jederzeit möglich.';
+    return { newDuel: duel, correct };
   }
 
+  duel.currentIndex += 1;
   const next = duel.pairs[duel.currentIndex];
-  const decoyPool = [
-    ...BELL_DUEL_EASY,
-    ...BELL_DUEL_RHYME,
-    ...BELL_DUEL_BOSS,
-  ]
-    .filter((p) => p.correctCounter !== next.correctCounter)
-    .map((p) => p.correctCounter);
-  const decoys = shuffle(decoyPool).slice(0, 2);
-  duel.options = shuffle([next.correctCounter, ...decoys]);
+  duel.options = duelOptions(next);
   duel.correctIndex = duel.options.indexOf(next.correctCounter);
+  duel.drawIndex = duel.options.indexOf(next.neutralCounter!);
 
   return { newDuel: duel, correct };
 }
@@ -238,14 +239,14 @@ export function settleDuel(state: GameState): GameState {
     if (duel.opponent === 'röchelieu') {
       for (const id of ['röchelieu-überröchelt', 'tor-zur-welt']) if (!achievements.includes(id)) achievements.push(id);
       next = { ...next, röchelieuDefeated: true, röchelieuActive: false, röchelieuPending: false,
-        gateOpen: true, knochenVisible: true, questStage: 4, currentRandomEvent: null,
+        gateOpen: true, knochenVisible: false, questStage: 4, currentRandomEvent: null,
         inventory: [...new Set([...next.inventory, 'mopsorden'])],
-        narration: '„Khrrr… Ihr dürft passieren.“ Das Tor schwingt auf. Dahinter glitzert der Knochen. Fufu: „Für einen Türsteher ziemlich gesprächig.“',
+        narration: '„Khrrr… Ihr dürft passieren.“ Das Tor schwingt auf. Der Weg führt zur monumentalen Eiche. Fufu denkt: „Für einen Türsteher ziemlich gesprächig.“',
         narrationSpeaker: 'narrator',
         toast: { id: Date.now(), text: ACHIEVEMENT_LABELS['röchelieu-überröchelt'] } };
     } else {
-      next = { ...next, normalDuelWon: true, currentRandomEvent: null,
-        narration: 'Der fremde Hund sucht das Weite. Tessa: „War das zu hart?“ Fufu: „Nur für sein Selbstbild.“', narrationSpeaker: 'narrator',
+      next = { ...next, normalDuelWon: duel.opponent === 'normal' ? true : next.normalDuelWon, currentRandomEvent: null,
+        narration: duel.opponent === 'normal' ? 'Mila tritt beiseite. Karim: „Das war jetzt aber sehr formal.“ Fufu denkt: „Immerhin gab es kein Formular.“' : 'Der Dackel zieht sich einen würdevollen Zentimeter zurück. Seine Halterin nennt das bereits einen Spaziergang.', narrationSpeaker: 'narrator',
         toast: duel.perfect ? { id: Date.now(), text: ACHIEVEMENT_LABELS['würde-verteidigt'] } : next.toast };
     }
     next = { ...next, achievementsUnlocked: achievements };
@@ -310,6 +311,7 @@ function resolveDog(
   }
 
   if (verb === 'gaze') {
+    if (state.activeDog === 'fufu') return { narration: 'Fufu schaut Tessa lange an. Ihr Gedanke: „Du weißt schon, dass wir auch ohne akustischen Begleitschutz sehr beeindruckend sind.“', sfx: 'click' };
     if (state.activeDog !== 'tessa') return tessaOnly();
     if (target !== 'fufu') return { narration: desc.gaze ?? '', sfx: 'click' };
     const result: ActionResult = {
@@ -372,6 +374,16 @@ export function resolve(
   state: GameState,
 ): ActionResult {
   const { verb, primary, primaryKind, secondary, secondaryKind } = action;
+  if (verb === 'bark' && state.activeDog === 'fufu') {
+    return { narration: 'Fufu bleibt still. Ihr Blick sagt: „Für die akustische Abteilung ist Tessa zuständig.“', sfx: 'click' };
+  }
+  const worldResult = resolveWorldAction(action, state);
+  if (worldResult) return worldResult;
+  if (state.world.scene !== 'parkplatz' && (primaryKind === 'hotspot' || secondaryKind === 'hotspot')) return { narration: 'Dieser Ort liegt in einer anderen Szene. Benutze die Karte oder einen Wegweiser.' };
+  if (primary === 'tor' && state.gateOpen && (verb === 'use' || verb === 'take')) {
+    const next = travelTo(state, 'eiche');
+    return { narration: next.narration ?? '', setFlag: { world: next.world, pending: null, currentRandomEvent: null } };
+  }
   if (primaryKind === 'dog' && (primary === 'tessa' || primary === 'fufu')) {
     return resolveDog(verb, primary, state);
   }
@@ -508,7 +520,7 @@ function dynamicLookText(id: string, state: GameState): ActionResult | null {
     if (state.gateOpen) {
       return {
         narration:
-          'Das Tor steht offen. Der Park beginnt. Dahinter, in der Ferne, glitzert es leise.',
+          'Das Tor steht offen. Benutze den Wegweiser zur monumentalen Eiche: Die Suche nach dem Knochen beginnt jetzt erst richtig.',
         sfx: 'click',
       };
     }
@@ -655,12 +667,12 @@ function resolveBark(
     if (!state.achievementsUnlocked.includes('gegenseitiges-vertrauen')) {
       return {
         narration:
-          'Der fremde Hund mustert euch ruhig. „Wer einander nicht kennt, kann mich nicht prüfen."',
+          'Mila mustert euch ruhig. „Wer einander nicht kennt, kann mich nicht prüfen.“',
         sfx,
       };
     }
     return {
-      narration: 'Der fremde Hund nimmt die Herausforderung an.',
+      narration: 'Mila nimmt Tessas Herausforderung an. Karim tritt einen Schritt zur Seite. Fufu beobachtet schweigend.',
       sfx,
       startDuel: 'normal',
     };
@@ -699,6 +711,7 @@ function resolveTalk(
   }
 
   if (id === 'röchelieu' && !state.duel) {
+    if (state.activeDog === 'fufu') return { narration: 'Fufu mustert Röchelieu still. Ihr Gedanke ist eindeutig: „Tessa. Der Herr wünscht eine akustische Beschwerde.“', sfx: 'click' };
     return {
       narration:
         'Khrrr... Sprecht nicht. Bellt. Das Duell beginnt, ob ihr wollt oder nicht.',
@@ -721,13 +734,7 @@ function resolveTake(
   if (!hot) return { narration: pickRandom(VERB_FAILS.take) };
 
   if (id === 'knochen' && hot.take) {
-    if (!state.gateOpen || !state.knochenVisible) return { narration: 'Erst das Tor. Dann der Ruhm. Dann der Knochen.' };
-    return {
-      narration: hot.take.narration,
-      sfx: 'pickup',
-      addItem: 'knochen',
-      endGame: true,
-    };
+    return { narration: 'Der legendäre Knochen liegt auf der Schwaneninsel. Hinter dem offenen Tor beginnt euer Weg dorthin.' };
   }
 
   if (hot.take) {
@@ -746,7 +753,12 @@ function resolveGaze(
   kind: TargetKind | undefined,
   state: GameState,
 ): ActionResult {
-  if (state.activeDog !== 'tessa') return tessaOnly();
+  if (state.activeDog === 'fufu') return {
+    narration: id === 'anderer-hund'
+      ? 'Fufu mustert Mila schweigend. Mila prüft ihre Aktenlage. Für das anschließende Bell-Duell ist Tessa zuständig.'
+      : `Fufu betrachtet ${findItem(id)?.name ?? findHotspot(id)?.name ?? 'die Welt'} mit stiller Würde. Ihr Blick hat keine Rückfragen.`,
+    sfx: 'click',
+  };
   if (!id) return { narration: 'Tessa blickt majestätisch ins Leere. Das Leere ist sehr beeindruckt.' };
   if (kind === 'item') {
     const it = findItem(id);
@@ -899,6 +911,11 @@ function resolveUse(
     if (eff.toast) result.toast = eff.toast;
     if (eff.glitter) result.glitter = true;
     if (eff.startDuel) result.startDuel = eff.startDuel;
+    if (eff.startDuel && state.activeDog === 'fufu') {
+      result.startDuel = undefined;
+      result.narration = 'Fufu denkt: „Das war meine abschließende Einschätzung. Tessa übernimmt den hörbaren Teil.“';
+      result.sfx = 'click';
+    }
     if (eff.startDialog) result.startDialog = eff.startDialog;
     if (eff.questAdvance) result.questAdvance = eff.questAdvance;
     if (eff.setFlag) result.setFlag = eff.setFlag;

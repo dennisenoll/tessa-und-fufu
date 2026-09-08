@@ -50,6 +50,8 @@ export function useWalk(
   });
 
   const pathRef = useRef<Point[] | null>(null);
+  // Position changes must be visible before React's next render (scene entry).
+  const positionRef = useRef(initialPosition);
   const startTimeRef = useRef<number>(0);
   const resolveRef = useRef<(() => void) | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -63,6 +65,7 @@ export function useWalk(
   };
 
   const finishWalk = (finalPos: Point, finalDir: WalkState['direction']) => {
+    positionRef.current = finalPos;
     pathRef.current = null;
     cleanup();
     setWalk({
@@ -92,6 +95,7 @@ export function useWalk(
       if (acc + segLen >= traveled) {
         const localT = segLen > 0 ? (traveled - acc) / segLen : 1;
         const pos = lerp(path[i], path[i + 1], localT);
+        positionRef.current = pos;
         const dir = walkDirection(path[i], path[i + 1]);
         setWalk({
           position: pos,
@@ -121,8 +125,10 @@ export function useWalk(
         resolveRef.current = null;
       }
 
-      const start = walk.position;
+      const start = positionRef.current;
       if (dist(start, target) < 0.5) {
+        pathRef.current = null;
+        setWalk(w => ({ ...w, animState: 'idle', walking: false }));
         resolve();
         return;
       }
@@ -131,6 +137,8 @@ export function useWalk(
         ? [start, target]
         : findPath(start, target, opts.walkboxes, opts.blocked);
       if (path.length < 2) {
+        pathRef.current = null;
+        setWalk(w => ({ ...w, animState: 'idle', walking: false }));
         resolve();
         return;
       }
@@ -151,6 +159,7 @@ export function useWalk(
     });
 
   const setPosition = (p: Point) => {
+    positionRef.current = p;
     cleanup();
     pathRef.current = null;
     if (resolveRef.current) {

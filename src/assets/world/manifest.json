@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-09-08",
+  "generator": "Higgsfield",
+  "requestedModel": "nano_banana_pro",
+  "reportedModel": "nano_banana_2",
+  "estimatedCreditsPerImage": 2,
+  "referenceRoot": "F:/CLAUDE CODE F/FUN/DOG PEE POINT CLICK/new_asset_photo_grundlagen",
+  "references": {
+    "oak": {
+      "media_id": "ab9ca70b-3316-4ebe-bc12-5bbecf93ea5b"
+    },
+    "turtles": {
+      "media_id": "74f44e61-2911-4a03-9f6f-646e52f8f43e",
+      "status": "uploaded",
+      "type": "image",
+      "filename": "Schildkroeten_detail_mit_blick_auf_Schwaneninsel_ohne_Tempel.JPEG",
+      "content_type": "image/jpeg",
+      "size_bytes": 792308,
+      "source_file_id": "file_0000000060d48210b8a49a6b4365a804"
+    },
+    "kirschgarten": {
+      "media_id": "f541f126-c540-4148-840c-1de54c1cffcf",
+      "status": "uploaded",
+      "type": "image",
+      "filename": "Kirschgarten_Baumkreis_1_von_außen.jpeg",
+      "content_type": "image/jpeg",
+      "size_bytes": 2996843,
+      "source_file_id": "file_00000000c62c81f4aa3f922a9058fb43"
+    },
+    "temple": {
+      "media_id": "18e272ff-f2e6-4802-bf65-7ad17a2650c4",
+      "status": "uploaded",
+      "type": "image",
+      "filename": "Schwaneninsel_mit_Tempel.png",
+      "content_type": "image/png",
+      "size_bytes": 2447412,
+      "source_file_id": "file_00000000b27c81f493c976f6c4d2f547"
+    },
+    "basti": {
+      "media_id": "5bd00183-f40c-47fb-a06f-44fe0f6ded26",
+      "status": "uploaded",
+      "type": "image",
+      "filename": "BASTI_SUNNY(schwarz)_MORPHEUS_GEFAEHRLICH_(rechts).JPEG",
+      "content_type": "image/jpeg",
+      "size_bytes": 143347,
+      "source_file_id": "file_00000000e07481f4842a51ce7acf7683"
+    },
+    "mila": {
+      "media_id": "50485d71-bcb8-4628-a4ef-4ee25247e434",
+      "status": "uploaded",
+      "type": "image",
+      "filename": "MILA.JPEG",
+      "content_type": "image/jpeg",
+      "size_bytes": 4337578,
+      "source_file_id": "file_00000000d7488210a4fec1b96962e50a"
+    },
+    "frieda": {
+      "media_id": "5b460064-8964-424e-9851-236fe20a2582",
+      "status": "uploaded",
+      "type": "image",
+      "filename": "Tessa_und_Frieda.JPEG",
+      "content_type": "image/jpeg",
+      "size_bytes": 9792522,
+      "source_file_id": "file_00000000680081f493cfef7d3586fbc4"
+    },
+    "turtlefamily": {
+      "media_id": "5e3e9584-486e-47ad-94e0-e1e4b2ffdbb2",
+      "status": "uploaded",
+      "type": "image",
+      "filename": "Schildkroeten_familie_traumatisiert_weise.JPEG",
+      "content_type": "image/jpeg",
+      "size_bytes": 767969,
+      "source_file_id": "file_000000006e6c82109c08eb6bb60cd0ac"
+    },
+    "tessa": {
+      "media_id": "cf920a55-379d-4e87-bb93-bab58aa607ee",
+      "status": "uploaded",
+      "type": "image",
+      "filename": "Tessa_character_study.JPEG",
+      "content_type": "image/jpeg",
+      "size_bytes": 1010262,
+      "source_file_id": "file_00000000c6b48210933e914e6455d5ee"
+    },
+    "fufu": {
+      "media_id": "39bbe0b8-7ae6-404c-b039-59f7b3599e6f",
+      "status": "uploaded",
+      "type": "image",
+      "filename": "Fufus_character_study.JPEG",
+      "content_type": "image/jpeg",
+      "size_bytes": 361257,
+      "source_file_id": "file_0000000003e081f4bf5cd50415f29eaa"
+    },
+    "karim": {
+      "media_id": "1b51f805-04db-4921-9d58-ec8a7d50e73b",
+      "status": "uploaded",
+      "type": "image",
+      "filename": "Karim_Schaeferhuendin_MILA_und_Tessa.JPEG",
+      "content_type": "image/jpeg",
+      "size_bytes": 4620164,
+      "source_file_id": "file_000000008890821093121e6dfe16d132"
+    }
+  },
+  "generations": [
+    {
+      "index": 1,
+      "name": "eiche",
+      "refs": [
+        "oak"
+      ],
+      "prompt": "Create a finished 16:9 environment background for a late-1990s SCUMM point-and-click adventure, extremely accomplished 2D hand-painted pixel art, readable large shapes, fine clustered pixels and restrained dithering, warm muted ochre/forest-green/teal palette, subtle humor of an atmospheric German park adventure, crisp outlines and atmospheric distance. Wide dog-eye camera, continuous empty walkable foreground along bottom 30 percent. No characters, no animals, no people, no vehicles, no interface, no lettering, no logos, no inset images, no borders. Faithful real-location shapes from the supplied photo, but recompose as a usable adventure stage, not a photograph. Monumentale Eiche in Karlsaue Kassel. Monumental ancient oak dominates left-center, massive deeply furrowed moss-streaked grey-brown trunk, small dark hollow at ground level, very large thick limb extends diagonally up right from low on trunk. Broad lawn and distant park trees visible to right. Narrow grey gravel footpath sweeps across open foreground. Preserve the actual oak's distinct trunk and branch geometry in the reference, remove dog and person and snow, early autumn late afternoon.",
+      "job_id": "4c27fbbb-1e6a-4d40-aa87-d01c28676dae",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052106_4c27fbbb-1e6a-4d40-aa87-d01c28676dae.png",
+      "accepted": false
+    },
+    {
+      "index": 2,
+      "name": "schildkroeten",
+      "refs": [
+        "turtles"
+      ],
+      "prompt": "Create a finished 16:9 environment background for a late-1990s SCUMM point-and-click adventure, extremely accomplished 2D hand-painted pixel art, readable large shapes, fine clustered pixels and restrained dithering, warm muted ochre/forest-green/teal palette, subtle humor of an atmospheric German park adventure, crisp outlines and atmospheric distance. Wide dog-eye camera, continuous empty walkable foreground along bottom 30 percent. No characters, no animals, no people, no vehicles, no interface, no lettering, no logos, no inset images, no borders. Faithful real-location shapes from the supplied photo, but recompose as a usable adventure stage, not a photograph. West shore of Aueteich, Kassel Karlsaue, very calm olive-green water. A sun-bleached fallen forked tree trunk extends diagonally from lower-left shore into center water; several broad branches at water surface provide EMPTY resting platforms for turtles that will be separate sprites. Pond central and right, densely wooded low island visible far right in distance without a visible temple. Modest grassy bank and footpath in front, willow leaves frame top-right. Match reference log, ripples and shore intimacy, expand to wide walkable composition.",
+      "job_id": "4b11b257-c5b5-4ff4-baa9-34b4c1fb10df",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052106_4b11b257-c5b5-4ff4-baa9-34b4c1fb10df.png",
+      "accepted": true
+    },
+    {
+      "index": 3,
+      "name": "kirschgarten",
+      "refs": [
+        "kirschgarten"
+      ],
+      "prompt": "Create a finished 16:9 environment background for a late-1990s SCUMM point-and-click adventure, extremely accomplished 2D hand-painted pixel art, readable large shapes, fine clustered pixels and restrained dithering, warm muted ochre/forest-green/teal palette, subtle humor of an atmospheric German park adventure, crisp outlines and atmospheric distance. Wide dog-eye camera, continuous empty walkable foreground along bottom 30 percent. No characters, no animals, no people, no vehicles, no interface, no lettering, no logos, no inset images, no borders. Faithful real-location shapes from the supplied photo, but recompose as a usable adventure stage, not a photograph. Kirschgarten, locally Baumkreis, in Kassel Karlsaue. Reference is actual location. Preserve ring of large mature broadleaf trees around compacted gravel clearing, crossing pale gravel pathways, open lawns and dark green wooden park benches on concrete feet. Gentle early autumn golden foliage and long dappled shadows. A large accessible trunk near center-right with one sturdy horizontal branch around mid height, empty branch for a separate raccoon sprite. No fantastical cherry blossom orchard, no circular stone enclosure, no ruins. Several green benches nestled beneath tree ring. Remove dogs and all people.",
+      "job_id": "b4ab40b9-c633-4f43-94e5-900b15fce922",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052106_b4ab40b9-c633-4f43-94e5-900b15fce922.png",
+      "accepted": false
+    },
+    {
+      "index": 4,
+      "name": "schwaneninsel",
+      "refs": [
+        "temple"
+      ],
+      "prompt": "Create a finished 16:9 environment background for a late-1990s SCUMM point-and-click adventure, extremely accomplished 2D hand-painted pixel art, readable large shapes, fine clustered pixels and restrained dithering, warm muted ochre/forest-green/teal palette, subtle humor of an atmospheric German park adventure, crisp outlines and atmospheric distance. Wide dog-eye camera, continuous empty walkable foreground along bottom 30 percent. No characters, no animals, no people, no vehicles, no interface, no lettering, no logos, no inset images, no borders. Faithful real-location shapes from the supplied photo, but recompose as a usable adventure stage, not a photograph. Standing on Schwaneninsel in Karlsaue Kassel, looking along short gently sloping grassy approach toward the actual small white neoclassical circular temple. Match white columns, modest triangular portico, copper-green shallow curved dome and small gold finial in the reference; do not turn it into huge cathedral or Greek ruin. Temple center-right, dense lush trees embrace it, narrow lake glints visible at left. Open pale gravel and moss lawn in foreground for two dog characters. Peaceful last light, a small unmarked hollow in stone pedestal near steps may conceal a bone, but no visible bone.",
+      "job_id": "bf7d474c-66cc-4dbc-88de-14406a9c0e7c",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052106_bf7d474c-66cc-4dbc-88de-14406a9c0e7c.png",
+      "accepted": true
+    },
+    {
+      "index": 5,
+      "name": "bruecke",
+      "refs": [
+        "temple"
+      ],
+      "prompt": "Create a finished 16:9 environment background for a late-1990s SCUMM point-and-click adventure, extremely accomplished 2D hand-painted pixel art, readable large shapes, fine clustered pixels and restrained dithering, warm muted ochre/forest-green/teal palette, subtle humor of an atmospheric German park adventure, crisp outlines and atmospheric distance. Wide dog-eye camera, continuous empty walkable foreground along bottom 30 percent. No characters, no animals, no people, no vehicles, no interface, no lettering, no logos, no inset images, no borders. Faithful real-location shapes from the supplied photo, but recompose as a usable adventure stage, not a photograph. Fictional adventure interpretation of a submerged former south-to-north crossing from the direction of Siebenbergen to Schwaneninsel. Fixed wide view looking NORTH, south bank is near bottom foreground, wooded island and small white copper-green-domed temple far center top. Submerged discontinuous dark weathered timber remnants and low stepping stones run straight away from viewer from bottom center toward island; visible under clear shallow green water. No intact real bridge, no suspension bridge, no invented historical signs. Suitable jumping-game backdrop, open water around bridge remnants; actual game platforms will be separate graphics. Keep visual line to island obvious. This is an imaginative game reconstruction, not documentary architecture.",
+      "job_id": "ee1518fa-c7fe-453f-bcbc-a2aab1883a69",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052106_ee1518fa-c7fe-453f-bcbc-a2aab1883a69.png",
+      "accepted": true
+    },
+    {
+      "index": 6,
+      "name": "brombeeren",
+      "refs": [
+        "turtles"
+      ],
+      "prompt": "Create a finished 16:9 environment background for a late-1990s SCUMM point-and-click adventure, extremely accomplished 2D hand-painted pixel art, readable large shapes, fine clustered pixels and restrained dithering, warm muted ochre/forest-green/teal palette, subtle humor of an atmospheric German park adventure, crisp outlines and atmospheric distance. Wide dog-eye camera, continuous empty walkable foreground along bottom 30 percent. No characters, no animals, no people, no vehicles, no interface, no lettering, no logos, no inset images, no borders. Faithful real-location shapes from the supplied photo, but recompose as a usable adventure stage, not a photograph. Provisional adjoining blackberry shore path near the west side of Aueteich in Karlsaue Kassel, coherent with nearby fallen-log turtle shore reference. Narrow grey gravel path sweeps left to right through lower third, thick realistic blackberry thicket at center-right with jagged leaves and scattered ripe dark berries, calm green pond immediately beyond it. Low wooded Schwaneninsel far right, mature deciduous trees, warm late summer early-autumn sun. Give central foreground plenty of walking and talking space for cyclist and dogs to be added separately. No signs, no unique invented architecture, no objects held by characters.",
+      "job_id": "b9c2d516-46a9-4ce4-a8fd-179a9da6624c",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052106_b9c2d516-46a9-4ce4-a8fd-179a9da6624c.png",
+      "accepted": true
+    },
+    {
+      "index": 7,
+      "name": "npc-mila",
+      "refs": [
+        "mila"
+      ],
+      "prompt": "One single production-ready isolated full-body game sprite for an accomplished late-1990s SCUMM 2D adventure, hand-painted pixel art with crisp clustered pixels and dark readable contour, muted realistic colors. Natural anatomical proportions with subtle personality. Entire subject fits inside canvas with 8 percent padding and no clipping. Plain perfectly uniform solid magenta #FF00FF background for chroma-key extraction; no shadow cast onto background, no scene, no floor, no border, no text, no panel, no extra objects except specifically requested. Mila, the German shepherd bitch in the supplied reference photo. Full body facing left in three-quarter view, alert poised stance, both ears upright and large, long charcoal-black coat with subtle rich brown sable on cheeks, neck and forelegs; black broad muzzle, brown eyes, slightly grey around lips. Composed cool aristocratic expression, mouth closed. Four correct paws, bushy lowered tail. Preserve her specific face and dark coloring, not generic tan German shepherd.",
+      "job_id": "e8c77a93-01be-4e7e-b8cd-48c2a25efad1",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052200_e8c77a93-01be-4e7e-b8cd-48c2a25efad1.png",
+      "accepted": true
+    },
+    {
+      "index": 8,
+      "name": "npc-basti",
+      "refs": [
+        "basti"
+      ],
+      "prompt": "One single production-ready isolated full-body game sprite for an accomplished late-1990s SCUMM 2D adventure, hand-painted pixel art with crisp clustered pixels and dark readable contour, muted realistic colors. Natural anatomical proportions with subtle personality. Entire subject fits inside canvas with 8 percent padding and no clipping. Plain perfectly uniform solid magenta #FF00FF background for chroma-key extraction; no shadow cast onto background, no scene, no floor, no border, no text, no panel, no extra objects except specifically requested. Basti, the man in the center of reference photo, standing beside his blue/turquoise bicycle holding handlebars and looking to the left ready for a long friendly chat. Bald pale middle-aged slim man, dark navy jacket with muted burgundy shoulder/backpack accents over tan beige hoodie, grey-green straight trousers, practical dark shoes. Same blue bicycle has dark wheels and handlebar. Entire man AND entire bicycle visible, side three-quarter angle, no dogs in this sprite, relaxed slightly slouching posture, benign conversational expression, one free hand mid anecdote. Faithful ordinary person rather than exaggerated caricature.",
+      "job_id": "16193d00-1aeb-41e8-b114-0a27834766b2",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052200_16193d00-1aeb-41e8-b114-0a27834766b2.png",
+      "accepted": true
+    },
+    {
+      "index": 9,
+      "name": "npc-sunny",
+      "refs": [
+        "basti"
+      ],
+      "prompt": "One single production-ready isolated full-body game sprite for an accomplished late-1990s SCUMM 2D adventure, hand-painted pixel art with crisp clustered pixels and dark readable contour, muted realistic colors. Natural anatomical proportions with subtle personality. Entire subject fits inside canvas with 8 percent padding and no clipping. Plain perfectly uniform solid magenta #FF00FF background for chroma-key extraction; no shadow cast onto background, no scene, no floor, no border, no text, no panel, no extra objects except specifically requested. Only Sunny, the friendly black dog on LEFT of the supplied photo. Full body side profile facing right, medium-large mixed-breed with sleek black back and head, visibly pale tan cream lower legs, tan underbelly and subtle tan cheeks. Semi-pricked small ears, long fluffy dark tail held gently horizontal, relaxed mouth, friendly alert gaze, four paws. Preserve specific coloring; not a solid black Labrador, not the cream dog.",
+      "job_id": "11fc54b4-190f-445a-ac86-cb2aec9accbe",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052200_11fc54b4-190f-445a-ac86-cb2aec9accbe.png",
+      "accepted": true
+    },
+    {
+      "index": 10,
+      "name": "npc-morpheus",
+      "refs": [
+        "basti"
+      ],
+      "prompt": "One single production-ready isolated full-body game sprite for an accomplished late-1990s SCUMM 2D adventure, hand-painted pixel art with crisp clustered pixels and dark readable contour, muted realistic colors. Natural anatomical proportions with subtle personality. Entire subject fits inside canvas with 8 percent padding and no clipping. Plain perfectly uniform solid magenta #FF00FF background for chroma-key extraction; no shadow cast onto background, no scene, no floor, no border, no text, no panel, no extra objects except specifically requested. Only Morpheus, the pale cream Labrador mix on RIGHT of reference photo. Full body three-quarter view facing left, short ivory cream coat with very light biscuit ears, broad Labrador head, floppy ears, dark nose, four strong paws and straight tail. Mouth firmly holds distinctive bright orange triangular polygon ring toy shown in photo. Tense attentive stance but no bared teeth, no wounds, no monstrous features, no drool, no caricature of disability. The orange ring must read clearly as a toy separate from muzzle.",
+      "job_id": "00741e14-3537-4140-b9b7-cd7dacff3456",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052200_00741e14-3537-4140-b9b7-cd7dacff3456.png",
+      "accepted": true
+    },
+    {
+      "index": 11,
+      "name": "npc-schildkroeten",
+      "refs": [
+        "turtlefamily"
+      ],
+      "prompt": "One single production-ready isolated full-body game sprite for an accomplished late-1990s SCUMM 2D adventure, hand-painted pixel art with crisp clustered pixels and dark readable contour, muted realistic colors. Natural anatomical proportions with subtle personality. Entire subject fits inside canvas with 8 percent padding and no clipping. Plain perfectly uniform solid magenta #FF00FF background for chroma-key extraction; no shadow cast onto background, no scene, no floor, no border, no text, no panel, no extra objects except specifically requested. A family of three realistic small freshwater pond turtles, based on those sunning on the fallen log in supplied photo. Arrange as one cohesive compact sprite, two larger olive-grey domed shells with fine yellow-striped necks and one smaller turtle. Calm heads raised in different directions, natural low bodies, tiny correct clawed feet. They will be placed ON an existing log so do not include wood, branches, ground, pond or rocks. Warm wise patient expression without human facial features.",
+      "job_id": "8e22354d-c62f-45c9-880f-cdda0a9c3fa5",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052200_8e22354d-c62f-45c9-880f-cdda0a9c3fa5.png",
+      "accepted": true
+    },
+    {
+      "index": 12,
+      "name": "npc-waschbaer",
+      "refs": [],
+      "prompt": "One single production-ready isolated full-body game sprite for an accomplished late-1990s SCUMM 2D adventure, hand-painted pixel art with crisp clustered pixels and dark readable contour, muted realistic colors. Natural anatomical proportions with subtle personality. Entire subject fits inside canvas with 8 percent padding and no clipping. Plain perfectly uniform solid magenta #FF00FF background for chroma-key extraction; no shadow cast onto background, no scene, no floor, no border, no text, no panel, no extra objects except specifically requested. One slightly plump realistic common raccoon perched crouching, facing left three-quarter view, grey-brown coarse fur, black eye mask, rounded ears with pale rims, dextrous front paws tucked in, long bushy ringed tail curled to right. An unimpressed quiet woodland neighbour with sly subtle personality, not an aggressive monster. Full animal only, no branch, no tree, no speech bubble. Natural anatomy, no human clothes.",
+      "job_id": "e483312f-6879-4d1c-abf1-c92b60004ab8",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052200_e483312f-6879-4d1c-abf1-c92b60004ab8.png",
+      "accepted": true
+    },
+    {
+      "index": 13,
+      "name": "npc-frieda",
+      "refs": [
+        "frieda"
+      ],
+      "prompt": "One production-ready isolated game character sprite for a late-1990s SCUMM adventure. Sophisticated hand-painted pixel art, crisp clustered pixels and fine dark readable contours, natural anatomy with expressive face. 8 percent margin all sides. Solid perfectly uniform magenta #FF00FF background for chroma-key extraction, no cast ground shadow, no scenery, no text, no panels, no collage. Only Frieda, the black long-haired dog in foreground of supplied reference. Full body standing side-on facing left with head looking slightly toward viewer. Tall lean body, long floppy wavy ears, black wavy glossy coat, gentle brown eyes, very subtle greying at lips and small pale chest marking. Four paws, long slightly feathered tail. Friendly easy-going expression. Do not include Tessa, the tan dog behind her.",
+      "job_id": "5ad307bd-2039-4cdc-a47c-d344c8a78e55",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052302_5ad307bd-2039-4cdc-a47c-d344c8a78e55.png",
+      "accepted": false
+    },
+    {
+      "index": 14,
+      "name": "npc-karim",
+      "refs": [
+        "karim"
+      ],
+      "prompt": "One production-ready isolated game character sprite for a late-1990s SCUMM adventure. Sophisticated hand-painted pixel art, crisp clustered pixels and fine dark readable contours, natural anatomy with expressive face. 8 percent margin all sides. Solid perfectly uniform magenta #FF00FF background for chroma-key extraction, no cast ground shadow, no scenery, no text, no panels, no collage. Only Karim, the young man on left of reference. Full body standing, curly black voluminous hair, neat short dark beard, camel-brown ribbed turtleneck sweater, dark navy trousers, brown practical shoes, dark fingerless mittens, olive-green shoulder bag. Relaxed thoughtful posture, hands loosely near chest. Face resembles reference, facing slightly right. No dogs, no bicycle. Approachable ordinary park visitor.",
+      "job_id": "f785669a-05a1-4540-9658-c941b519d164",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052302_f785669a-05a1-4540-9658-c941b519d164.png",
+      "accepted": false
+    },
+    {
+      "index": 15,
+      "name": "tessa-idle",
+      "refs": [
+        "tessa",
+        "oak"
+      ],
+      "prompt": "One production-ready isolated game character sprite for a late-1990s SCUMM adventure. Sophisticated hand-painted pixel art, crisp clustered pixels and fine dark readable contours, natural anatomy with expressive face. 8 percent margin all sides. Solid perfectly uniform magenta #FF00FF background for chroma-key extraction, no cast ground shadow, no scenery, no text, no panels, no collage. Tessa, female Leonberger in supplied photos. Full body standing side profile facing RIGHT, sturdy tall dog, lush reddish golden-brown coat, darker black facial mask covering long muzzle and around eyes, floppy ears edged black, amber-brown eyes, lighter cream forelegs, fluffy long tail gently curving down. Confident charismatic stance, mouth slightly open. Exact realistic coat and face, NOT cartoon generic golden retriever, NOT lion. Four visible anatomically correct paws.",
+      "job_id": "79c37c92-44b7-46ef-aa18-bea37bd259d5",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052302_79c37c92-44b7-46ef-aa18-bea37bd259d5.png",
+      "accepted": false
+    },
+    {
+      "index": 16,
+      "name": "fufu-idle",
+      "refs": [
+        "fufu"
+      ],
+      "prompt": "One production-ready isolated game character sprite for a late-1990s SCUMM adventure. Sophisticated hand-painted pixel art, crisp clustered pixels and fine dark readable contours, natural anatomy with expressive face. 8 percent margin all sides. Solid perfectly uniform magenta #FF00FF background for chroma-key extraction, no cast ground shadow, no scenery, no text, no panels, no collage. Fufu, white female Akita-type spitz dog in supplied reference photo. Full body standing side profile facing RIGHT. White ivory dense coat, elegant sturdy chest, upright triangular ears, distinct pale blue-grey eyes with dark rims, black nose, long muzzle, thick curled plume tail. Calm unreadable slightly aloof expression, closed mouth, absolutely no barking. Preserve specific face and mostly pure white coat. Four correct paws.",
+      "job_id": "c67ec42d-15b5-4e5e-85ad-c2f1b8a29931",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052302_c67ec42d-15b5-4e5e-85ad-c2f1b8a29931.png",
+      "accepted": true
+    },
+    {
+      "index": 17,
+      "name": "portrait-tessa",
+      "refs": [
+        "tessa"
+      ],
+      "prompt": "One production-ready isolated game character sprite for a late-1990s SCUMM adventure. Sophisticated hand-painted pixel art, crisp clustered pixels and fine dark readable contours, natural anatomy with expressive face. 8 percent margin all sides. Solid perfectly uniform magenta #FF00FF background for chroma-key extraction, no cast ground shadow, no scenery, no text, no panels, no collage. Bust portrait of Tessa female Leonberger from supplied photo, looking slightly right with expressive amber-brown eyes, long black masked muzzle, black floppy ears, warm reddish-golden fur mane, light cream chest. Pleased self-confident aristocratic hint of smile, not angry. Portrait crops at upper chest only, head and ears entirely visible, no circular frame. Detailed expressive adventure dialogue portrait.",
+      "job_id": "4fc2054f-b4db-415b-bcba-0ef38eeed013",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052302_4fc2054f-b4db-415b-bcba-0ef38eeed013.png",
+      "accepted": true
+    },
+    {
+      "index": 18,
+      "name": "portrait-fufu",
+      "refs": [
+        "fufu"
+      ],
+      "prompt": "One production-ready isolated game character sprite for a late-1990s SCUMM adventure. Sophisticated hand-painted pixel art, crisp clustered pixels and fine dark readable contours, natural anatomy with expressive face. 8 percent margin all sides. Solid perfectly uniform magenta #FF00FF background for chroma-key extraction, no cast ground shadow, no scenery, no text, no panels, no collage. Bust portrait of Fufu white female spitz Akita-type dog from supplied photo. Mostly ivory-white coat, upright triangular ears entirely visible, pale blue-grey eyes with dark rims, black nose, narrow long white muzzle. Look toward left with patient philosophical and slightly judgmental calm. Mouth closed. Portrait crops at upper chest only, no circular frame. Detailed expressive adventure dialogue portrait.",
+      "job_id": "b5ac1697-d0d6-4355-b98b-6bfeb61e67c0",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052302_b5ac1697-d0d6-4355-b98b-6bfeb61e67c0.png",
+      "accepted": true
+    },
+    {
+      "index": 19,
+      "name": "eiche",
+      "refs": [
+        "4c27fbbb-1e6a-4d40-aa87-d01c28676dae"
+      ],
+      "prompt": "Edit this pixel-art adventure background minimally. Remove the tiny garden gnome standing behind-left of the oak and replace it seamlessly with the same empty grass and trees. Remove the entire wooden sign and post on the far right including all text, replace with seamless grass and distant park foliage. Keep every other detail, framing, tree trunk, hollow, diagonal branch, path, palette, lighting and exact visual style. No new objects, no people, no animals, no text. Output same clean 16:9 scene.",
+      "job_id": "082bfc33-fceb-42ed-84c9-bc0d14c7be26",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052557_082bfc33-fceb-42ed-84c9-bc0d14c7be26.png",
+      "accepted": true
+    },
+    {
+      "index": 20,
+      "name": "kirschgarten",
+      "refs": [
+        "b4ab40b9-c633-4f43-94e5-900b15fce922"
+      ],
+      "prompt": "Edit this pixel-art Kirschgarten scene minimally: completely remove the small RESERVIERT sign plate and all lettering from the front-facing green bench near right, replace the area with uninterrupted dark green wooden bench slats matching surrounding pixels. Keep scene exactly the same otherwise, same camera, central tree branch, all benches, gravel paths, canopy, palette. No text of any kind, no new objects, no characters. Output same 16:9 background.",
+      "job_id": "492603a4-32bb-4f78-8afe-422fe8ffa342",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052557_492603a4-32bb-4f78-8afe-422fe8ffa342.png",
+      "accepted": true
+    },
+    {
+      "index": 21,
+      "name": "bruecke-frost",
+      "refs": [
+        "ee1518fa-c7fe-453f-bcbc-a2aab1883a69"
+      ],
+      "prompt": "Exact weather-state variant of this game background; keep camera, entire island, small temple, shore and every bridge remnant in same position and scale. Magical sudden frost has turned pond surface into pale blue silver semi-transparent ice with subtle white frost filigree; same timber remains visible embedded in ice, cold blue light but temple remains recognizable, no snowstorm. No characters, no text. Same crisp refined pixel-art style. 16:9.",
+      "job_id": "0dbbc56a-bafe-4f11-a6d5-b6c6c6e637af",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052557_0dbbc56a-bafe-4f11-a6d5-b6c6c6e637af.png",
+      "accepted": true
+    },
+    {
+      "index": 22,
+      "name": "bruecke-trocken",
+      "refs": [
+        "ee1518fa-c7fe-453f-bcbc-a2aab1883a69"
+      ],
+      "prompt": "Exact weather-state variant of this game background; keep camera, entire island, small temple, foreground shore and every bridge remnant in same position and scale. In this magical fictional game moment water temporarily receded to reveal dark muddy pond floor, wet rounded stones, cracked silt, and low old wooden remnants extending north toward island; shallow green pools remain at left and right. Warm muted ochre light. No living animals, no people, no fish, no text. Keep all composition identical and same crisp refined pixel-art style, 16:9.",
+      "job_id": "067ed6bd-63f1-4095-9959-aa8670a4a245",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052557_067ed6bd-63f1-4095-9959-aa8670a4a245.png",
+      "accepted": true
+    },
+    {
+      "index": 23,
+      "name": "tessa-bark-up",
+      "refs": [
+        "cf920a55-379d-4e87-bb93-bab58aa607ee"
+      ],
+      "prompt": "Single isolated full-body sprite of Tessa the female Leonberger from photo, side profile facing RIGHT, planted firmly on all four paws on level ground, neck angled up steeply and muzzle pointing UP as she barks at something far above her. She is NOT climbing, NOT jumping, no tree in image. Natural large dog anatomy, golden reddish long coat, black muzzle mask and floppy ears, light cream paws, plume tail, charismatic determined face. Accomplished late-1990s SCUMM hand-painted pixel art with crisp clustered pixels, muted warm palette, dark contour. Solid uniform magenta #FF00FF background, no floor, no shadow, no text, entire dog fits with 8 percent padding.",
+      "job_id": "636b8746-981a-464d-b42d-39e16db19197",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052557_636b8746-981a-464d-b42d-39e16db19197.png",
+      "accepted": false
+    },
+    {
+      "index": 24,
+      "name": "ending",
+      "refs": [
+        "cf920a55-379d-4e87-bb93-bab58aa607ee",
+        "39bbe0b8-7ae6-404c-b039-59f7b3599e6f",
+        "bf7d474c-66cc-4dbc-88de-14406a9c0e7c"
+      ],
+      "prompt": "A finished 16:9 storybook ending illustration in same accomplished late-1990s SCUMM hand-painted pixel-art style as supplied temple scene. Tessa golden reddish female Leonberger with distinct black masked long muzzle and floppy ears from first photo, and Fufu ivory white spitz female with upright ears and blue-grey eyes from second photo, sit relaxed side by side ON Schwaneninsel near small white neoclassical temple with green copper dome from third image. They share one old large ivory bone resting between their front paws. Tessa proud cheerful, Fufu calmly gazing across lake. Warm late sun glowing, park trees frame top, water ripples, rich subtle pixel shading. Dogs occupy lower-right third, left half quiet open atmospheric lake for separately-rendered credits. Accurate unique dogs, natural proportions, no generic retrievers. No humans, no lettering or titles, no text, no border.",
+      "job_id": "06697d8e-1db3-468a-a5dd-79630a4c93bf",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052557_06697d8e-1db3-468a-a5dd-79630a4c93bf.png",
+      "accepted": true
+    },
+    {
+      "index": 25,
+      "name": "npc-frieda",
+      "ref": "5ad307bd-2039-4cdc-a47c-d344c8a78e55",
+      "prompt": "Redraw and FINISH this sprite, all missing lower anatomy must be drawn. Entire black wavy-haired tall lean female dog Frieda standing on FOUR fully visible paws, long low feathered tail, long floppy ears, gentle brown eyes, tiny pale chest marking. Whole image exclusively crisp pixel art. Remove every trace of photographic ground and blur. All background perfectly flat pure magenta #FF00FF everywhere. One single complete dog sprite with all legs. No ground, no photographic areas, no gradient, no mist, no shadow.",
+      "job_id": "c078bea5-62b8-4297-bcf8-152b1a147905",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052848_c078bea5-62b8-4297-bcf8-152b1a147905.png",
+      "accepted": false
+    },
+    {
+      "index": 26,
+      "name": "npc-karim",
+      "ref": "f785669a-05a1-4540-9658-c941b519d164",
+      "prompt": "Complete a clean fully drawn pixel-art sprite of ONLY the curly dark-haired bearded young man Karim whose upperbody is shown in this image. FULL BODY from hair to shoes, standing relaxed, camel-brown ribbed turtleneck, navy trousers, dark mittens, olive shoulder bag, brown shoes. Finish torso and both legs and feet in same crisp pixel-art style as his head. REMOVE entire dog, photo, blur, ground, all background; replace all background with perfectly flat solid pure magenta #FF00FF. Only one fully opaque person, no other subject. No photo remnants, no ghosting, no fog.",
+      "job_id": "5fd0ffb1-6bbf-420a-806e-31ce56e07e23",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052848_5fd0ffb1-6bbf-420a-806e-31ce56e07e23.png",
+      "accepted": false
+    },
+    {
+      "index": 27,
+      "name": "tessa-idle",
+      "ref": "4fc2054f-b4db-415b-bcba-0ef38eeed013",
+      "prompt": "Using this clean pixel-art portrait as character design reference, draw ONE complete full-body sprite of the SAME female Leonberger dog Tessa, standing side profile facing RIGHT. Exact reddish-golden thick coat, dark black mask around long muzzle and eyes, black floppy ears, amber eyes, cream paws and chest, fluffy low tail. Natural tall big dog proportions, FOUR visible paws and whole tail, whole body complete and sharp. Entire canvas is crisp late-1990s SCUMM pixel art. Pure flat magenta #FF00FF background only, no ground shadow, no photograph, no blur, no other dog, no text, no collage. Eight percent padding around full dog.",
+      "job_id": "6bf5fd19-f1e6-4cae-85ff-09a7897599de",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052848_6bf5fd19-f1e6-4cae-85ff-09a7897599de.png",
+      "accepted": true
+    },
+    {
+      "index": 28,
+      "name": "tessa-bark-up",
+      "ref": "4fc2054f-b4db-415b-bcba-0ef38eeed013",
+      "prompt": "New complete full-body sprite of this portrait's SAME reddish golden Leonberger bitch Tessa. Stand on ALL FOUR fully drawn paws, body side profile facing right, head tilted steeply UPWARD barking at branch above her. She remains on ground, NOT climbing. Black long muzzle mask, black floppy ears, reddish golden fluffy body, lighter legs, fluffy low tail. Crisp fully opaque late-1990s SCUMM pixel art throughout. Solid flat pure #FF00FF magenta behind entire dog. ABSOLUTELY NO PHOTOGRAPHIC TEXTURE, no reference photo, no blur, no ghosting, no ground or floor, no gradients. Full paws and whole tail visible with padding. Draw entire body from scratch matching this portrait.",
+      "job_id": "4226f8b9-6fba-4efd-bdc9-9cf7cb9804f8",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052952_4226f8b9-6fba-4efd-bdc9-9cf7cb9804f8.png",
+      "accepted": true
+    },
+    {
+      "index": 29,
+      "name": "npc-frieda",
+      "prompt": "Create from scratch ONE isolated full-body character sprite. Frieda is a tall lean friendly female black long-haired retriever-type mixed dog: glossy wavy black coat, long floppy wavy ears, slender legs, long lowered feathered tail, brown gentle eyes, subtle gray at lips and small pale chest mark. Standing side view facing LEFT with head turned slightly to viewer. Four complete paws. Sophisticated late1990s SCUMM adventure hand-drawn pixel art. Crisp dark outline and clustered charcoal gray blue highlights. Entire subject fully drawn, entire dog fits within image. Background is absolutely uniform pure magenta #FF00FF. No photograph, no ground, no grass, no shadow, no blur, no gradient, no extra animal, no text, no partial transparency.",
+      "job_id": "997406b3-103d-4938-94fa-999f7a5ef050",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_053341_997406b3-103d-4938-94fa-999f7a5ef050.png",
+      "accepted": true
+    },
+    {
+      "index": 30,
+      "name": "npc-karim",
+      "prompt": "Create from scratch ONE isolated complete full-body human adventure-game sprite. Young man Karim with medium-light warm complexion, voluminous tight curly black hair, short neat black beard, kind thoughtful face. Camel-brown ribbed turtleneck sweater, navy straight trousers, dark fingerless mittens, brown walking shoes, olive green canvas shoulder bag. Standing relaxed looking slightly right, hands loosely holding shoulder strap at chest. BOTH legs and shoes fully drawn and visible. Late1990s SCUMM hand-painted pixel-art game style with dark contour and crisp clustered pixels. No photograph, no other subject, no dog, no floor or ground, no shadow, no text. Perfect solid flat magenta #FF00FF background around entire figure from top to bottom. Eight percent padding all around.",
+      "job_id": "4249ff79-8073-47e8-a99c-588c895add82",
+      "status": "completed",
+      "type": "image",
+      "model": "nano_banana_2",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_053340_4249ff79-8073-47e8-a99c-588c895add82.png",
+      "accepted": true
+    }
+  ],
+  "caveats": [
+    "Bridge structure is fictional game reconstruction; only south-to-north direction user-confirmed.",
+    "Blackberry shore remains provisional pending user's current ground photos.",
+    "Kirschgarten uses older user photos; tree placement recomposed for playability.",
+    "Karim and Frieda final clean sprite retries use text descriptions after photo-referenced versions retained unwanted photo remnants."
+  ],
+  "runtime": [
+    {
+      "filename": "schildkroeten.webp",
+      "job_id": "4b11b257-c5b5-4ff4-baa9-34b4c1fb10df",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052106_4b11b257-c5b5-4ff4-baa9-34b4c1fb10df.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "schwaneninsel.webp",
+      "job_id": "bf7d474c-66cc-4dbc-88de-14406a9c0e7c",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052106_bf7d474c-66cc-4dbc-88de-14406a9c0e7c.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "bruecke.webp",
+      "job_id": "ee1518fa-c7fe-453f-bcbc-a2aab1883a69",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052106_ee1518fa-c7fe-453f-bcbc-a2aab1883a69.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "brombeeren.webp",
+      "job_id": "b9c2d516-46a9-4ce4-a8fd-179a9da6624c",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052106_b9c2d516-46a9-4ce4-a8fd-179a9da6624c.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "npc-mila.png",
+      "job_id": "e8c77a93-01be-4e7e-b8cd-48c2a25efad1",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052200_e8c77a93-01be-4e7e-b8cd-48c2a25efad1.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "npc-basti.png",
+      "job_id": "16193d00-1aeb-41e8-b114-0a27834766b2",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052200_16193d00-1aeb-41e8-b114-0a27834766b2.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "npc-sunny.png",
+      "job_id": "11fc54b4-190f-445a-ac86-cb2aec9accbe",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052200_11fc54b4-190f-445a-ac86-cb2aec9accbe.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "npc-morpheus.png",
+      "job_id": "00741e14-3537-4140-b9b7-cd7dacff3456",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052200_00741e14-3537-4140-b9b7-cd7dacff3456.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "npc-schildkroeten.png",
+      "job_id": "8e22354d-c62f-45c9-880f-cdda0a9c3fa5",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052200_8e22354d-c62f-45c9-880f-cdda0a9c3fa5.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "npc-waschbaer.png",
+      "job_id": "e483312f-6879-4d1c-abf1-c92b60004ab8",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052200_e483312f-6879-4d1c-abf1-c92b60004ab8.png",
+      "referenceMode": "text_only_fictional_raccoon"
+    },
+    {
+      "filename": "fufu-idle.png",
+      "job_id": "c67ec42d-15b5-4e5e-85ad-c2f1b8a29931",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052302_c67ec42d-15b5-4e5e-85ad-c2f1b8a29931.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "portrait-tessa.png",
+      "job_id": "4fc2054f-b4db-415b-bcba-0ef38eeed013",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052302_4fc2054f-b4db-415b-bcba-0ef38eeed013.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "portrait-fufu.png",
+      "job_id": "b5ac1697-d0d6-4355-b98b-6bfeb61e67c0",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052302_b5ac1697-d0d6-4355-b98b-6bfeb61e67c0.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "eiche.webp",
+      "job_id": "082bfc33-fceb-42ed-84c9-bc0d14c7be26",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052557_082bfc33-fceb-42ed-84c9-bc0d14c7be26.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "kirschgarten.webp",
+      "job_id": "492603a4-32bb-4f78-8afe-422fe8ffa342",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052557_492603a4-32bb-4f78-8afe-422fe8ffa342.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "bruecke-frost.webp",
+      "job_id": "0dbbc56a-bafe-4f11-a6d5-b6c6c6e637af",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052557_0dbbc56a-bafe-4f11-a6d5-b6c6c6e637af.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "bruecke-trocken.webp",
+      "job_id": "067ed6bd-63f1-4095-9959-aa8670a4a245",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052557_067ed6bd-63f1-4095-9959-aa8670a4a245.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "ending.webp",
+      "job_id": "06697d8e-1db3-468a-a5dd-79630a4c93bf",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052557_06697d8e-1db3-468a-a5dd-79630a4c93bf.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "tessa-idle.png",
+      "job_id": "6bf5fd19-f1e6-4cae-85ff-09a7897599de",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052848_6bf5fd19-f1e6-4cae-85ff-09a7897599de.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "tessa-bark-up.png",
+      "job_id": "4226f8b9-6fba-4efd-bdc9-9cf7cb9804f8",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_052952_4226f8b9-6fba-4efd-bdc9-9cf7cb9804f8.png",
+      "referenceMode": "uploaded_photos_or_derived_image"
+    },
+    {
+      "filename": "npc-frieda.png",
+      "job_id": "997406b3-103d-4938-94fa-999f7a5ef050",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_053341_997406b3-103d-4938-94fa-999f7a5ef050.png",
+      "referenceMode": "text_from_inspected_photos"
+    },
+    {
+      "filename": "npc-karim.png",
+      "job_id": "4249ff79-8073-47e8-a99c-588c895add82",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/hf_20260908_053340_4249ff79-8073-47e8-a99c-588c895add82.png",
+      "referenceMode": "text_from_inspected_photos"
+    }
+  ],
+  "processing": {
+    "background": "1600x900 WebP quality92; tiny aspect normalization from2752x1536",
+    "sprites": "RGBA PNG, max640pixels; deterministic magenta key and edge despill; sprites individually cropped",
+    "archive:": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Gj2ucKdUA4dUOanDW3G6kMO8oP/9a28a243-6271-4d2d-863a-37957533b3d2.zip"
+  }
+}

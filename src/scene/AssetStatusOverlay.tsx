@@ -7,7 +7,7 @@ interface Props {
 
 export function AssetStatusOverlay({ status }: Props) {
   const [open, setOpen] = useState(false);
-  if (!import.meta.env.DEV || !status) return null;
+  if (!import.meta.env.DEV || !new URLSearchParams(location.search).has('debug') || !status) return null;
   const total = status.loaded.length + status.missing.length;
   const missingCount = status.missing.length;
   const requiredMissing = status.missing.filter((e) => e.required).length;

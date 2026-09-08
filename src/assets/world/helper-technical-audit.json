@@ -1,0 +1,12 @@
+{
+  "file": "npc-helfender-mensch.png",
+  "width": 322,
+  "height": 640,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "job_id": "b7213d90-2d6d-4d10-8c63-268d3c2f0b73",
+  "view": "back-three-quarter head away",
+  "notes": "Photo-referenced hoodie, hairbun; lower body and berry-picking pose are artistic completion"
+}

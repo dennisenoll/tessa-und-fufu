@@ -1,43 +1,85 @@
-# Prüfbericht · 7. September 2026
+# Prüfbericht · Karlsaue-Erweiterung · 8. September 2026
 
-## Erfolgs-Checkliste
+**Zwischenstand, kein Abschluss der gesamten Erweiterung.** Dieser Bericht ersetzt die Aussagen zur Vorgängerversion vom 7. September. Deren damalige vollständige Durchläufe, sechs Mops-Runden und fertige Ausgabepakete belegen nicht die jetzt erweiterte Fassung.
 
-- [x] **Mehr Persönlichkeit und Witz:** neue Eröffnung und Titelszene, präzisere Konter, besser lesbare Duellreaktionen und der gewünschte Kuh-Konterspruch im Finale.
-- [x] **SCUMM-Struktur bewahren:** Verbwahl, Gegenstände kombinieren, zwei spielbare Hunde, alternative Rätsellösungen und Beleidigungsduelle bleiben das Zentrum des Spiels.
-- [x] **Level optisch und dramaturgisch verbessern:** korrektes Seitenverhältnis, sichtbare Flauschwiese, skalierende Figuren, direkte NPC-Interaktion, saubere Toröffnung und eine ungestörte Schlusssequenz. Auf schmalen Displays steht der Erzählertext unter der Szene und verdeckt die Hunde nicht.
-- [x] **Higgsfield einsetzen:** neues illustriertes Titelmotiv tatsächlich mit Higgsfield erzeugt und im Spiel eingebaut. Auftrag, Modellrückgabe und Quelldatei sind in ASSET_REVIEW.md dokumentiert.
-- [x] **Alle Assets prüfen:** 63 Bilddateien vollständig dekodiert und im Kontaktbogen gesichtet; acht MP3-Dateien vollständig technisch geprüft. Passende vorhandene Figuren und Musik bewusst beibehalten. Vier große Laufzeitbilder zusammen um rund 88 % verkleinert.
-- [x] **Bekannte Ablaufprobleme beheben:** Zustandsrennen bei Laufwegen, mehrfach vergebene Duellbelohnungen, vorzeitig erreichbarer Knochen, verbrauchte Gegenstände, Wiederholungsaktionen und Unterbrechungen des Finales abgesichert. Automatisches Speichern und Fortsetzen ergänzt.
-- [x] **Spielbare Ausgaben erzeugen:** regulärer Web-Build, eigenständige HTML-Datei und portable Windows-EXE erfolgreich erstellt.
+Arbeitskopie: `F:\CLAUDE CODE F\FUN\DOG PEE POINT CLICK - Codex Karlsaue`, Branch `codex/karlsaue-expansion`. Der kleinste aktuelle Stand enthält sieben Orte, beide Inselwege und sichtbare Dialoge. Aktuelle Ortsfotos, eine konkrete Rückrufsequenz und tatsächliche ElevenLabs-Aufnahmen fehlen noch für den gewünschten Gesamtumfang.
 
-## Tatsächlich ausgeführte Prüfungen
+## Automatische Prüfungen
 
-### Automatisch
+Zuletzt bestätigter Stand von `npm test`:
 
-`npm test`: **91 Prüfungen bestanden**. Abgedeckt sind beide Reihenfolgen von Fell/Wiese, wiederholte Aktionen, Vertrauensvoraussetzungen, Gegenstandsverbrauch, alternative Taubenlösung, vorgezogene Stock-Socken-Kombination, vollständiger Fortschritt einschließlich regulärer Duellwertung und Belohnungen, Siege und Niederlagen aller Duellarten, abgeschlossene Duelle sowie gültige, beschädigte und nicht verfügbare Spielstandspeicherung.
+| Prüfung | Ergebnis | Was sie belegt |
+|---|---:|---|
+| `scripts/test-world.mjs` | **1.092 bestanden** | Alte Tor-Rätsel, alle drei-Runden-Ergebnisfolgen der Duelle, beide Welt-Lösungswege, NPC-Begegnungen, Quiz, Insel-Sperren, Spielstandmigration sowie bildbezogene Gehflächen und Pfade. |
+| `scripts/test-bridge.mjs` | **80 bestanden** | Simulierte Bewegung/Sprünge beider Hunde über fünf Plattformen bei 20–144 FPS und verschiedenen Absprungzeitpunkten; Zwischenstände, Eingabe-Toleranzen, getrennten Fortschritt und Pausenverhalten. |
+| `scripts/test-music.mjs` | **36 bestanden** | Passende Auswahl vorhandener lokaler Musik für Einstieg, Prüfungen, Duelle, sieben Orte und Ende; Existenz der gewählten Dateien. |
+| `scripts/validate-audio.mjs` | **55 bestanden** | Schnittstelle und Abbruchverhalten des Sprachspielers sowie strukturell passende Produktionsdaten. **0 Aufnahmen**, 16 Rollenprofile und 24 Geräusch-Briefs. |
 
-`npm run build` und `npm run build:exe`: erfolgreich, einschließlich TypeScript-Prüfung, Vite-Build und Windows-Paketierung. Das HTML im fertigen Electron-Archiv stimmt bytegenau mit der aktuellen eigenständigen HTML-Ausgabe überein. `git diff --check`: keine Fehler.
+Die Weltprüfung spielt beide Wetterwege auf Engine-Ebene bis zum Knochen durch: Frost sowie Kurbel-Rückweg über das Tor. Sie prüft auch verbrauchte Gegenstände, Fufus Schweigen, Morpheus ohne Duell, optionale Basti-/Frieda-Begegnungen, Fehler im Quiz und alte bzw. beschädigte Speicherstände. Der Knochen kann nicht mehr am Tor oder aus einer anderen Szene genommen werden.
 
-### Im Chromium-Browser
+Die Brückenprüfung ist eine **Simulation der tatsächlichen Bewegungslogik**. Sie belegt vollständige Sprungfolgen bei den getesteten Bildraten, keinen durchgehenden manuellen WASD-Abschluss. Die Musikprüfung ist keine vollständige Hörabnahme. Die Audio-Prüfung belegt ausdrücklich keine fertig erzeugten Stimmen oder Geräusche.
 
-Zwei vollständige Durchläufe bis zum Abspann mit verschiedenen Lösungen/Reihenfolgen:
+Die aktuelle Typprüfung, der Web-Build und `npm run build:exe` waren erfolgreich; dabei wurde auch die Einzel-HTML erzeugt. Zusätzlich bestanden **14/14 Prüfungen von `scripts/verify-package.mjs` ohne Fehler**. Sie bestätigen 27 Weltgrafiken innerhalb von 79 eingebetteten Medieninhalten. Die SHA-256-Abgleiche aller 27 Weltgrafiken stimmen; das aus der Portable-EXE gelesene `app.asar` entspricht dem gebauten Archiv, seine HTML entspricht der aktuellen Einzel-HTML. Die 24 geprüften privaten Referenzdateien wurden nicht als Originalbytes im Paket gefunden; es enthält keinen Rohfotoordner und keine externen Laufzeit-Assets. Dieser Paketnachweis ersetzt keinen tatsächlichen EXE-Spielstart.
 
-1. Fell zuerst, gegenseitiges Beschnüffeln, abgebrochener Laufweg, Stock-Socken-Kombination vor der Taube, Leckerli-Lösung, Neuladen und Fortsetzen, beide Duelle gewonnen, Knochen aufgenommen.
-2. Wiese zuerst, Stock zuerst an die Taube, spätere Kombination, absichtliche Niederlage mit anschließendem Wiederholen, regulärer Sieg und sechs Runden gegen Röchelieu, Toröffnung, Knochen und Abspann.
+## Tatsächliche Browser-Durchläufe
 
-Zusätzlich geprüft: kein Knochen vor dem Schließen des Siegesdialogs; sichtbarer Übergang zum Boss; keine zufälligen Unterbrechungen des Finales; korrekt geschichtete Duellfenster; geöffneter Durchgang ohne geschlossenes Tor aus der Vordergrundmaske; passendes Knochenformat; erhaltene Flauschwiese nach Fortsetzen.
+Im Desktop-Browser wurde die Oberfläche tatsächlich bedient:
 
-Desktopdarstellung und schmale Darstellung mit **390 × 844** geprüft, einschließlich Titel, Spielfläche, Inventar und Duell. Letzte mobile Änderung separat in der endgültigen HTML-Fassung kontrolliert: Figuren frei sichtbar, Erzählertext darunter, kein horizontaler Seitenüberlauf. Alle 15 beim Spielstart vorhandenen Bildelemente geladen. Keine externen Skript- oder Stylesheet-Verweise in dieser Ausgabe.
+1. Neues Spiel am Tor mit Flauschwiese und Tafel, gegenseitigem Vertrauen, Taubenlösung und Stock-Socken-Kombination.
+2. Mila mit zwei Rundensiegen und Röchelieu mit zwei Rundensiegen besiegt; danach zur Eiche gewechselt.
+3. Eichenhöhle betrachtet und Geocache-Hinweis gelesen.
+4. Kirschgarten besucht; eine falsche Quizantwort und anschließend alle drei richtigen Antworten ausprobiert.
+5. Schildkröten erstmals besucht.
+6. Basti mit Fufus Ausrede verabschiedet, Morpheus mit Gegenstand beobachtet und die Brombeeren mithilfe des Menschen gepflückt.
+7. Zu den Schildkröten zurückgekehrt, die Beeren eingesetzt, Frost freigeschaltet und die Frostbrücke angesehen.
 
-## Grenzen der Aussage
+Der Frostweg wurde im Browser noch nicht vollständig bis zum Abspann beendet. In einem zweiten tatsächlichen UI-Lauf wurde der Wasseruhr-Weg gewählt: Kurbel am Tor holen, zu den Schildkröten zurückkehren und das Wasser ablassen. Danach überquerten beide Hunde die trockene Brücke mit der Sprunghilfe, jeweils über vier weitere Steine. Der Übergang wartete auf beide Hunde. Gemeinsame Suche am Tempel und anschließendes Nehmen des Knochens führten zum Abspann: **7/7 Orte, zwei Duellsiege, kein Würdeverlust**.
 
-Eine absolute Fehlerfreiheit lässt sich nicht garantieren. Die beschriebenen Spielwege und Regressionen wurden geprüft; nicht jede denkbare Klickfolge wurde manuell gespielt. Die Windows-EXE wurde gebaut und ihr eingebetteter Inhalt geprüft, aber das native Fenster wurde in dieser Sitzung nicht bedient. Die eigenständige HTML-Datei wurde über einen lokalen HTTP-Server gestartet; ein separater Doppelklick-Test mit `file://` steht aus. Andere Browser, echte Mobilgeräte und ein vollständiger Durchlauf ausschließlich per Tastatur wurden nicht geprüft. Die Audioprüfung belegt technische Integrität, keine vollständige subjektive Hörabnahme.
+Ein echter Sprung mit W war im Browser sichtbar. D und der Hundwechsel mit Q wurden ausprobiert; Tab wechselte regulär den Fokus. Die vollständige Brückenüberquerung im Browser wurde mit Sprunghilfe erreicht. **Ein durchgehender manueller WASD-Abschluss ist noch offen.**
 
-## Ausgaben
+Speichern, Neuladen und Fortsetzen wurden mit erhaltenem Fortschritt im Wasseruhr-Weg ausprobiert. Der korrigierte Neustart im Abspann beginnt jetzt tatsächlich ein neues Spiel am Tor. Die Karte ließ sich mit Escape schließen, der Fokus kehrte zur zugehörigen Schaltfläche zurück.
 
-- `release/TessaUndFufu-Portable.exe` – portable Windows-Ausgabe, ca. 112 MB.
-- `dist-single/index.html` – eigenständige HTML-Ausgabe inklusive Medien, ca. 27 MB.
-- `dist/` – reguläre Web-Ausgabe.
-- `docs/ASSET_REVIEW.md` und `docs/asset-audit.json` – Asset-Entscheidungen und technische Bilddaten.
+Die **aktuelle Einzel-HTML** wurde zusätzlich über einen lokalen Server im Browser geprüft: Spielstart, gerenderte Szene mit Hunden und Flausch, Inventarbedienung und Einsatz des Fells auf der Wiese. Nach Neuladen und Fortsetzen blieb dieser Fortschritt erhalten. Die abgefragten Fehler- und Warnprotokolle waren leer. Dies ist eine Prüfung des gebauten Einzeldatei-Spiels; die vollständigen Handlungsdurchläufe oben fanden in der Entwicklungsfassung desselben Quellstands statt.
 
-Die Originalgrafiken bleiben erhalten. Es wurde nichts veröffentlicht und kein Git-Commit erstellt.
+## Schmale Ansicht und Entwicklungsbetrieb
+
+Bei **390 × 844 Pixeln** wurden Tor-Oberfläche, Inventar, Karte, Journal und Abspann angesehen und bedient. Beschriftungen, Platzverteilung und Abspann wurden verbessert. Dies war weder ein vollständiger mobiler Handlungsdurchlauf noch ein Test auf einem physischen Mobilgerät.
+
+Während eines Windows-Baus griff der Entwicklungsserver auf eine gesperrte temporäre Datei unter `release/` zu und brach ab. Erzeugte Ausgaben und Arbeitsdateien wurden von seiner Dateiüberwachung ausgeschlossen. Beim Folge-Build war die Spielseite weiterhin mit HTTP 200 erreichbar.
+
+## Grafik und Interaktionsflächen
+
+**27 Higgsfield-Grafiken** sind tatsächlich integriert und wurden visuell angesehen: 10 WebP-Dateien und 17 PNG-Dateien, darunter zwei Laufatlanten für Tessa und Fufu. Sie umfassen die neuen Ortskulissen, Frost-/Trockenvarianten, Figuren, Porträts, Titel und Ende. Produktionsprovenienz und technische Grafikprüfungen stehen in [WORLD_ART.md](WORLD_ART.md).
+
+Hotspots wurden an die sichtbaren Formen angepasst: tatsächliche Baumhöhle, Schildkröten auf dem Holz, Waschbär auf dem Ast, Tempel und Nische. Gehflächen folgen dem Vorderweg und dem schrägen Schildkrötenufer; ein pauschaler Boden ab gleicher Bildhöhe würde Wasserlaufen erlauben. Automatisch geprüft wurden die empfohlenen Eintrittspunkte, unerlaubte Wasser-/Buschpunkte und die Zwischenpunkte aller Wege zu den neuen Interaktionszielen.
+
+Zusammengesetzte Szenen wurden im Browser geprüft und korrigiert: Figuren auf festem Boden, Größen und Fußpositionen, Seniorinnenleine, Richtung des Radfahrers, Schild vor dem Flausch und die Laufphasen beider Hunde. Die ältere Kirschgarten-Vorlage und die vorläufige Brombeer-Kulisse müssen noch gegen Dennis’ neue Ortsfotos geprüft werden. Die Brückengestalt bleibt eine freie Spielrekonstruktion; nur die Süd-Nord-Orientierung ist persönlich bestätigt. Siehe [Quellen und Grenzen](WORLD_SOURCES.md).
+
+## Erfolgs- und Abnahmestand
+
+- [x] Sieben verbundene Orte, beide Lösungswege und wichtige Zugangssperren automatisch prüfen.
+- [x] Wasseruhr-Weg im Browser mit beiden Hunden und Sprunghilfe bis zum Knochen und Abspann spielen.
+- [x] Echten Tastatursprung, Hundwechsel, regulären Fokuswechsel sowie Speichern/Fortsetzen und Neustart ausprobieren.
+- [x] 27 Higgsfield-Grafiken integrieren und die beschriebenen Szenen-, Figuren- und Laufdarstellungen prüfen.
+- [x] Tor, Inventar, Karte, Journal und Abspann in der schmalen Browseransicht prüfen und verbessern.
+- [x] Aktuelle Web-, Einzel-HTML- und Windows-Ausgaben erfolgreich bauen.
+- [x] Einzel-HTML im Browser mit Inventaraktion und Fortsetzen prüfen; alle 14 separaten Paketprüfungen bestehen.
+- [ ] Frostweg in der Oberfläche vollständig bis zum Abspann spielen.
+- [ ] Brücke mit durchgehender manueller WASD-Bedienung abschließen.
+- [ ] Vollständigen mobilen Durchlauf auf einem echten Gerät prüfen.
+- [ ] Tatsächlichen Start und Spielbetrieb der Windows-EXE prüfen.
+- [ ] Aktuelle Kirschgarten-/Brombeerfotos einarbeiten und die Übereinstimmung mit den realen Orten nachvollziehbar prüfen.
+- [ ] Dennis’ situative Rückruf-Regie erheben, als tatsächliches Spielsystem umsetzen und prüfen. Das gegenwärtige optionale Beobachtungsquiz besitzt dieses System noch nicht.
+- [ ] Echte ElevenLabs-Stimmen und SFX erzeugen, mit Texten/Sprechern abgleichen, technisch dekodieren und hören; danach tatsächliche Offline-Abdeckung nachweisen.
+
+## Fertige Dateien und Grenzen
+
+Der aktuelle Web- und Windows-Bau war erfolgreich. Erzeugte Dateien:
+
+- Web: `F:\CLAUDE CODE F\FUN\DOG PEE POINT CLICK - Codex Karlsaue\dist\index.html`.
+- Einzel-HTML: `F:\CLAUDE CODE F\FUN\DOG PEE POINT CLICK - Codex Karlsaue\dist-single\index.html`.
+- Windows: `F:\CLAUDE CODE F\FUN\DOG PEE POINT CLICK - Codex Karlsaue\release\TessaUndFufu-Portable.exe`.
+
+Die geprüfte Einzel-HTML umfasst **36.692.142 Bytes**, die geprüfte EXE **118.830.224 Bytes**. Diese Größen gehören zum aktuellen erfolgreichen Bau. Einzel-HTML-Browserprüfung und 14 separate Paketprüfungen sind oben dokumentiert. Das tatsächliche Starten und Spielen im Windows-EXE-Fenster wurde **noch nicht geprüft**.
+
+Automatische Prüfungen decken konkrete Logikfälle ab, keine beliebigen Klickfolgen oder alle Geräte. Die vollständige ElevenLabs-Produktion ist weiterhin offen; [Produktionsstand](ELEVENLABS_PRODUCTION.md) und [Claude-Code-Auftrag](CLAUDE_AUDIO_PROMPT.md) benennen den vorgesehenen Übergabeweg. Der Auftrag ist vorbereitet, wurde aber noch nicht an Claude Code gesendet. Es gibt **0 neue ElevenLabs-Aufnahmen**, somit auch keine abgeschlossene Hörabnahme. Das Gesamtziel wird durch diese bestandenen Zwischenprüfungen nicht als abgeschlossen markiert.
