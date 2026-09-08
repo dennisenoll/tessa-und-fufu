@@ -36,6 +36,10 @@ export const VERB_ORDER: Verb[] = [
 ];
 
 export const ITEMS: Record<string, InventoryItem> = {
+  knochen: {
+    id: 'knochen', name: 'Der legendäre Knochen von Kassel', glyph: 'KN', color: '#f4d57a',
+    description: 'So viel Aufwand für einen Knochen. Tessa würde es wieder tun. Fufu hat bereits eine Beschwerde formuliert.',
+  },
   'tessa-fell': {
     id: 'tessa-fell',
     name: 'Tessas FLAUSCHE-Fell',
@@ -627,8 +631,8 @@ export const BELL_DUEL_EASY: BellDuelPair[] = [
     difficulty: 'easy',
   },
   {
-    provocation: 'Ich traf gestern Waschbären mit mehr Würde als wie Du hast.',
-    correctCounter: 'Dann wohl wieder beim Familientreffen am Baumkreis Du bist.',
+    provocation: 'Selbst die Waschbären am Baumkreis haben mehr Würde als du.',
+    correctCounter: 'Schön, dass du dich endlich wieder mit deiner Familie triffst.',
     difficulty: 'easy',
   },
   {
@@ -643,7 +647,7 @@ export const BELL_DUEL_EASY: BellDuelPair[] = [
   },
   {
     provocation: 'Ich habe in jeder Hundeschule eine Akte.',
-    correctCounter: 'Klar. Unter Sonderpädagogik.',
+    correctCounter: 'Unter „Bitte nicht erneut aufnehmen“.',
     difficulty: 'easy',
   },
   {
@@ -740,6 +744,7 @@ export const BELL_DUEL_RHYME: BellDuelPair[] = [
 ];
 
 export const BELL_DUEL_BOSS: BellDuelPair[] = [
+  { provocation: 'Khrrr… Ich kämpfe mit der Eleganz eines königlichen Stiers.', correctCounter: 'Oh, wie passend. Du kämpfst wie eine Kuh.', difficulty: 'boss' },
   {
     provocation:
       'Khrrr... Ihr seid das Plädoyer einer Generation ohne Metier.',

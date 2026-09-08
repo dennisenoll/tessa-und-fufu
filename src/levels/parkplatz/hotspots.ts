@@ -4,7 +4,7 @@ export const parkplatzHotspots: HotspotDefinition[] = [
   {
     id: 'wiese',
     name: 'Wiese',
-    rect: { x: 0, y: 28.8, w: 21.7, h: 27.4 },
+    rect: { x: 0, y: 48, w: 21.7, h: 27 },
     interactAt: { x: 16, y: 75 },
   },
   {

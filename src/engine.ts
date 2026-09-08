@@ -38,7 +38,7 @@ export function createInitialState(): GameState {
     pending: null,
     actionLine: 'Geh hin und schnüffel.',
     narration:
-      'Tessa und Fufu stehen vor dem verschlossenen Tor. Dahinter: der Park. Tief darin, der legendäre Knochen von Kassel. Aber irgendetwas an der Wiese ist heute auffällig wenig.',
+      'Hinter dem Tor: der legendäre Knochen von Kassel. Davor: eine Wiese ohne Flausch. Tessa hält das für einen Missstand. Fufu hält Tessa für die zuständige Behörde.',
     narrationSpeaker: 'narrator',
     questStage: 0,
     passantTalkedRight: false,
@@ -157,8 +157,8 @@ export function buildDuel(
     opponentName,
     pairs,
     currentIndex: 0,
-    playerDignity: 3,
-    opponentDignity: 3,
+    playerDignity: opponent === 'röchelieu' ? 6 : 3,
+    opponentDignity: opponent === 'röchelieu' ? 6 : 3,
     options,
     correctIndex,
     perfect: true,
@@ -171,6 +171,9 @@ export function answerDuel(
   optionIndex: number,
 ): { newDuel: BellDuelState; correct: boolean } {
   if (!state.duel) throw new Error('No duel active');
+  if (state.duel.finished || !Number.isInteger(optionIndex) || optionIndex < 0 || optionIndex >= state.duel.options.length) {
+    return { newDuel: state.duel, correct: false };
+  }
   const duel = { ...state.duel };
   const correct = optionIndex === duel.correctIndex;
 
@@ -220,6 +223,34 @@ function tessaOnly(): ActionResult {
     narration:
       'Nur Tessa beherrscht den majestätischen Blick. Wechsle die Hundepersönlichkeit.',
   };
+}
+
+/** Commit rewards only when the player dismisses the result, so the gate
+ * opens on the visible stage rather than behind the duel overlay. */
+export function settleDuel(state: GameState): GameState {
+  const duel = state.duel;
+  if (!duel?.finished) return state;
+  let next: GameState = { ...state, duel: null, nextRandomEventAt: Date.now() + 15000 };
+  if (duel.finished === 'win') {
+    const achievements = [...next.achievementsUnlocked];
+    if (duel.perfect && !achievements.includes('würde-verteidigt')) achievements.push('würde-verteidigt');
+    next = { ...next, bellDuelsWon: next.bellDuelsWon + 1 };
+    if (duel.opponent === 'röchelieu') {
+      for (const id of ['röchelieu-überröchelt', 'tor-zur-welt']) if (!achievements.includes(id)) achievements.push(id);
+      next = { ...next, röchelieuDefeated: true, röchelieuActive: false, röchelieuPending: false,
+        gateOpen: true, knochenVisible: true, questStage: 4, currentRandomEvent: null,
+        inventory: [...new Set([...next.inventory, 'mopsorden'])],
+        narration: '„Khrrr… Ihr dürft passieren.“ Das Tor schwingt auf. Dahinter glitzert der Knochen. Fufu: „Für einen Türsteher ziemlich gesprächig.“',
+        narrationSpeaker: 'narrator',
+        toast: { id: Date.now(), text: ACHIEVEMENT_LABELS['röchelieu-überröchelt'] } };
+    } else {
+      next = { ...next, normalDuelWon: true, currentRandomEvent: null,
+        narration: 'Der fremde Hund sucht das Weite. Tessa: „War das zu hart?“ Fufu: „Nur für sein Selbstbild.“', narrationSpeaker: 'narrator',
+        toast: duel.perfect ? { id: Date.now(), text: ACHIEVEMENT_LABELS['würde-verteidigt'] } : next.toast };
+    }
+    next = { ...next, achievementsUnlocked: achievements };
+  }
+  return { ...next, ...checkQuestProgress(next) };
 }
 
 function fufuOnly(): ActionResult {
@@ -690,9 +721,11 @@ function resolveTake(
   if (!hot) return { narration: pickRandom(VERB_FAILS.take) };
 
   if (id === 'knochen' && hot.take) {
+    if (!state.gateOpen || !state.knochenVisible) return { narration: 'Erst das Tor. Dann der Ruhm. Dann der Knochen.' };
     return {
       narration: hot.take.narration,
       sfx: 'pickup',
+      addItem: 'knochen',
       endGame: true,
     };
   }
@@ -839,8 +872,14 @@ function resolveUse(
   state: GameState,
 ): ActionResult {
   if (!a || !b) return { narration: pickRandom(VERB_FAILS.use) };
+  if ((aKind === 'item' && !state.inventory.includes(a)) || (bKind === 'item' && !state.inventory.includes(b))) {
+    return { narration: 'Das liegt nicht mehr im Inventar. Selbst Philosophie braucht Material.' };
+  }
   const combo = findCombo(a, b);
   if (combo) {
+    if (combo.effect?.startDuel && !state.achievementsUnlocked.includes('gegenseitiges-vertrauen')) {
+      return { narration: 'Fufu: „Erst beschnüffeln wir einander. Beide. Dann zerlegen wir fremde Egos.“', sfx: 'click' };
+    }
     if (combo.requiresDog && combo.requiresDog !== state.activeDog) {
       return {
         narration: `Diese Aktion bleibt ${
@@ -865,7 +904,9 @@ function resolveUse(
     if (eff.setFlag) result.setFlag = eff.setFlag;
     if (eff.endGame) result.endGame = true;
 
-    if (a === 'tessa-fell' && b === 'wiese') {
+    if ((a === 'tessa-fell' && b === 'wiese') || (b === 'tessa-fell' && a === 'wiese')) {
+      // More fluff is an Easter egg, never another chapter transition.
+      result.questAdvance = state.questStage === 0 ? 1 : undefined;
       const newCount = state.fellWieseCount + 1;
       const fluffNext = Math.min(100, state.fluffLevel + 30);
       result.setFlag = {

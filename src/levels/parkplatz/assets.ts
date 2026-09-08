@@ -1,7 +1,7 @@
 import { AssetManifest, AssetManifestEntry } from '../../types';
 
 const assetUrls = import.meta.glob<string>(
-  '../../assets/*.{png,jpg,svg}',
+  ['../../assets/*.{png,svg,webp}', '!../../assets/scene-bg.png', '!../../assets/scene-bg-gate-open.png', '!../../assets/fx-flauschwiese.png', '!../../assets/title-higgsfield.webp', '!../../assets/*checker.png', '!../../assets/title-higgsfield.png', '!../../assets/item-hybrid.png'],
   { eager: true, query: '?url', import: 'default' },
 );
 
@@ -13,7 +13,7 @@ export function resolveAssetUrl(filename: string): string | null {
 const entries: AssetManifestEntry[] = [
   {
     key: 'scene-bg',
-    path: 'scene-bg.png',
+    path: 'scene-bg.webp',
     kind: 'background',
     required: true,
     fallback: 'hide',
@@ -24,7 +24,7 @@ const entries: AssetManifestEntry[] = [
     // scene-bg, opacity gated by state.gateOpen. Optional: if missing, the
     // game falls back to the static gate-in-bg look.
     key: 'scene-bg-gate-open',
-    path: 'scene-bg-gate-open.png',
+    path: 'scene-bg-gate-open.webp',
     kind: 'background',
     required: false,
     fallback: 'hide',
@@ -119,7 +119,7 @@ const entries: AssetManifestEntry[] = [
     kind: 'prop',
     required: false,
     fallback: 'svg-placeholder',
-    sprite: { anchorX: 0.5, anchorY: 1.0, defaultScale: 1.7 },
+    sprite: { anchorX: 0.5, anchorY: 1.0, defaultScale: 0.75 },
   },
   {
     key: 'prop-kaffeebecher-dropped',
@@ -140,7 +140,7 @@ const entries: AssetManifestEntry[] = [
 
   {
     key: 'fx-flauschwiese',
-    path: 'fx-flauschwiese.png',
+    path: 'fx-flauschwiese.webp',
     kind: 'fx',
     required: false,
     fallback: 'hide',

@@ -1,3 +1,6 @@
+> **Aktueller Stand: Überarbeitung vom 7. September 2026.** Maßgeblich sind jetzt README.md, docs/QA.md und docs/ASSET_REVIEW.md. Die folgenden älteren Übergaben sind Projektgeschichte und enthalten überholte Aufgabenlisten.
+>
+> Neu: Higgsfield-Titelszene, sichtbare Flauschwiese, responsive Darstellung, korrekt geschichtete Dialoge/Vordergrundmaske, direkt anklickbare NPCs, dauerhafte Prüfungsgegner, automatische Speicherstände, abbruchfeste Aktionen, symmetrische Fell-Kombination, sechs Würdepunkte und abwechselnde Hunde im Bossduell. Belohnungen und Toröffnung werden mit `settleDuel` erst beim Schließen des Siegesdialogs übernommen. Tests: `npm test`.
 # Handoff — Tessa & Fufu
 
 Dieses Dokument ist die **Eintrittstür für jeden neuen Claude-Code-Chat**, der

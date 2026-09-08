@@ -8,6 +8,7 @@ interface Props {
   spec?: SpriteSpec;
   position: Point;
   depth: DepthAnchors;
+  viewportScale?: number;
   flipped?: boolean;
   speech?: string;
   fallbackLabel?: string;
@@ -26,6 +27,7 @@ export function NPCSprite({
   spec,
   position,
   depth,
+  viewportScale = 1,
   flipped,
   speech,
   fallbackLabel,
@@ -52,7 +54,7 @@ export function NPCSprite({
   }, [floating, floatFrom?.x, floatFrom?.y, floatTo?.x, floatTo?.y, floatDurationMs]);
 
   const effectivePos = floating ? floatPos : position;
-  const scale = depthScale(effectivePos.y, depth) * (spec?.defaultScale ?? 1);
+  const scale = depthScale(effectivePos.y, depth) * (spec?.defaultScale ?? 1) * viewportScale;
   const label = fallbackLabel ?? id.replace(/-/g, ' ').toUpperCase();
 
   // Bei Float: Lauf-Richtung aus spawn→exit, nicht aus flipped-Prop
@@ -78,6 +80,10 @@ export function NPCSprite({
   return (
     <div
       className={`npc-sprite ${floating ? 'npc-floating' : ''}`}
+      role={onPick ? 'button' : undefined}
+      tabIndex={onPick ? 0 : undefined}
+      aria-label={onPick ? label : undefined}
+      onKeyDown={(e) => { if (onPick && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); onPick(); } }}
       style={containerStyle}
       onClick={
         onPick

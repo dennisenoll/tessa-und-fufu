@@ -21,7 +21,7 @@ export function Inventory({
   const status = useAssetStatus(parkplatzAssets);
   const slots = 8;
   const filler: (string | null)[] = new Array(Math.max(0, slots - inventory.length)).fill(null);
-  const display: (string | null)[] = [...inventory, ...filler].slice(0, slots);
+  const display: (string | null)[] = [...inventory, ...filler];
 
   return (
     <div className="inventory">

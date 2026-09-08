@@ -1226,3 +1226,110 @@ body {
     font-size: 16px;
   }
 }
+
+/* Adventure polish: readable stage, restrained brass-and-ink interface. */
+:root { --panel-bg: #192329; --panel-border: #52615d; --highlight: #f4d57a; }
+button:focus-visible, [role="button"]:focus-visible { outline: 3px solid #ffe79e; outline-offset: 3px; }
+.game-shell { height: 100dvh; }
+.scene { filter: none; }
+.scene-vignette { position: absolute; inset: 0; pointer-events: none; z-index: 1; box-shadow: inset 0 0 80px #13201866; }
+.fluffy-lawn { position: absolute; left: 7%; top: 49%; width: 18%; height: 22%; object-fit: contain; pointer-events: none; z-index: 1; animation: fluff-arrives 1s ease-out both; }
+@keyframes fluff-arrives { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+.puddle-ripples { position: absolute; left: 26%; top: 80%; width: 15%; height: 7%; border: 1px solid #bddde738; border-radius: 50%; pointer-events: none; z-index: 1; animation: ripple 7s ease-out infinite; }
+@keyframes ripple { 0% { opacity: 0; transform: scale(.3); } 30% { opacity: .7; } 100% { opacity: 0; transform: scale(1); } }
+.narrator-overlay { z-index: 1800; pointer-events: none; border: 1px solid #cfb77788; border-radius: 5px; background: #101b23eb; font-family: Georgia, serif; font-size: clamp(15px, 1.5vw, 21px); line-height: 1.4; }
+.bottom-row { grid-template-columns: 1fr 1.25fr 1.1fr; flex: 0 0 auto; height: 235px; min-height: 0; }
+.portraits { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; min-width: 0; }
+.portrait { flex: initial; padding: 4px; min-width: 0; flex-direction: row; justify-content: center; gap: 8px; }
+.portrait-img { width: 58px; height: 65px; margin: 0; background-color: transparent; }
+.settings-stack { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+.quest-hint { grid-column: 1 / -1; font-size: 15px; line-height: 1.35; overflow: auto; }
+.verb-btn, .settings-btn { background: #243238; border: 1px solid #53615e; border-radius: 3px; }
+.verb-btn { font-family: inherit; font-size: 15px; }
+.inventory { overflow-y: auto; min-width: 0; }
+.inv-name { font-size: 12px; line-height: 1.2; }
+.hotspot:focus-visible { background: #f4d57a22; }
+.title-screen { min-height: 100dvh; position: relative; background-size: cover; background-position: center; display: flex; align-items: center; overflow-y: auto; }
+.title-screen::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0b2024f5 0%, #0b2024dc 25%, #0b202440 58%, transparent 80%); }
+.title-copy { position: relative; width: min(570px, 48%); margin: 5vh 6vw 10vh; }
+.eyebrow { color: #d0bc88; font: 11px/1.6 monospace; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 22px; }
+.title-copy h1 { color: #ffe0a1; font: bold clamp(45px, 6vw, 90px)/.95 Georgia, serif; letter-spacing: -3px; text-shadow: 3px 5px 0 #102122; }
+.title-copy h1 span { display: block; }
+.title-copy h2 { font: 20px/1.5 Georgia, serif; color: #f0cc85; margin: 20px 0; }
+.title-copy > p:not(.eyebrow) { font: 17px/1.6 Georgia, serif; max-width: 410px; }
+.title-copy blockquote { border-left: 2px solid #bda164; padding-left: 18px; margin: 26px 0; font: italic 18px/1.7 Georgia, serif; }
+.title-copy blockquote span { color: #c0bca6; font-size: 13px; }
+.start-adventure { background: #eec979; border: 2px solid #fbe3a9; color: #183033; font: bold 20px Georgia, serif; padding: 16px 34px; box-shadow: 0 4px 0 #846038; cursor: pointer; }
+.start-adventure:hover { background: #ffe1a1; transform: translateY(-1px); }
+.title-copy .title-instructions { margin-top: 22px; color: #bcc4b8; font-size: 13px !important; }
+.title-footer { position: absolute; bottom: 20px; left: 6vw; font: 11px monospace; color: #c7c5aa; letter-spacing: 1px; }
+@media (max-width: 800px) {
+  html, body, #root { overflow: auto; }
+  .game-shell { min-height: 100dvh; height: auto; }
+  .scene-wrap { flex: none; min-height: 0; height: 56.25vw; }
+  .bottom-row { height: auto; grid-template-columns: 1fr 1fr; }
+  .portraits { grid-column: 1 / -1; grid-template-columns: 1fr 1fr 2fr; }
+  .settings-stack { grid-column: auto; }
+  .verb-bar, .inventory { min-height: 220px; }
+  .title-copy { width: 80%; margin: 8vh 7vw 12vh; }
+  .title-screen::before { background: #0b2024c7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+.duel-rule { color: #d6c394; text-align: center; padding: 12px; font: 15px/1.4 Georgia, serif; }
+.duel-reply { padding: 20px; font: 20px/1.5 Georgia, serif; }
+.duel-feedback { color: #d6c394; font-size: 16px; margin: 20px 0; }
+.scene-wrap { container-type: size; }
+.scene { width: min(100cqw, calc(100cqh * 16 / 9)); height: min(100cqh, calc(100cqw * 9 / 16)); margin: auto; }
+.inv-slot, .verb-btn, .settings-btn { font-family: ui-monospace, Consolas, monospace; }
+.inv-name { font-size: 12px; }
+.new-adventure { display: block; background: transparent; color: #ded2b6; border: 0; border-bottom: 1px solid #ad9976; padding: 10px 0; margin-top: 15px; cursor: pointer; font: 14px Georgia, serif; }
+.action-line-wrap { position: relative; padding-right: 115px; }
+.save-indicator { position: absolute; right: 12px; color: #95bda5; font: 10px ui-monospace, monospace; }
+
+.quest-hint summary { cursor: pointer; color: #f4d57a; padding: 3px 0; }
+.quest-hint p { padding-top: 8px; }
+/* Keep all scene depth layers below dialogs, regardless of sprite depth. */
+.scene-wrap { isolation: isolate; }
+.duel-side.opponent .duel-name { color: #f2b69b; }
+.duel-frame { max-height: 90dvh; overflow-y: auto; }
+.inv-name { -webkit-line-clamp: unset; display: block; hyphens: none; }
+@media (max-width: 600px) {
+  .portraits { grid-template-columns: 1fr 1fr; }
+  .settings-stack { grid-column: 1 / -1; }
+  .inventory { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 300px; }
+  .verb-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .verb-btn { font-size: 12px; overflow-wrap: anywhere; min-height: 44px; }
+  .action-line { font-size: 10px; letter-spacing: 0; }
+  .narrator-overlay { font-size: 12px; padding: 7px; left: 2%; right: 2%; }
+  .duel-frame { width: 96vw; padding: 10px; }
+  .duel-name { font-size: 10px; }
+  .duel-header { gap: 8px; }
+  .duel-provocation { padding: 12px; font-size: 17px; }
+  .duel-option { font-size: 16px; padding: 12px; }
+  .dignity-orb { width: 12px; height: 12px; }
+}
+@media (max-width: 800px) {
+  .bottom-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .verb-bar { min-width: 0; }
+}
+@media (max-width: 600px) {
+  .verb-bar { grid-template-rows: repeat(5, minmax(44px, 1fr)); }
+  .inventory { grid-template-rows: none; grid-auto-rows: 76px; }
+}
+@media (max-width: 600px) {
+  .inventory { grid-auto-rows: 112px; }
+  .inv-icon-wrap img, .inv-icon-wrap .item-icon-fallback { max-width: 32px; max-height: 32px; }
+  .inv-name { font-size: 11px; line-height: 1.25; }
+}
+
+.scene { overflow: hidden; }
+.bell-duel-overlay .duel-side.opponent .duel-name { color: #f2b69b; }
+
+.mobile-narration { display: none; }
+@media (max-width: 600px) {
+  .scene .narrator-overlay { display: none; }
+  .mobile-narration { display: block; background: #132129; border-bottom: 1px solid #cfb77788; padding: 10px 12px; font: 14px/1.4 Georgia, serif; }
+}

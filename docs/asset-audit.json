@@ -1,0 +1,1010 @@
+[
+  {
+    "file": "app-icon.ico",
+    "width": 256,
+    "height": 256,
+    "bytes": 126103,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      9,
+      9,
+      247,
+      247
+    ]
+  },
+  {
+    "file": "fufu-bark.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 53233,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      26,
+      20,
+      238,
+      237
+    ]
+  },
+  {
+    "file": "fufu-idle.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 55725,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      24,
+      17,
+      239,
+      237
+    ]
+  },
+  {
+    "file": "fufu-portrait.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 54915,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      39,
+      22,
+      193,
+      240
+    ]
+  },
+  {
+    "file": "fufu-walk-down.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 33722,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      67,
+      28,
+      168,
+      231
+    ]
+  },
+  {
+    "file": "fufu-walk-right.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 48839,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      18,
+      30,
+      244,
+      223
+    ]
+  },
+  {
+    "file": "fufu-walk-up.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 24185,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      89,
+      23,
+      158,
+      223
+    ]
+  },
+  {
+    "file": "fufu.jpg",
+    "width": 1280,
+    "height": 960,
+    "bytes": 125328,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      1280,
+      960
+    ]
+  },
+  {
+    "file": "fx-flauschwiese.png",
+    "width": 1024,
+    "height": 512,
+    "bytes": 711842,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      51,
+      66,
+      974,
+      444
+    ]
+  },
+  {
+    "file": "fx-flauschwiese.webp",
+    "width": 1024,
+    "height": 512,
+    "bytes": 59968,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      51,
+      66,
+      974,
+      444
+    ]
+  },
+  {
+    "file": "gate-left.png",
+    "width": 512,
+    "height": 1024,
+    "bytes": 395622,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      21,
+      52,
+      512,
+      955
+    ]
+  },
+  {
+    "file": "gate-right.png",
+    "width": 512,
+    "height": 1024,
+    "bytes": 401536,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      0,
+      52,
+      491,
+      955
+    ]
+  },
+  {
+    "file": "item-becher-checker.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2081,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      128,
+      128
+    ]
+  },
+  {
+    "file": "item-becher.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 1617,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      37,
+      0,
+      94,
+      117
+    ]
+  },
+  {
+    "file": "item-fufu-blick-v3-checker.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 17665,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      128,
+      128
+    ]
+  },
+  {
+    "file": "item-fufu-blick.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 17669,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      6,
+      23,
+      126,
+      113
+    ]
+  },
+  {
+    "file": "item-hybrid-checker.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2760,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      128,
+      128
+    ]
+  },
+  {
+    "file": "item-hybrid.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2022,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      21,
+      24,
+      107,
+      117
+    ]
+  },
+  {
+    "file": "item-knochen-checker.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2727,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      128,
+      128
+    ]
+  },
+  {
+    "file": "item-knochen.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2055,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      19,
+      20,
+      111,
+      116
+    ]
+  },
+  {
+    "file": "item-kotbeutel-checker.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2735,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      128,
+      128
+    ]
+  },
+  {
+    "file": "item-kotbeutel.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2100,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      33,
+      12,
+      96,
+      117
+    ]
+  },
+  {
+    "file": "item-leckerli-checker.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2942,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      128,
+      128
+    ]
+  },
+  {
+    "file": "item-leckerli.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2136,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      16,
+      27,
+      114,
+      109
+    ]
+  },
+  {
+    "file": "item-mopsorden-checker.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2960,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      128,
+      128
+    ]
+  },
+  {
+    "file": "item-mopsorden.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2407,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      32,
+      16,
+      97,
+      124
+    ]
+  },
+  {
+    "file": "item-socke-checker.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2482,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      128,
+      128
+    ]
+  },
+  {
+    "file": "item-socke.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 1860,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      30,
+      12,
+      102,
+      116
+    ]
+  },
+  {
+    "file": "item-stock-checker.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 3501,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      128,
+      128
+    ]
+  },
+  {
+    "file": "item-stock-socken-hybrid.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2022,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      21,
+      24,
+      107,
+      117
+    ]
+  },
+  {
+    "file": "item-stock.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2642,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      25,
+      5,
+      121,
+      114
+    ]
+  },
+  {
+    "file": "item-tessa-fell-checker.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 28350,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      256,
+      256
+    ]
+  },
+  {
+    "file": "item-tessa-fell.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 21994,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      10,
+      8,
+      118,
+      120
+    ]
+  },
+  {
+    "file": "npc-dackel.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 74309,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      9,
+      23,
+      256,
+      217
+    ]
+  },
+  {
+    "file": "npc-fremderhund.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 91904,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      18,
+      8,
+      239,
+      247
+    ]
+  },
+  {
+    "file": "npc-jogger.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 46314,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      44,
+      5,
+      205,
+      228
+    ]
+  },
+  {
+    "file": "npc-kind.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 88713,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      64,
+      6,
+      194,
+      248
+    ]
+  },
+  {
+    "file": "npc-labrador.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 88096,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      6,
+      25,
+      244,
+      226
+    ]
+  },
+  {
+    "file": "npc-passant.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 43231,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      74,
+      22,
+      175,
+      232
+    ]
+  },
+  {
+    "file": "npc-postbote.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 87349,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      33,
+      12,
+      223,
+      244
+    ]
+  },
+  {
+    "file": "npc-radfahrer.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 44600,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      72,
+      26,
+      188,
+      215
+    ]
+  },
+  {
+    "file": "npc-roechelieu.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 100101,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      21,
+      33,
+      246,
+      234
+    ]
+  },
+  {
+    "file": "npc-seniorin.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 55410,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      62,
+      8,
+      256,
+      252
+    ]
+  },
+  {
+    "file": "npc-taube.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 91885,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      48,
+      23,
+      224,
+      254
+    ]
+  },
+  {
+    "file": "prop-kaffeebecher-dropped.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 75736,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      16,
+      48,
+      243,
+      207
+    ]
+  },
+  {
+    "file": "prop-knochen.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 86944,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      22,
+      34,
+      235,
+      212
+    ]
+  },
+  {
+    "file": "prop-mysterioese-socke.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 87205,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      4,
+      22,
+      247,
+      228
+    ]
+  },
+  {
+    "file": "scene-bg-gate-open.png",
+    "width": 1672,
+    "height": 941,
+    "bytes": 4027782,
+    "alpha_extrema": [
+      220,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      1672,
+      941
+    ]
+  },
+  {
+    "file": "scene-bg-gate-open.webp",
+    "width": 1672,
+    "height": 941,
+    "bytes": 465182,
+    "alpha_extrema": [
+      220,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      1672,
+      941
+    ]
+  },
+  {
+    "file": "scene-bg.png",
+    "width": 1672,
+    "height": 941,
+    "bytes": 2741563,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      1672,
+      941
+    ]
+  },
+  {
+    "file": "scene-bg.webp",
+    "width": 1672,
+    "height": 941,
+    "bytes": 517106,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      1672,
+      941
+    ]
+  },
+  {
+    "file": "scene-foreground-occlusion-checker.png",
+    "width": 1672,
+    "height": 941,
+    "bytes": 432153,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      1672,
+      941
+    ]
+  },
+  {
+    "file": "scene-foreground-occlusion.png",
+    "width": 1672,
+    "height": 941,
+    "bytes": 440165,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      94,
+      157,
+      1655,
+      722
+    ]
+  },
+  {
+    "file": "scene.jpg",
+    "width": 960,
+    "height": 1280,
+    "bytes": 320611,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      960,
+      1280
+    ]
+  },
+  {
+    "file": "tessa-bark.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 73171,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      10,
+      31,
+      246,
+      227
+    ]
+  },
+  {
+    "file": "tessa-idle.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 77781,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      6,
+      29,
+      250,
+      231
+    ]
+  },
+  {
+    "file": "tessa-portrait.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 95133,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      40,
+      30,
+      240,
+      240
+    ]
+  },
+  {
+    "file": "tessa-walk-down.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 48727,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      51,
+      13,
+      187,
+      243
+    ]
+  },
+  {
+    "file": "tessa-walk-right.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 71368,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      5,
+      35,
+      250,
+      227
+    ]
+  },
+  {
+    "file": "tessa-walk-up.png",
+    "width": 256,
+    "height": 256,
+    "bytes": 29845,
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "content_bbox": [
+      85,
+      22,
+      163,
+      231
+    ]
+  },
+  {
+    "file": "tessa.jpg",
+    "width": 960,
+    "height": 1280,
+    "bytes": 208663,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      960,
+      1280
+    ]
+  },
+  {
+    "file": "title-higgsfield.png",
+    "width": 2752,
+    "height": 1536,
+    "bytes": 10306624,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      2752,
+      1536
+    ]
+  },
+  {
+    "file": "title-higgsfield.webp",
+    "width": 2752,
+    "height": 1536,
+    "bytes": 1120136,
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "content_bbox": [
+      0,
+      0,
+      2752,
+      1536
+    ]
+  }
+]

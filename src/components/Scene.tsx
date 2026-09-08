@@ -52,6 +52,15 @@ export function Scene({
   onEditModeChange,
 }: Props) {
   const status = useAssetStatus(parkplatzAssets);
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const [viewportScale, setViewportScale] = useState(1);
+  useEffect(() => {
+    const node = sceneRef.current;
+    if (!node) return;
+    const observer = new ResizeObserver(() => setViewportScale(Math.min(1, node.clientWidth / 800)));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   const bgUrl = getAssetUrl(status, 'scene-bg') ?? SCENE_URL;
   const bgOpenUrl = getAssetUrl(status, 'scene-bg-gate-open');
   const [bgError, setBgError] = useState(false);
@@ -74,10 +83,10 @@ export function Scene({
     prevGateOpen.current = state.gateOpen;
   }, [state.gateOpen]);
 
-  const tessaScale = depthScale(tessaWalk.position.y, parkplatzLevel.depth);
-  const fufuScale = depthScale(fufuWalk.position.y, parkplatzLevel.depth);
+  const tessaScale = depthScale(tessaWalk.position.y, parkplatzLevel.depth) * viewportScale;
+  const fufuScale = depthScale(fufuWalk.position.y, parkplatzLevel.depth) * viewportScale;
 
-  const activeNpc = useActiveNpc(state);
+  const activeNpcs = useActiveNpcs(state);
 
   const visibleHotspots = useMemo(() => {
     return parkplatzLevel.hotspots.filter((h) => {
@@ -112,6 +121,7 @@ export function Scene({
 
   return (
     <div
+      ref={sceneRef}
       className={`scene ${state.konamiActive ? 'konami' : ''} ${bgError ? 'scene-fallback' : ''}`}
       style={{
         backgroundImage: bgError ? undefined : `url(${bgUrl})`,
@@ -174,11 +184,16 @@ export function Scene({
       />
 
 
+      {state.fellWieseCount > 0 && getAssetUrl(status, 'fx-flauschwiese') && (
+        <img className="fluffy-lawn" src={getAssetUrl(status, 'fx-flauschwiese')!} alt="Die Wiese ist jetzt flauschig" />
+      )}
+      <div className="puddle-ripples" aria-hidden="true" />
+      <div className="scene-vignette" aria-hidden="true" />
       {visibleProps.map((prop) => {
         const url = getAssetUrl(status, prop.asset);
         const spec = findSpec(prop.asset, status);
         const baseScale = depthScale(prop.position.y, parkplatzLevel.depth);
-        const propScale = baseScale * (spec?.defaultScale ?? 1);
+        const propScale = baseScale * (spec?.defaultScale ?? 1) * viewportScale;
         const translateY = prop.anchor === 'bottom' ? '-100%' : '-50%';
         return (
           <div
@@ -197,7 +212,7 @@ export function Scene({
             {url ? (
               <img
                 src={url}
-                alt={prop.id}
+                alt=""
                 style={{
                   display: 'block',
                   width: 128,
@@ -222,10 +237,17 @@ export function Scene({
 
       {visibleHotspots.map((h) => {
         if (!h.rect) return null;
+        if (['taube', 'anderer-hund', 'passant', 'dackel', 'röchelieu'].includes(h.id)) return null;
         return (
           <div
             key={h.id}
             className="hotspot"
+            role="button"
+            tabIndex={0}
+            aria-label={h.name}
+            onFocus={() => onHotspotHover(h.id)}
+            onBlur={() => onHotspotHover(null)}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); onHotspotClick(h.id); } }}
             style={{
               left: `${h.rect.x}%`,
               top: `${h.rect.y}%`,
@@ -242,14 +264,15 @@ export function Scene({
         );
       })}
 
-      {activeNpc && (
-        <>
+      {activeNpcs.map((activeNpc) => (
+        <div key={activeNpc.def.id}>
           <NPCSprite
             id={activeNpc.def.id}
             url={getAssetUrl(status, activeNpc.def.spriteAsset)}
             spec={findSpec(activeNpc.def.spriteAsset, status)}
             position={activeNpc.position}
             depth={parkplatzLevel.depth}
+            viewportScale={viewportScale}
             speech={activeNpc.speech}
             flipped={activeNpc.flipped}
             floatFrom={activeNpc.def.float ? activeNpc.def.spawnPoint : undefined}
@@ -258,15 +281,12 @@ export function Scene({
               activeNpc.def.float ? activeNpc.def.floatDurationMs : undefined
             }
             onPick={
-              activeNpc.def.float
-                ? () => onHotspotClick(activeNpc.def.id, 'hotspot')
-                : undefined
+              () => onHotspotClick(npcTarget(activeNpc.def.id), 'hotspot')
             }
             onHover={
-              activeNpc.def.float
-                ? (over) => onHotspotHover(over ? activeNpc.def.id : null)
-                : undefined
+              (over) => onHotspotHover(over ? npcTarget(activeNpc.def.id) : null)
             }
+            fallbackLabel={parkplatzLevel.hotspots.find((h) => h.id === npcTarget(activeNpc.def.id))?.name}
           />
           {activeNpc.def.companions?.map((comp, i) => {
             const compSpec = findSpec(comp.spriteAsset, status);
@@ -284,12 +304,13 @@ export function Scene({
                   y: activeNpc.position.y + comp.offset.y,
                 }}
                 depth={parkplatzLevel.depth}
+                viewportScale={viewportScale}
                 flipped={comp.flipped ?? activeNpc.flipped}
               />
             );
           })}
-        </>
-      )}
+        </div>
+      ))}
 
       {dogsSorted.map((dog) => {
         const pos = dog.id === 'tessa' ? tessaWalk.position : fufuWalk.position;
@@ -313,6 +334,8 @@ export function Scene({
             {!isActive && (
               <div
                 className="dog-hitbox"
+                role="button" tabIndex={0} aria-label={dog.id === 'tessa' ? 'Tessa ansprechen' : 'Fufu ansprechen'}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); onHotspotClick(dog.id, 'dog'); } }}
                 style={{
                   position: 'absolute',
                   left: `${pos.x}%`,
@@ -335,6 +358,12 @@ export function Scene({
         );
       })}
 
+      {getAssetUrl(status, 'scene-foreground-occlusion') && parkplatzLevel.occluders.map((occluder) => (
+        <img key={occluder.id} src={getAssetUrl(status, 'scene-foreground-occlusion')!} alt=""
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none',
+            zIndex: Math.round(occluder.baselineY * 10),
+            clipPath: `polygon(${occluder.polygon.map((p) => `${p.x}% ${p.y}%`).join(',')})` }} />
+      ))}
       {import.meta.env.DEV && (
         <HotspotEditor scene={parkplatzLevel} onEditModeChange={onEditModeChange} />
       )}
@@ -346,7 +375,7 @@ export function Scene({
       )}
 
       {state.narration && (
-        <div className="narrator-overlay">
+        <div className="narrator-overlay" role="status" aria-live="polite">
           {state.narrationSpeaker === 'tessa' && (
             <span className="speaker tessa-voice">TESSA: </span>
           )}
@@ -367,17 +396,24 @@ interface ActiveNpc {
   flipped?: boolean;
 }
 
-function useActiveNpc(state: GameState): ActiveNpc | null {
+function npcTarget(id: string): string {
+  return ({ 'röchelieu-arrives': 'röchelieu', 'passant-becher': 'passant', 'seniorin-dackel': 'dackel' } as Record<string, string>)[id] ?? id;
+}
+
+function useActiveNpcs(state: GameState): ActiveNpc[] {
   return useMemo(() => {
-    const evt = state.currentRandomEvent;
-    if (!evt) return null;
-    const def = parkplatzLevel.npcEvents.find((e) => e.id === evt.id);
-    if (!def) return null;
-    const position = def.pauseAt ?? def.spawnPoint;
-    const flipped = def.exitPoint.x < def.spawnPoint.x;
-    const speech = def.speech?.[0]?.text;
-    return { def, position, speech, flipped };
-  }, [state.currentRandomEvent]);
+    const ids: string[] = [];
+    if (state.currentRandomEvent) ids.push(state.currentRandomEvent.id);
+    if (state.questStage === 2) {
+      if (!state.taubeDistracted) ids.push('taube');
+      if (!state.normalDuelWon) ids.push('anderer-hund');
+    }
+    return [...new Set(ids)].flatMap((id) => {
+      const def = parkplatzLevel.npcEvents.find((e) => e.id === id);
+      return def ? [{ def, position: def.pauseAt ?? def.spawnPoint,
+        flipped: def.exitPoint.x < def.spawnPoint.x, speech: def.speech?.[0]?.text }] : [];
+    });
+  }, [state.currentRandomEvent, state.questStage, state.taubeDistracted, state.normalDuelWon]);
 }
 
 function findSpec(spriteAsset: string, status: ReturnType<typeof useAssetStatus>) {
@@ -390,10 +426,12 @@ function evaluateVisibility(expr: string, state: GameState): boolean {
   if (expr.includes('===')) {
     const [left, right] = expr.split('===').map((s) => s.trim());
     if (left === 'currentRandomEvent.id') {
+      if (right === 'taube') return state.questStage === 2 && !state.taubeDistracted;
+      if (right === 'anderer-hund') return state.questStage === 2 && !state.normalDuelWon;
       return state.currentRandomEvent?.id === right;
     }
   }
-  if (expr === 'röchelieuActive') return state.röchelieuActive;
+  if (expr === 'röchelieuActive') return state.röchelieuActive && !state.röchelieuDefeated;
   if (expr === 'knochenVisible') return state.knochenVisible;
   return true;
 }

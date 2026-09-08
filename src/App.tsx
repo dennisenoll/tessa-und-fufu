@@ -7,6 +7,8 @@ import { BellDuel } from './components/BellDuel';
 import { Toast } from './components/Toast';
 import { EndCredits } from './components/EndCredits';
 import { Portraits } from './components/Portraits';
+import { TitleScreen } from './components/TitleScreen';
+import { loadGame, saveGame } from './savegame';
 import {
   actionSentence,
   answerDuel,
@@ -15,6 +17,7 @@ import {
   checkQuestProgress,
   createInitialState,
   resolve,
+  settleDuel,
 } from './engine';
 import {
   ACHIEVEMENT_LABELS,
@@ -57,7 +60,13 @@ function questHint(state: GameState): string {
 }
 
 export function App() {
-  const [state, setState] = useState<GameState>(createInitialState);
+  const [titleOpen, setTitleOpen] = useState(true);
+  const titleOpenRef = useRef(titleOpen);
+  titleOpenRef.current = titleOpen;
+  const [savedGame] = useState(loadGame);
+  const [state, setState] = useState<GameState>(() => savedGame ?? createInitialState());
+  const [saved, setSaved] = useState(false);
+  useEffect(() => { if (!titleOpen) setSaved(saveGame(state)); }, [state, titleOpen]);
   const [glitter, setGlitter] = useState(false);
   const [hoverTarget, setHoverTarget] = useState<{
     id: string;
@@ -70,6 +79,8 @@ export function App() {
   const audioStartedRef = useRef(false);
   const stateRef = useRef(state);
   stateRef.current = state;
+  const actionEpoch = useRef(0);
+  const actionBusy = useRef(false);
 
   // bark-Animation: when a dog barks (SFX bark-tessa/bark-fufu), flip the
   // sprite to its bark PNG for ~600ms, then back to whatever the walk hook
@@ -128,6 +139,7 @@ export function App() {
   fufuWalkRef.current = fufuWalk;
 
   const startAudioIfNeeded = () => {
+    if (titleOpenRef.current) return;
     if (audioStartedRef.current) return;
     audioStartedRef.current = true;
     audio.start();
@@ -160,33 +172,42 @@ export function App() {
   }, [state.pending, state.selectedVerb, hoverTarget]);
 
   const executeAction = async (action: PendingAction) => {
-    const currentState = stateRef.current;
+    const ticket = ++actionEpoch.current;
+    actionBusy.current = true;
+    const actingDog = stateRef.current.activeDog;
+    const worldTarget = action.primaryKind === 'hotspot' || action.primaryKind === 'dog'
+      ? { id: action.primary, kind: action.primaryKind }
+      : action.secondaryKind === 'hotspot' ? { id: action.secondary, kind: action.secondaryKind } : null;
 
     if (
-      action.primary &&
+      worldTarget?.id &&
       action.verb !== 'combine' &&
-      (action.primaryKind === 'hotspot' || action.primaryKind === 'dog')
+      action.verb !== 'look'
     ) {
       let target = null as null | { x: number; y: number };
-      if (action.primaryKind === 'hotspot') {
-        target = getInteractionPoint(parkplatzLevel, action.primary);
-      } else if (action.primary === 'tessa' || action.primary === 'fufu') {
+      if (worldTarget.kind === 'hotspot') {
+        target = getInteractionPoint(parkplatzLevel, worldTarget.id);
+      } else if (worldTarget.id === 'tessa' || worldTarget.id === 'fufu') {
         const targetDogWalk =
-          action.primary === 'tessa' ? tessaWalkRef.current : fufuWalkRef.current;
+          worldTarget.id === 'tessa' ? tessaWalkRef.current : fufuWalkRef.current;
         target = { x: targetDogWalk.position.x, y: targetDogWalk.position.y };
       }
-      if (target && action.primary !== currentState.activeDog) {
+      if (target && worldTarget.id !== actingDog) {
         const walker =
-          currentState.activeDog === 'tessa'
+          actingDog === 'tessa'
             ? tessaWalkRef.current
             : fufuWalkRef.current;
         await walker.walkTo(target);
       }
     }
 
+    if (ticket !== actionEpoch.current) return;
+    actionBusy.current = false;
+    const currentState = stateRef.current;
+    if (currentState.activeDog !== actingDog || currentState.duel || currentState.gameEnded) return;
     const result = resolve(action, currentState);
     let next = applyResult(currentState, result);
-    next = { ...next, pending: null, selectedVerb: null };
+    next = { ...next, pending: null, selectedVerb: null, nextRandomEventAt: Math.max(next.nextRandomEventAt, Date.now() + 12000) };
 
     if (result.startDuel) {
       next = { ...next, duel: buildDuel(result.startDuel) };
@@ -213,12 +234,13 @@ export function App() {
     ) {
       next = { ...next, nextRandomEventAt: Date.now() + 4500 };
       setTimeout(() => {
+        if (ticket !== actionEpoch.current || stateRef.current.duel || stateRef.current.questStage !== 1) return;
         setState((s) => ({
           ...s,
           narration: FUFU_FLAUSCH_COMMENT,
           narrationSpeaker: 'fufu',
         }));
-      }, 2800);
+      }, 5400);
     }
 
     // becher+pfütze ist jetzt Easter-Egg (Achievement reflexion-meister) —
@@ -246,6 +268,7 @@ export function App() {
       }, 4500);
     }
 
+    stateRef.current = next;
     setState(next);
     if (result.sfx) {
       audio.playSFX(result.sfx);
@@ -256,6 +279,10 @@ export function App() {
   const handleVerbSelect = (v: Verb) => {
     if (state.duel || state.passantDialogOpen || state.showCredits || state.gameEnded)
       return;
+    actionEpoch.current++;
+    actionBusy.current = false;
+    tessaWalkRef.current.stop();
+    fufuWalkRef.current.stop();
     startAudioIfNeeded();
     audio.playSFX('click');
     setState((s) => ({ ...s, selectedVerb: v, pending: null }));
@@ -323,6 +350,9 @@ export function App() {
   const handleSceneClick = (x: number, y: number) => {
     const s = stateRef.current;
     if (s.duel || s.passantDialogOpen || s.showCredits || s.gameEnded) return;
+    actionEpoch.current++;
+    actionBusy.current = false;
+    setState((st) => ({ ...st, pending: null, selectedVerb: null }));
     startAudioIfNeeded();
     const walker =
       s.activeDog === 'tessa' ? tessaWalkRef.current : fufuWalkRef.current;
@@ -331,7 +361,7 @@ export function App() {
 
   const handleDuelAnswer = (idx: number) => {
     const current = stateRef.current;
-    if (!current.duel) return;
+    if (!current.duel || current.duel.finished) return;
     const { newDuel, correct } = answerDuel(current, idx);
     audio.playSFX(correct ? 'hit' : 'fail');
     if (
@@ -347,76 +377,21 @@ export function App() {
       next = { ...next, dignityLostTotal: next.dignityLostTotal + 1 };
     }
 
-    if (newDuel.finished === 'win') {
-      next = { ...next, bellDuelsWon: next.bellDuelsWon + 1 };
-      if (
-        newDuel.perfect &&
-        !next.achievementsUnlocked.includes('würde-verteidigt')
-      ) {
-        next = {
-          ...next,
-          achievementsUnlocked: [
-            ...next.achievementsUnlocked,
-            'würde-verteidigt',
-          ],
-          toast: {
-            id: Date.now() + Math.random(),
-            text: ACHIEVEMENT_LABELS['würde-verteidigt'],
-          },
-        };
-      }
-
-      if (newDuel.opponent === 'röchelieu') {
-        const newAchievements = [...next.achievementsUnlocked];
-        if (!newAchievements.includes('röchelieu-überröchelt'))
-          newAchievements.push('röchelieu-überröchelt');
-        if (!newAchievements.includes('tor-zur-welt'))
-          newAchievements.push('tor-zur-welt');
-        next = {
-          ...next,
-          röchelieuDefeated: true,
-          knochenVisible: true,
-          gateOpen: true,
-          questStage: 4,
-          inventory: next.inventory.includes('mopsorden')
-            ? next.inventory
-            : [...next.inventory, 'mopsorden'],
-          achievementsUnlocked: newAchievements,
-          currentRandomEvent: null,
-          narration:
-            'Khrrr... Bravo. Möget ihr nie heiser werden. Röchelieu nickt einmal würdig und tritt zur Seite. Das Tor öffnet sich knarrend. Dahinter, in der Ferne: ein Glitzern auf einer kleinen Wiese.',
-          narrationSpeaker: 'narrator',
-          toast: {
-            id: Date.now() + Math.random() + 1,
-            text: ACHIEVEMENT_LABELS['röchelieu-überröchelt'],
-          },
-        };
-        audio.setRöchelieuMode(false);
-        setGlitter(true);
-        setTimeout(() => setGlitter(false), 2500);
-      } else {
-        next = {
-          ...next,
-          normalDuelWon: true,
-          currentRandomEvent: null,
-          narration:
-            'Der Gegner zieht ab. Du bleibst stehen. Der Tag macht weiter.',
-          narrationSpeaker: 'narrator',
-        };
-      }
-    }
-
+    stateRef.current = next;
     setState(next);
   };
 
   const handleDuelClose = () => {
+    const current = stateRef.current;
+    const bossWon = current.duel?.opponent === 'röchelieu' && current.duel.finished === 'win';
+    const next = settleDuel(current);
     audio.setRöchelieuMode(false);
-    setState((s) => {
-      let next: GameState = { ...s, duel: null };
-      const progress = checkQuestProgress(next);
-      if (progress) next = { ...next, ...progress };
-      return next;
-    });
+    if (bossWon) {
+      setGlitter(true);
+      setTimeout(() => setGlitter(false), 2500);
+    }
+    stateRef.current = next;
+    setState(next);
   };
 
   const handleDuelRetry = () => {
@@ -448,7 +423,7 @@ export function App() {
   useEffect(() => {
     const interval = setInterval(() => {
       const s = stateRef.current;
-      if (s.gameEnded || s.duel || s.passantDialogOpen) return;
+      if (titleOpenRef.current || s.gameEnded || s.questStage >= 3 || s.duel || s.passantDialogOpen || s.röchelieuPending || s.röchelieuActive || actionBusy.current || document.hidden) return;
 
       if (s.currentRandomEvent) {
         const ev = s.currentRandomEvent;
@@ -465,7 +440,7 @@ export function App() {
 
       if (Date.now() < s.nextRandomEventAt) return;
 
-      const available = RANDOM_EVENTS.filter((e) => e.available(s));
+      const available = RANDOM_EVENTS.filter((e) => e.id !== 'taube' && e.id !== 'anderer-hund' && e.available(s));
       if (available.length === 0) {
         setState((st) => ({
           ...st,
@@ -548,7 +523,7 @@ export function App() {
   // eigentliche Röchelieu mit seiner eigenen Narration und dem
   // RandomEvent, das den Boss-Hotspot platziert.
   useEffect(() => {
-    if (!state.röchelieuPending) return;
+    if (titleOpen || !state.röchelieuPending) return;
     const t = window.setTimeout(() => {
       setState((s) => {
         if (!s.röchelieuPending) return s;
@@ -569,7 +544,7 @@ export function App() {
       });
     }, 3000);
     return () => window.clearTimeout(t);
-  }, [state.röchelieuPending]);
+  }, [state.röchelieuPending, titleOpen]);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -603,6 +578,13 @@ export function App() {
     let konamiPos = 0;
     let typed = '';
     const handler = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !stateRef.current.duel && !stateRef.current.passantDialogOpen) {
+        actionEpoch.current++;
+        actionBusy.current = false;
+        tessaWalkRef.current.stop();
+        fufuWalkRef.current.stop();
+        setState((s) => ({ ...s, pending: null, selectedVerb: null }));
+      }
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
       const expected = konami[konamiPos];
       const matches =
@@ -695,6 +677,7 @@ export function App() {
     if (
       state.questStage >= 3 &&
       state.questStage < 4 &&
+      !state.röchelieuPending &&
       !state.röchelieuActive &&
       !state.röchelieuDefeated
     ) {
@@ -732,8 +715,13 @@ export function App() {
   ]);
 
   const handleSwitchDog = (d: DogId) => {
+    if (stateRef.current.duel || stateRef.current.passantDialogOpen || stateRef.current.gameEnded) return;
+    actionEpoch.current++;
+    actionBusy.current = false;
+    tessaWalkRef.current.stop();
+    fufuWalkRef.current.stop();
     audio.playSFX('click');
-    setState((s) => ({ ...s, activeDog: d }));
+    setState((s) => ({ ...s, activeDog: d, pending: null, selectedVerb: null }));
   };
 
   const handleToggleMusic = () => {
@@ -749,6 +737,18 @@ export function App() {
       document.documentElement.requestFullscreen();
     }
   };
+
+  const enterGame = () => {
+    titleOpenRef.current = false;
+    setTitleOpen(false);
+    startAudioIfNeeded();
+  };
+  if (titleOpen) return <TitleScreen onContinue={savedGame ? enterGame : undefined} onStart={() => {
+    const fresh = createInitialState();
+    stateRef.current = fresh;
+    setState(fresh);
+    enterGame();
+  }} />;
 
   return (
     <div className="game-shell" onClick={startAudioIfNeeded}>
@@ -790,8 +790,12 @@ export function App() {
           onEditModeChange={setEditMode}
         />
       </div>
+      {state.narration && <div className="mobile-narration" role="status" aria-live="polite">
+        {state.narrationSpeaker === 'tessa' ? 'Tessa: ' : state.narrationSpeaker === 'fufu' ? 'Fufu: ' : ''}{state.narration}
+      </div>}
       <div className="action-line-wrap">
         <div className="action-line">{actionLine}</div>
+        <span className="save-indicator" title={saved ? 'Fortschritt bleibt beim Schließen erhalten' : 'Lokales Speichern ist nicht verfügbar'}>{saved ? '● Gespeichert' : '○ Ohne Speicher'}</span>
       </div>
       <div className="bottom-row">
         <VerbBar

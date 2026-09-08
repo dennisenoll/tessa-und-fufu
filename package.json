@@ -11,7 +11,8 @@
     "build:single": "tsc --noEmit -p tsconfig.json && vite build --mode single",
     "preview": "vite preview",
     "electron": "electron .",
-    "build:exe": "npm run build:single && electron-builder --win portable"
+    "build:exe": "npm run build:single && electron-builder --win portable",
+    "test": "node scripts/test-engine.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

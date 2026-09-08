@@ -11,7 +11,7 @@ export function ItemIcon({ itemId, url, glyph, color, size = 56 }: Props) {
     return (
       <img
         src={url}
-        alt={itemId}
+        alt=""
         style={{
           width: size,
           height: size,
@@ -23,7 +23,7 @@ export function ItemIcon({ itemId, url, glyph, color, size = 56 }: Props) {
   }
   return (
     <div
-      className="item-icon-fallback"
+      className="item-icon-fallback" aria-hidden="true"
       style={{
         width: size,
         height: size,

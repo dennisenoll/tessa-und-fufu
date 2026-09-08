@@ -47,9 +47,7 @@ export function Portraits({
         <span className="portrait-name">Fufu</span>
       </button>
       <div className="settings-stack">
-        <div className="quest-hint" title="Aktueller Plan">
-          {questHint}
-        </div>
+        <details className="quest-hint"><summary>Gedanken ordnen</summary><p>{questHint}</p></details>
         <button className="settings-btn" onClick={onToggleMusic}>
           ♪ Musik {musicOn ? 'an' : 'aus'}
         </button>

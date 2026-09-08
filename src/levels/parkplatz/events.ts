@@ -45,9 +45,7 @@ export const parkplatzEvents: NPCEventDefinition[] = [
     speech: [{ trigger: 'pause', text: 'Lass den Dackel in Ruhe.' }],
     pauseAt: { x: 78, y: 82 },
     pauseDurationMs: 3000,
-    companions: [
-      { spriteAsset: 'npc-dackel', offset: { x: 8, y: 2 }, defaultScale: 1.0 },
-    ],
+    // The current seniorin artwork already includes her dachshund.
   },
   {
     id: 'labrador',
