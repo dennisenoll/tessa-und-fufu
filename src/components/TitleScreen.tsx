@@ -1,8 +1,14 @@
 import { TITLE_URL } from '../assets';
 import { worldArt } from '../world/art';
 import './TitleScreen.css';
+import { useEffect } from 'react';
+import { speech } from '../speech';
+import { HEAR } from '../speech/cues';
+import { ListenButton } from './ListenButton';
+import { SpeechToggle } from './SpeechToggle';
 
 export function TitleScreen({ onStart, onContinue }: { onStart: () => void; onContinue?: () => void }) {
+  useEffect(() => () => speech.stop(), []);
   return <main className="title-screen title-screen--fufu-plan">
     <div className="title-scene">
       <img className="title-scene-art" src={worldArt('title') ?? TITLE_URL}
@@ -20,15 +26,21 @@ export function TitleScreen({ onStart, onContinue }: { onStart: () => void; onCo
       </svg>
     </div>
     <div className="title-copy">
-      <p className="eyebrow">Die Karlsaue ruft. Fufu erwägt eine Antwort.</p>
+      <p className="eyebrow">Testfassung zur Hörabnahme · Die Karlsaue ruft.</p>
       <h1>Tessa <span>&amp; Fufu</span></h1>
       <h2>Der legendäre Knochen der Aue</h2>
       <p>Ein gelbes Tor, ein uralter Baum und eine Insel voller Versprechen.
         Zwei Hündinnen treten die Reise an. Eine davon hat Brombeeren eingeplant.</p>
       <blockquote>„Ich habe einen Plan.“ <span>— Tessa</span><br />
         „Ich gehe schon mal vor.“ <span>— Fufu</span></blockquote>
-      {onContinue && <button className="start-adventure" onClick={onContinue}>Spaziergang fortsetzen</button>}
-      <button className={onContinue ? 'new-adventure' : 'start-adventure'} onClick={onStart}>{onContinue ? 'Von vorne schnüffeln' : 'Leinen los!'}</button>
+      <div className="title-actions">
+        {onContinue && <button className="start-adventure" onClick={onContinue}>Spaziergang fortsetzen</button>}
+        <div className="title-audio-controls">
+          <ListenButton label="Fufus Gedanken anhören" ids={HEAR.title} />
+          <SpeechToggle />
+        </div>
+        <button className={onContinue ? 'new-adventure' : 'start-adventure'} onClick={onStart}>{onContinue ? 'Von vorne schnüffeln' : 'Leinen los!'}</button>
+      </div>
       <p className="title-instructions">Verb wählen. Objekt anklicken. Unfug ausprobieren.<br />
         Die Porträts wechseln den Hund. Escape verwirft den Plan.</p>
     </div>

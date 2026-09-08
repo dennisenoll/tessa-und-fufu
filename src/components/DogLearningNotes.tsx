@@ -1,10 +1,16 @@
 import { DOG_LEARNING_SOURCES, OPERANT_QUADRANTS } from '../world/dogLearning';
 import './DogLearningNotes.css';
+import { useEffect } from 'react';
+import { speech } from '../speech';
+import { HEAR } from '../speech/cues';
+import { ListenButton } from './ListenButton';
 
 /** Optional reading only: opening a note never answers a question or changes progress. */
 export function DogLearningNotes({ className = '' }: { className?: string }) {
+  useEffect(() => () => speech.stop(), []);
   return <section className={`dog-learning-notes ${className}`} aria-label="Hundeerziehung 101">
     <p className="dog-learning-intro">Hundeerziehung 101 <span>Fufus Lernnotizen: „Erst verstehen. Dann beeindruckend schauen.“</span></p>
+    <ListenButton label="Fufus Motto anhören" ids={HEAR.notes} />
 
     <details className="dog-learning-card">
       <summary>Pawlow oder Skinner? Zwei Lernwege</summary>

@@ -1,6 +1,1429 @@
 {
-  "version": 1,
-  "language": "de",
-  "lines": [],
-  "utterances": []
+ "version": 1,
+ "language": "de",
+ "lines": [
+  {
+   "id": "duell.mila.r1.provokation.v1",
+   "speaker": "mila",
+   "text": "Bitte treten Sie geordnet zurück. Diese Wiese unterliegt meiner Zuständigkeit.",
+   "file": "speech/mila/duell.mila.r1.provokation.v1.mp3",
+   "durationMs": 4560,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "165d9309-bb17-56ff-964a-5d6a38dab92f"
+  },
+  {
+   "id": "duell.mila.r1.correct.v1",
+   "speaker": "tessa",
+   "text": "Wie praktisch. Dann melden Sie sich bitte selbst als liegen gebliebenen Stock.",
+   "file": "speech/tessa/duell.mila.r1.correct.v1.mp3",
+   "durationMs": 4320,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.mila.r1.neutral.v1",
+   "speaker": "tessa",
+   "text": "Wir könnten uns die Wiese einfach teilen.",
+   "file": "speech/tessa/duell.mila.r1.neutral.v1.mp3",
+   "durationMs": 2320,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.mila.r1.weak.v1",
+   "speaker": "tessa",
+   "text": "Entschuldigung. Ich wusste nicht, dass Gras eine Personalabteilung hat.",
+   "file": "speech/tessa/duell.mila.r1.weak.v1.mp3",
+   "durationMs": 4320,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.mila.r1.absurd.v1",
+   "speaker": "tessa",
+   "text": "Ich beantrage drei Durchschläge und einen Keks in DIN A4.",
+   "file": "speech/tessa/duell.mila.r1.absurd.v1.mp3",
+   "durationMs": 3840,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.mila.r2.provokation.v1",
+   "speaker": "mila",
+   "text": "Karim nennt mich einen außergewöhnlich gut organisierten Hund.",
+   "file": "speech/mila/duell.mila.r2.provokation.v1.mp3",
+   "durationMs": 3600,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "165d9309-bb17-56ff-964a-5d6a38dab92f"
+  },
+  {
+   "id": "duell.mila.r2.correct.v1",
+   "speaker": "tessa",
+   "text": "Natürlich. Sogar dein Größenwahn liegt alphabetisch ab.",
+   "file": "speech/tessa/duell.mila.r2.correct.v1.mp3",
+   "durationMs": 4000,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.mila.r2.neutral.v1",
+   "speaker": "tessa",
+   "text": "Organisation hat sicher ihre Vorteile.",
+   "file": "speech/tessa/duell.mila.r2.neutral.v1.mp3",
+   "durationMs": 2640,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.mila.r2.weak.v1",
+   "speaker": "tessa",
+   "text": "Mein Mensch sagt meistens nur „Tessa, nein“.",
+   "file": "speech/tessa/duell.mila.r2.weak.v1.mp3",
+   "durationMs": 3680,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.mila.r2.absurd.v1",
+   "speaker": "tessa",
+   "text": "Mein Stammbaum ist ein Bürostuhl. Wir rollen seit Generationen.",
+   "file": "speech/tessa/duell.mila.r2.absurd.v1.mp3",
+   "durationMs": 4960,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.mila.r3.provokation.v1",
+   "speaker": "mila",
+   "text": "Ich habe das letzte Wort. Das wurde bereits schriftlich festgehalten.",
+   "file": "speech/mila/duell.mila.r3.provokation.v1.mp3",
+   "durationMs": 3840,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "165d9309-bb17-56ff-964a-5d6a38dab92f"
+  },
+  {
+   "id": "duell.mila.r3.correct.v1",
+   "speaker": "tessa",
+   "text": "Dann heb es gut auf. Es ist vermutlich dein einziges brauchbares.",
+   "file": "speech/tessa/duell.mila.r3.correct.v1.mp3",
+   "durationMs": 4160,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.mila.r3.neutral.v1",
+   "speaker": "tessa",
+   "text": "Ein letztes Wort wäre für alle angenehm.",
+   "file": "speech/tessa/duell.mila.r3.neutral.v1.mp3",
+   "durationMs": 2560,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.mila.r3.weak.v1",
+   "speaker": "tessa",
+   "text": "Dürfte ich danach eventuell noch kurz winseln?",
+   "file": "speech/tessa/duell.mila.r3.weak.v1.mp3",
+   "durationMs": 2560,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.mila.r3.absurd.v1",
+   "speaker": "tessa",
+   "text": "Mein letztes Wort lautet Kartoffelgerichtsbarkeit.",
+   "file": "speech/tessa/duell.mila.r3.absurd.v1.mp3",
+   "durationMs": 3840,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.dackel.r1.provokation.v1",
+   "speaker": "dackel",
+   "text": "Noch einen Schritt, Plüschgebirge, und du lernst Respekt!",
+   "file": "speech/dackel/duell.dackel.r1.provokation.v1.mp3",
+   "durationMs": 3920,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "04e867c7-9e41-5cff-80d3-5284e74d7bd1"
+  },
+  {
+   "id": "duell.dackel.r1.correct.v1",
+   "speaker": "tessa",
+   "text": "Gern. Sag Bescheid, sobald er bis zu mir heraufkommt.",
+   "file": "speech/tessa/duell.dackel.r1.correct.v1.mp3",
+   "durationMs": 3280,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.dackel.r1.neutral.v1",
+   "speaker": "tessa",
+   "text": "Du hast dir einen sehr ordentlichen Standplatz ausgesucht.",
+   "file": "speech/tessa/duell.dackel.r1.neutral.v1.mp3",
+   "durationMs": 3360,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.dackel.r1.weak.v1",
+   "speaker": "tessa",
+   "text": "Ich kann mich gern kleiner machen. Irgendwie.",
+   "file": "speech/tessa/duell.dackel.r1.weak.v1.mp3",
+   "durationMs": 2640,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.dackel.r1.absurd.v1",
+   "speaker": "tessa",
+   "text": "Bist du ein Hund oder ein ausgerolltes Fax?",
+   "file": "speech/tessa/duell.dackel.r1.absurd.v1.mp3",
+   "durationMs": 2800,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.dackel.r2.provokation.v1",
+   "speaker": "dackel",
+   "text": "In diesen kurzen Beinen steckt die Kraft von zehn Wölfen!",
+   "file": "speech/dackel/duell.dackel.r2.provokation.v1.mp3",
+   "durationMs": 4080,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "04e867c7-9e41-5cff-80d3-5284e74d7bd1"
+  },
+  {
+   "id": "duell.dackel.r2.correct.v1",
+   "speaker": "tessa",
+   "text": "Wie umsichtig, sie so platzsparend zu verstauen.",
+   "file": "speech/tessa/duell.dackel.r2.correct.v1.mp3",
+   "durationMs": 3040,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.dackel.r2.neutral.v1",
+   "speaker": "tessa",
+   "text": "Kraft ist nicht allein eine Frage der Größe.",
+   "file": "speech/tessa/duell.dackel.r2.neutral.v1.mp3",
+   "durationMs": 2880,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.dackel.r2.weak.v1",
+   "speaker": "tessa",
+   "text": "Oh. Dann nehme ich meine Pfoten lieber weg.",
+   "file": "speech/tessa/duell.dackel.r2.weak.v1.mp3",
+   "durationMs": 2960,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.dackel.r2.absurd.v1",
+   "speaker": "tessa",
+   "text": "Sind die Wölfe vakuumverpackt?",
+   "file": "speech/tessa/duell.dackel.r2.absurd.v1.mp3",
+   "durationMs": 2240,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.dackel.r3.provokation.v1",
+   "speaker": "dackel",
+   "text": "Ich habe schon ganz andere Hunde in die Knie gezwungen!",
+   "file": "speech/dackel/duell.dackel.r3.provokation.v1.mp3",
+   "durationMs": 3280,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "04e867c7-9e41-5cff-80d3-5284e74d7bd1"
+  },
+  {
+   "id": "duell.dackel.r3.correct.v1",
+   "speaker": "tessa",
+   "text": "Ja. Sonst hätten sie dich beim Gespräch nicht gesehen.",
+   "file": "speech/tessa/duell.dackel.r3.correct.v1.mp3",
+   "durationMs": 3040,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.dackel.r3.neutral.v1",
+   "speaker": "tessa",
+   "text": "Dann hast du bestimmt viel erlebt.",
+   "file": "speech/tessa/duell.dackel.r3.neutral.v1.mp3",
+   "durationMs": 1840,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.dackel.r3.weak.v1",
+   "speaker": "tessa",
+   "text": "Wäre Hinsetzen ein akzeptabler Kompromiss?",
+   "file": "speech/tessa/duell.dackel.r3.weak.v1.mp3",
+   "durationMs": 2880,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.dackel.r3.absurd.v1",
+   "speaker": "tessa",
+   "text": "Ich kenne auch ein Sofa mit ähnlicher Wirkung.",
+   "file": "speech/tessa/duell.dackel.r3.absurd.v1.mp3",
+   "durationMs": 2800,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.roechelieu.r1.provokation.v1",
+   "speaker": "roechelieu",
+   "text": "Khrrr… Ich kämpfe mit der Eleganz eines königlichen Stiers.",
+   "file": "speech/roechelieu/duell.roechelieu.r1.provokation.v1.mp3",
+   "durationMs": 4960,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "30fc8796-ceb6-4a66-b3a7-4a145ef7f346"
+  },
+  {
+   "id": "duell.roechelieu.r1.correct.v1",
+   "speaker": "tessa",
+   "text": "Oh, wie passend. Du kämpfst wie eine Kuh.",
+   "file": "speech/tessa/duell.roechelieu.r1.correct.v1.mp3",
+   "durationMs": 2880,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.roechelieu.r1.neutral.v1",
+   "speaker": "tessa",
+   "text": "Der königliche Hof hat offenbar einen großen Stall.",
+   "file": "speech/tessa/duell.roechelieu.r1.neutral.v1.mp3",
+   "durationMs": 3680,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.roechelieu.r1.weak.v1",
+   "speaker": "tessa",
+   "text": "Ich kenne mich mit Rindern leider nur geruchlich aus.",
+   "file": "speech/tessa/duell.roechelieu.r1.weak.v1.mp3",
+   "durationMs": 2880,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.roechelieu.r1.absurd.v1",
+   "speaker": "tessa",
+   "text": "Dann hätte ich gern einen Liter Argument, fettarm.",
+   "file": "speech/tessa/duell.roechelieu.r1.absurd.v1.mp3",
+   "durationMs": 3280,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.roechelieu.r2.provokation.v1",
+   "speaker": "roechelieu",
+   "text": "Mein Adel reicht zurück bis zur Gründung dieser ehrwürdigen Schwelle.",
+   "file": "speech/roechelieu/duell.roechelieu.r2.provokation.v1.mp3",
+   "durationMs": 4720,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "30fc8796-ceb6-4a66-b3a7-4a145ef7f346"
+  },
+  {
+   "id": "duell.roechelieu.r2.correct.v1",
+   "speaker": "tessa",
+   "text": "Dann bist du also seit Generationen nicht weitergekommen.",
+   "file": "speech/tessa/duell.roechelieu.r2.correct.v1.mp3",
+   "durationMs": 2960,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.roechelieu.r2.neutral.v1",
+   "speaker": "tessa",
+   "text": "Ein alter Posten verdient eine gelegentliche Pause.",
+   "file": "speech/tessa/duell.roechelieu.r2.neutral.v1.mp3",
+   "durationMs": 3120,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.roechelieu.r2.weak.v1",
+   "speaker": "tessa",
+   "text": "Beeindruckend. Wir könnten auch draußen bleiben.",
+   "file": "speech/tessa/duell.roechelieu.r2.weak.v1.mp3",
+   "durationMs": 3200,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.roechelieu.r2.absurd.v1",
+   "speaker": "tessa",
+   "text": "Ist der Stammbaum laminiert oder darf man daran pinkeln?",
+   "file": "speech/tessa/duell.roechelieu.r2.absurd.v1.mp3",
+   "durationMs": 3360,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.roechelieu.r3.provokation.v1",
+   "speaker": "roechelieu",
+   "text": "Vor mir verstummen selbst die schärfsten Zungen der Aue.",
+   "file": "speech/roechelieu/duell.roechelieu.r3.provokation.v1.mp3",
+   "durationMs": 4480,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "30fc8796-ceb6-4a66-b3a7-4a145ef7f346"
+  },
+  {
+   "id": "duell.roechelieu.r3.correct.v1",
+   "speaker": "tessa",
+   "text": "Natürlich. Irgendwann ist Höflichkeit die einzige Antwort auf Monologe.",
+   "file": "speech/tessa/duell.roechelieu.r3.correct.v1.mp3",
+   "durationMs": 4480,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.roechelieu.r3.neutral.v1",
+   "speaker": "tessa",
+   "text": "Ein wenig Stille würde diesem Tor gut stehen.",
+   "file": "speech/tessa/duell.roechelieu.r3.neutral.v1.mp3",
+   "durationMs": 3200,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.roechelieu.r3.weak.v1",
+   "speaker": "tessa",
+   "text": "Dann sollte ich vermutlich ebenfalls still sein.",
+   "file": "speech/tessa/duell.roechelieu.r3.weak.v1.mp3",
+   "durationMs": 2720,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.roechelieu.r3.absurd.v1",
+   "speaker": "tessa",
+   "text": "Meine Zunge besitzt leider keine Mops-Kompatibilität.",
+   "file": "speech/tessa/duell.roechelieu.r3.absurd.v1.mp3",
+   "durationMs": 3280,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+  },
+  {
+   "id": "duell.mila.r2.interlude.fufu.v1",
+   "speaker": "fufu",
+   "text": "Die Tagesordnung leidet.",
+   "file": "speech/fufu/duell.mila.r2.interlude.fufu.v1.mp3",
+   "durationMs": 1840,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "duell.dackel.r3.interlude.fufu.v1",
+   "speaker": "fufu",
+   "text": "Ein langer Hund. Ein erfreulich kurzes Protokoll.",
+   "file": "speech/fufu/duell.dackel.r3.interlude.fufu.v1.mp3",
+   "durationMs": 3920,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "duell.roechelieu.r2.interlude.fufu.v1",
+   "speaker": "fufu",
+   "text": "Familientradition oder Stau. Eine Frage des Blickwinkels.",
+   "file": "speech/fufu/duell.roechelieu.r2.interlude.fufu.v1.mp3",
+   "durationMs": 4960,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "duell.ergebnis.sieg.wuerde.v1",
+   "speaker": "narrator",
+   "text": "Würde verteidigt. Welt geordnet.",
+   "file": "speech/narrator/duell.ergebnis.sieg.wuerde.v1.mp3",
+   "durationMs": 2880,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "ca83ca7f-c186-493d-bd69-0d765fa861b2"
+  },
+  {
+   "id": "duell.ergebnis.sieg.witz.v1",
+   "speaker": "narrator",
+   "text": "Der Gegner zieht ab wie ein nicht angekommener Witz.",
+   "file": "speech/narrator/duell.ergebnis.sieg.witz.v1.mp3",
+   "durationMs": 3040,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "ca83ca7f-c186-493d-bd69-0d765fa861b2"
+  },
+  {
+   "id": "duell.ergebnis.sieg.haltung.v1",
+   "speaker": "narrator",
+   "text": "Sieg. Ohne Häme. Mit Haltung.",
+   "file": "speech/narrator/duell.ergebnis.sieg.haltung.v1.mp3",
+   "durationMs": 2960,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "ca83ca7f-c186-493d-bd69-0d765fa861b2"
+  },
+  {
+   "id": "duell.ergebnis.sieg.recht.v1",
+   "speaker": "narrator",
+   "text": "Bellen ist die kürzeste Form von Recht haben.",
+   "file": "speech/narrator/duell.ergebnis.sieg.recht.v1.mp3",
+   "durationMs": 2640,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "ca83ca7f-c186-493d-bd69-0d765fa861b2"
+  },
+  {
+   "id": "duell.roechelieu.sieg.v1",
+   "speaker": "roechelieu",
+   "text": "Khrrr... Bravo. Möget ihr nie heiser werden.",
+   "file": "speech/roechelieu/duell.roechelieu.sieg.v1.mp3",
+   "durationMs": 4720,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "30fc8796-ceb6-4a66-b3a7-4a145ef7f346"
+  },
+  {
+   "id": "duell.ergebnis.niederlage.v1",
+   "speaker": "narrator",
+   "text": "Du verlierst Würde, aber nicht dich selbst. Außer vielleicht kurz.",
+   "file": "speech/narrator/duell.ergebnis.niederlage.v1.mp3",
+   "durationMs": 4080,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "ca83ca7f-c186-493d-bd69-0d765fa861b2"
+  },
+  {
+   "id": "duell.ergebnis.gleichstand.v1",
+   "speaker": "narrator",
+   "text": "Drei Runden. Niemand hat zweimal überzeugt. Ein neuer Versuch, ganz ohne Gesichtsverlust.",
+   "file": "speech/narrator/duell.ergebnis.gleichstand.v1.mp3",
+   "durationMs": 6160,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "ca83ca7f-c186-493d-bd69-0d765fa861b2"
+  },
+  {
+   "id": "duell.runde.treffer.v1",
+   "speaker": "narrator",
+   "text": "Treffer. Das gegnerische Ego verliert kurz den Bodenkontakt.",
+   "file": "speech/narrator/duell.runde.treffer.v1.mp3",
+   "durationMs": 4000,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "ca83ca7f-c186-493d-bd69-0d765fa861b2"
+  },
+  {
+   "id": "duell.runde.gleichstand.v1",
+   "speaker": "narrator",
+   "text": "Der Gegner hält inne. Das lässt sich hören. Gleichstand in dieser Runde.",
+   "file": "speech/narrator/duell.runde.gleichstand.v1.mp3",
+   "durationMs": 4720,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "ca83ca7f-c186-493d-bd69-0d765fa861b2"
+  },
+  {
+   "id": "duell.runde.verloren.v1",
+   "speaker": "narrator",
+   "text": "Eine kurze Stille. Leider keine beeindruckte.",
+   "file": "speech/narrator/duell.runde.verloren.v1.mp3",
+   "durationMs": 3360,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "ca83ca7f-c186-493d-bd69-0d765fa861b2"
+  },
+  {
+   "id": "duell.eroeffnung.mila.gesperrt.v1",
+   "speaker": "mila",
+   "text": "Wer einander nicht kennt, kann mich nicht prüfen.",
+   "file": "speech/mila/duell.eroeffnung.mila.gesperrt.v1.mp3",
+   "durationMs": 2880,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "165d9309-bb17-56ff-964a-5d6a38dab92f"
+  },
+  {
+   "id": "duell.eroeffnung.dackel.gesperrt.v1",
+   "speaker": "dackel",
+   "text": "Erst schnüffelt ihr euch ab. Dann redet ihr mit mir.",
+   "file": "speech/dackel/duell.eroeffnung.dackel.gesperrt.v1.mp3",
+   "durationMs": 3920,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "04e867c7-9e41-5cff-80d3-5284e74d7bd1"
+  },
+  {
+   "id": "duell.eroeffnung.roechelieu.ansprechen.v1",
+   "speaker": "roechelieu",
+   "text": "Khrrr... Sprecht nicht. Bellt. Das Duell beginnt, ob ihr wollt oder nicht.",
+   "file": "speech/roechelieu/duell.eroeffnung.roechelieu.ansprechen.v1.mp3",
+   "durationMs": 7280,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "30fc8796-ceb6-4a66-b3a7-4a145ef7f346"
+  },
+  {
+   "id": "duell.eroeffnung.roechelieu.banal.v1",
+   "speaker": "roechelieu",
+   "text": "Khrrr... Banal.",
+   "file": "speech/roechelieu/duell.eroeffnung.roechelieu.banal.v1.mp3",
+   "durationMs": 1920,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "30fc8796-ceb6-4a66-b3a7-4a145ef7f346"
+  },
+  {
+   "id": "schildkroete.erstkontakt.eilig.v1",
+   "speaker": "schildkroete",
+   "text": "Ihr habt es eilig",
+   "file": "speech/schildkroete/schildkroete.erstkontakt.eilig.v1.mp3",
+   "durationMs": 1520,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.erstkontakt.ziel.v1",
+   "speaker": "schildkroete",
+   "text": "Das erkennt man am Ziel.",
+   "file": "speech/schildkroete/schildkroete.erstkontakt.ziel.v1.mp3",
+   "durationMs": 1680,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.betrachten.erstmals.v1",
+   "speaker": "schildkroete",
+   "text": "Wir sonnen uns nicht aus Faulheit. Wir haben nur ein anderes Verhältnis zu Eile.",
+   "file": "speech/schildkroete/schildkroete.betrachten.erstmals.v1.mp3",
+   "durationMs": 5760,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.betrachten.wiederbesuch.v1",
+   "speaker": "schildkroete",
+   "text": "Willkommen zurück. Die Sonne war in der Zwischenzeit außerordentlich produktiv.",
+   "file": "speech/schildkroete/schildkroete.betrachten.wiederbesuch.v1.mp3",
+   "durationMs": 5680,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.insel.erstfrage.v1",
+   "speaker": "schildkroete",
+   "text": "Erst begegnen, dann fragen, dann teilen",
+   "file": "speech/schildkroete/schildkroete.insel.erstfrage.v1.mp3",
+   "durationMs": 3920,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.insel.brombeerhinweis.v1",
+   "speaker": "schildkroete",
+   "text": "Am Brombeerbusch wartet euer nächster Gedanke. Und ein Gespräch, das länger ist als unser Ast.",
+   "file": "speech/schildkroete/schildkroete.insel.brombeerhinweis.v1.mp3",
+   "durationMs": 7680,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.insel.nachbeeren.v1",
+   "speaker": "schildkroete",
+   "text": "Denkt die Notiz der Eiche zu Ende: die Sonne darf aussetzen, oder das Wasser tritt zur Seite. Die Wasseruhr hat einen ausgesprochen poetischen Mechanismus.",
+   "file": "speech/schildkroete/schildkroete.insel.nachbeeren.v1.mp3",
+   "durationMs": 12560,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.insel.wegoffen.v1",
+   "speaker": "schildkroete",
+   "text": "Euer Weg ist offen. Geht zum südlichen Brückenanfang und folgt den hellen Platten nordwärts zur Schwaneninsel.",
+   "file": "speech/schildkroete/schildkroete.insel.wegoffen.v1.mp3",
+   "durationMs": 10000,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.insel.rueckblick.v1",
+   "speaker": "schildkroete",
+   "text": "Ihr kennt den Weg bereits. Manchmal ist der Rückblick der langsamere Teil einer Reise.",
+   "file": "speech/schildkroete/schildkroete.insel.rueckblick.v1.mp3",
+   "durationMs": 6720,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.beeren.leerepfote.v1",
+   "speaker": "schildkroete",
+   "text": "Ein Angebot aus leerer Pfote ist sehr philosophisch. Die drei Zauber-Brombeeren fehlen trotzdem.",
+   "file": "speech/schildkroete/schildkroete.beeren.leerepfote.v1.mp3",
+   "durationMs": 8160,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.beeren.ohnenotiz.v1",
+   "speaker": "schildkroete",
+   "text": "Eine süße Frage. Aber ohne die Notiz aus der Eiche fehlt uns noch die Grammatik.",
+   "file": "speech/schildkroete/schildkroete.beeren.ohnenotiz.v1.mp3",
+   "durationMs": 6400,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.beeren.angenommen.v1",
+   "speaker": "schildkroete",
+   "text": "Nun können wir über unmögliches Wetter reden.",
+   "file": "speech/schildkroete/schildkroete.beeren.angenommen.v1.mp3",
+   "durationMs": 2880,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.frost.tragfaehig.v1",
+   "speaker": "schildkroete",
+   "text": "Gedanken sind hier ausnahmsweise tragfähig",
+   "file": "speech/schildkroete/schildkroete.frost.tragfaehig.v1.mp3",
+   "durationMs": 3120,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.frost.brueckenanfang.v1",
+   "speaker": "schildkroete",
+   "text": "Nun zum südlichen Brückenanfang.",
+   "file": "speech/schildkroete/schildkroete.frost.brueckenanfang.v1.mp3",
+   "durationMs": 2320,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.wasseruhr.mitkurbel.v1",
+   "speaker": "schildkroete",
+   "text": "Die Kurbel passt zur Wasseruhr direkt hier am Ufer. Manche Probleme muss man einfach herumdrehen.",
+   "file": "speech/schildkroete/schildkroete.wasseruhr.mitkurbel.v1.mp3",
+   "durationMs": 8800,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.wasseruhr.ohnekurbel.v1",
+   "speaker": "schildkroete",
+   "text": "Am gelben Tor habt ihr einen Kasten übersehen. Holt die Kurbel, kehrt zu uns zurück und benutzt sie mit dem Wasserzeichen.",
+   "file": "speech/schildkroete/schildkroete.wasseruhr.ohnekurbel.v1.mp3",
+   "durationMs": 9040,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.bonus.wegbekannt.v1",
+   "speaker": "schildkroete",
+   "text": "Ihr habt den Weg bereits gefunden. Behaltet die Beobachtung vom Baum: Ein lauter Wunsch und eine passende Handlung sind nicht immer dasselbe.",
+   "file": "speech/schildkroete/schildkroete.bonus.wegbekannt.v1.mp3",
+   "durationMs": 10880,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.bonus.kurbelda.v1",
+   "speaker": "schildkroete",
+   "text": "Die Kurbel habt ihr schon. Eure Wasseruhr wartet direkt hier am Ufer.",
+   "file": "speech/schildkroete/schildkroete.bonus.kurbelda.v1.mp3",
+   "durationMs": 5600,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "schildkroete.bonus.stamm.v1",
+   "speaker": "schildkroete",
+   "text": "Ein Stamm bleibt ein Stamm, auch wenn man ihn anschreit. Und ein Kasten bleibt verschlossen, solange man nur daran vorbeigeht.",
+   "file": "speech/schildkroete/schildkroete.bonus.stamm.v1.mp3",
+   "durationMs": 9600,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "0c51919f-0756-5f8d-8169-026a339d8fd7"
+  },
+  {
+   "id": "basti.betrachten.v1",
+   "speaker": "basti",
+   "text": "Nur ganz kurz …",
+   "file": "speech/basti/basti.betrachten.v1.mp3",
+   "durationMs": 1440,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "6f98d3dd-324f-4845-8c28-c1d1647a06cd"
+  },
+  {
+   "id": "basti.ansprechen.v1",
+   "speaker": "basti",
+   "text": "Nur eine Sache noch. Also eigentlich drei. Wobei die erste eine Vorgeschichte hat.",
+   "file": "speech/basti/basti.ansprechen.v1.mp3",
+   "durationMs": 6320,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "6f98d3dd-324f-4845-8c28-c1d1647a06cd"
+  },
+  {
+   "id": "basti.begruessung.brombeeren.v1",
+   "speaker": "basti",
+   "text": "Ach, wo ich euch gerade treffe …",
+   "file": "speech/basti/basti.begruessung.brombeeren.v1.mp3",
+   "durationMs": 2160,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "6f98d3dd-324f-4845-8c28-c1d1647a06cd"
+  },
+  {
+   "id": "basti.gespraechsueberschrift.v1",
+   "speaker": "basti",
+   "text": "Wo ich dich gerade treffe …",
+   "file": "speech/basti/basti.gespraechsueberschrift.v1.mp3",
+   "durationMs": 2320,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "6f98d3dd-324f-4845-8c28-c1d1647a06cd"
+  },
+  {
+   "id": "basti.fahrradschlauch.v1",
+   "speaker": "basti",
+   "text": "Also, bevor ich zu dem Schlauch komme, muss ich kurz erklären, wie ich überhaupt zum Radfahren kam …",
+   "file": "speech/basti/basti.fahrradschlauch.v1.mp3",
+   "durationMs": 6160,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "6f98d3dd-324f-4845-8c28-c1d1647a06cd"
+  },
+  {
+   "id": "basti.brombeerausrede.antwort.v1",
+   "speaker": "basti",
+   "text": "Wir müssen die Brombeer-Angelegenheit dringend klären.",
+   "file": "speech/basti/basti.brombeerausrede.antwort.v1.mp3",
+   "durationMs": 3360,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "6f98d3dd-324f-4845-8c28-c1d1647a06cd"
+  },
+  {
+   "id": "fufu.titel.plan.v1",
+   "speaker": "fufu",
+   "text": "Der Hund da hinten. Ich sollte mich vorstellen.",
+   "file": "speech/fufu/fufu.titel.plan.v1.mp3",
+   "durationMs": 2800,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.titel.vorgehen.v1",
+   "speaker": "fufu",
+   "text": "Ich gehe schon mal vor.",
+   "file": "speech/fufu/fufu.titel.vorgehen.v1.mp3",
+   "durationMs": 1200,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.flausch.wiese.v1",
+   "speaker": "fufu",
+   "text": "Diese Wiese ist nun sozial übergriffig weich.",
+   "file": "speech/fufu/fufu.flausch.wiese.v1.mp3",
+   "durationMs": 3040,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.tor.tuersteher.v1",
+   "speaker": "fufu",
+   "text": "Für einen Türsteher ziemlich gesprächig.",
+   "file": "speech/fufu/fufu.tor.tuersteher.v1.mp3",
+   "durationMs": 2640,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "duell.roechelieu.passieren.v1",
+   "speaker": "roechelieu",
+   "text": "Khrrr… Ihr dürft passieren.",
+   "file": "speech/roechelieu/duell.roechelieu.passieren.v1.mp3",
+   "durationMs": 2800,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "30fc8796-ceb6-4a66-b3a7-4a145ef7f346"
+  },
+  {
+   "id": "fufu.mila.formular.v1",
+   "speaker": "fufu",
+   "text": "Immerhin gab es kein Formular.",
+   "file": "speech/fufu/fufu.mila.formular.v1.mp3",
+   "durationMs": 1840,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.bellen.abteilung.v1",
+   "speaker": "fufu",
+   "text": "Für die akustische Abteilung ist Tessa zuständig.",
+   "file": "speech/fufu/fufu.bellen.abteilung.v1.mp3",
+   "durationMs": 2720,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.roechelieu.beschwerde.v1",
+   "speaker": "fufu",
+   "text": "Tessa. Der Herr wünscht eine akustische Beschwerde.",
+   "file": "speech/fufu/fufu.roechelieu.beschwerde.v1.mp3",
+   "durationMs": 2880,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.duell.beschnueffeln.v1",
+   "speaker": "fufu",
+   "text": "Erst beschnüffeln wir einander. Beide. Dann zerlegen wir fremde Egos.",
+   "file": "speech/fufu/fufu.duell.beschnueffeln.v1.mp3",
+   "durationMs": 4720,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.duell.einschaetzung.v1",
+   "speaker": "fufu",
+   "text": "Das war meine abschließende Einschätzung. Tessa übernimmt den hörbaren Teil.",
+   "file": "speech/fufu/fufu.duell.einschaetzung.v1.mp3",
+   "durationMs": 3920,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.spielstand.geladen.v1",
+   "speaker": "fufu",
+   "text": "Wir waren nie weg. Die Welt hat nur kurz aufgehört, uns zu laden.",
+   "file": "speech/fufu/fufu.spielstand.geladen.v1.mp3",
+   "durationMs": 4080,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.wasserzeichen.verwaltungsakt.v1",
+   "speaker": "fufu",
+   "text": "Endlich ein Verwaltungsakt mit zwei Ausgängen.",
+   "file": "speech/fufu/fufu.wasserzeichen.verwaltungsakt.v1.mp3",
+   "durationMs": 2880,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.tempel.rotefaden.v1",
+   "speaker": "fufu",
+   "text": "Sie hat einen unzerstörbaren roten Faden.",
+   "file": "speech/fufu/fufu.tempel.rotefaden.v1.mp3",
+   "durationMs": 2640,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.eiche.klingelschilder.v1",
+   "speaker": "fufu",
+   "text": "Und niemand hat Klingelschilder angebracht.",
+   "file": "speech/fufu/fufu.eiche.klingelschilder.v1.mp3",
+   "durationMs": 2320,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.bruecke.abkuerzung.v1",
+   "speaker": "fufu",
+   "text": "Eine Abkürzung mit erstaunlich viel Vorgeschichte.",
+   "file": "speech/fufu/fufu.bruecke.abkuerzung.v1.mp3",
+   "durationMs": 3040,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.basti.ausrede.v1",
+   "speaker": "fufu",
+   "text": "Wir müssen jetzt dringend pflücken.",
+   "file": "speech/fufu/fufu.basti.ausrede.v1.mp3",
+   "durationMs": 1600,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.cache.besitz.v1",
+   "speaker": "fufu",
+   "text": "Besitz ist überschätzt. Lesekompetenz nicht.",
+   "file": "speech/fufu/fufu.cache.besitz.v1.mp3",
+   "durationMs": 3600,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.schildkroeten.gespraechsfolge.v1",
+   "speaker": "fufu",
+   "text": "Endlich eine brauchbare Gesprächsfolge.",
+   "file": "speech/fufu/fufu.schildkroeten.gespraechsfolge.v1.mp3",
+   "durationMs": 2320,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.waschbaer.reihenfolge.v1",
+   "speaker": "fufu",
+   "text": "Die Reihenfolge ist hier offenbar das eigentliche Problem.",
+   "file": "speech/fufu/fufu.waschbaer.reihenfolge.v1.mp3",
+   "durationMs": 3120,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.tempel.zusammenarbeit.v1",
+   "speaker": "fufu",
+   "text": "Zusammenarbeit ist, wenn beide recht haben und niemand eine Sitzung einberuft.",
+   "file": "speech/fufu/fufu.tempel.zusammenarbeit.v1.mp3",
+   "durationMs": 4400,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.morpheus.klugersieg.v1",
+   "speaker": "fufu",
+   "text": "Ein kluger Sieg hat manchmal keinen Gegner.",
+   "file": "speech/fufu/fufu.morpheus.klugersieg.v1.mp3",
+   "durationMs": 2720,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.frieda.nachmittag.v1",
+   "speaker": "fufu",
+   "text": "Es gibt mehr als eine Art, einen Nachmittag zu gestalten.",
+   "file": "speech/fufu/fufu.frieda.nachmittag.v1.mp3",
+   "durationMs": 3120,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.wasseruhr.geloest.v1",
+   "speaker": "fufu",
+   "text": "Ein gelöstes Problem muss man nicht zur Sicherheit noch einmal verdrehen.",
+   "file": "speech/fufu/fufu.wasseruhr.geloest.v1.mp3",
+   "durationMs": 3520,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.wasseruhr.wenigerinhalt.v1",
+   "speaker": "fufu",
+   "text": "Ausnahmsweise ist weniger Inhalt die Lösung.",
+   "file": "speech/fufu/fufu.wasseruhr.wenigerinhalt.v1.mp3",
+   "durationMs": 2640,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  },
+  {
+   "id": "fufu.lernnotizen.motto.v1",
+   "speaker": "fufu",
+   "text": "Erst verstehen. Dann beeindruckend schauen.",
+   "file": "speech/fufu/fufu.lernnotizen.motto.v1.mp3",
+   "durationMs": 3280,
+   "provider": "elevenlabs",
+   "model": "elevenlabs",
+   "voiceId": "3c2b83c0-2e0a-5ae8-998a-a5fe71b7eccd"
+  }
+ ],
+ "utterances": [
+  {
+   "id": "absatz.schildkroete.erstkontakt.eilig.v1",
+   "text": "Auf einem Ast liegt eine kleine Familie in der Sonne. „Ihr habt es eilig“, sagt die älteste Schildkröte. „Das erkennt man am Ziel.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "schildkroete.erstkontakt.eilig.v1",
+    "schildkroete.erstkontakt.ziel.v1"
+   ]
+  },
+  {
+   "id": "absatz.schildkroete.betrachten.erstmals.v1",
+   "text": "„Wir sonnen uns nicht aus Faulheit. Wir haben nur ein anderes Verhältnis zu Eile.“ Die Schildkröten wenden euch langsam die Köpfe zu.",
+   "speaker": "narrator",
+   "lineIds": [
+    "schildkroete.betrachten.erstmals.v1"
+   ]
+  },
+  {
+   "id": "absatz.schildkroete.insel.erstfrage.v1",
+   "text": "„Erst begegnen, dann fragen, dann teilen“, sagt die älteste. „Am Brombeerbusch wartet euer nächster Gedanke. Und ein Gespräch, das länger ist als unser Ast.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "schildkroete.insel.erstfrage.v1",
+    "schildkroete.insel.brombeerhinweis.v1"
+   ]
+  },
+  {
+   "id": "absatz.schildkroete.beeren.leerepfote.v1",
+   "text": "„Ein Angebot aus leerer Pfote ist sehr philosophisch. Die drei Zauber-Brombeeren fehlen trotzdem.“ Fufu braucht den Menschen am Busch.",
+   "speaker": "narrator",
+   "lineIds": [
+    "schildkroete.beeren.leerepfote.v1"
+   ]
+  },
+  {
+   "id": "absatz.schildkroete.beeren.ohnenotiz.v1",
+   "text": "„Eine süße Frage. Aber ohne die Notiz aus der Eiche fehlt uns noch die Grammatik.“ Die Beeren bleiben bei euch.",
+   "speaker": "narrator",
+   "lineIds": [
+    "schildkroete.beeren.ohnenotiz.v1"
+   ]
+  },
+  {
+   "id": "absatz.schildkroete.beeren.angenommen.v1",
+   "text": "Die Schildkröten nehmen die drei Zauberbeeren an. „Nun können wir über unmögliches Wetter reden.“ Fufu denkt: „Endlich eine brauchbare Gesprächsfolge.“ (Echte Wildtiere bleiben ungefüttert.)",
+   "speaker": "narrator",
+   "lineIds": [
+    "schildkroete.beeren.angenommen.v1",
+    "fufu.schildkroeten.gespraechsfolge.v1"
+   ]
+  },
+  {
+   "id": "absatz.schildkroete.frost.tragfaehig.v1",
+   "text": "Fufu denkt so kühl, dass der Teich eine magische Eisstraße bekommt. „Gedanken sind hier ausnahmsweise tragfähig“, sagt die Schildkröte. „Nun zum südlichen Brückenanfang.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "schildkroete.frost.tragfaehig.v1",
+    "schildkroete.frost.brueckenanfang.v1"
+   ]
+  },
+  {
+   "id": "absatz.schildkroete.bonus.wegbekannt.v1",
+   "text": "„Ihr habt den Weg bereits gefunden. Behaltet die Beobachtung vom Baum: Ein lauter Wunsch und eine passende Handlung sind nicht immer dasselbe.“ Fufu nickt innerlich.",
+   "speaker": "narrator",
+   "lineIds": [
+    "schildkroete.bonus.wegbekannt.v1"
+   ]
+  },
+  {
+   "id": "absatz.schildkroete.bonus.kurbelda.v1",
+   "text": "„Die Kurbel habt ihr schon. Eure Wasseruhr wartet direkt hier am Ufer.“ Tessa findet diese Form von Gedächtnisprotokoll etwas aufdringlich.",
+   "speaker": "narrator",
+   "lineIds": [
+    "schildkroete.bonus.kurbelda.v1"
+   ]
+  },
+  {
+   "id": "absatz.schildkroete.bonus.stamm.v1",
+   "text": "„Ein Stamm bleibt ein Stamm, auch wenn man ihn anschreit. Und ein Kasten bleibt verschlossen, solange man nur daran vorbeigeht.“ Tessa nimmt das erstaunlich persönlich.",
+   "speaker": "narrator",
+   "lineIds": [
+    "schildkroete.bonus.stamm.v1"
+   ]
+  },
+  {
+   "id": "absatz.duell.eroeffnung.mila.gesperrt.v1",
+   "text": "Mila mustert euch ruhig. „Wer einander nicht kennt, kann mich nicht prüfen.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "duell.eroeffnung.mila.gesperrt.v1"
+   ]
+  },
+  {
+   "id": "absatz.duell.eroeffnung.dackel.gesperrt.v1",
+   "text": "Der Dackel knurrt, hält dann aber inne. „Erst schnüffelt ihr euch ab. Dann redet ihr mit mir.\"",
+   "speaker": "narrator",
+   "lineIds": [
+    "duell.eroeffnung.dackel.gesperrt.v1"
+   ]
+  },
+  {
+   "id": "absatz.duell.eroeffnung.roechelieu.ansprechen.v1",
+   "text": "Khrrr... Sprecht nicht. Bellt. Das Duell beginnt, ob ihr wollt oder nicht.",
+   "speaker": "narrator",
+   "lineIds": [
+    "duell.eroeffnung.roechelieu.ansprechen.v1"
+   ]
+  },
+  {
+   "id": "absatz.duell.eroeffnung.roechelieu.banal.v1",
+   "text": "Khrrr... „Banal.\" Röchelieu blickt nicht einmal hin. Das Duell beginnt trotzdem.",
+   "speaker": "narrator",
+   "lineIds": [
+    "duell.eroeffnung.roechelieu.banal.v1"
+   ]
+  },
+  {
+   "id": "absatz.basti.betrachten.v1",
+   "text": "Basti lehnt am Fahrrad. „Nur ganz kurz …“ Der Satz entfaltet bereits einen zweiten Nachmittag.",
+   "speaker": "narrator",
+   "lineIds": [
+    "basti.betrachten.v1"
+   ]
+  },
+  {
+   "id": "absatz.basti.ansprechen.v1",
+   "text": "Basti: „Nur eine Sache noch. Also eigentlich drei. Wobei die erste eine Vorgeschichte hat.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "basti.ansprechen.v1"
+   ]
+  },
+  {
+   "id": "absatz.basti.begruessung.brombeeren.v1",
+   "text": "Fufu sieht Brombeeren. Aus der Grande Dame wird ein zielstrebiger Pfeil. Basti hebt schon die Hand: „Ach, wo ich euch gerade treffe …“",
+   "speaker": "narrator",
+   "lineIds": [
+    "basti.begruessung.brombeeren.v1"
+   ]
+  },
+  {
+   "id": "absatz.basti.fahrradschlauch.v1",
+   "text": "Basti: „Also, bevor ich zu dem Schlauch komme, muss ich kurz erklären, wie ich überhaupt zum Radfahren kam …“ Sunny setzt sich. Sie kennt die Langfassung.",
+   "speaker": "narrator",
+   "lineIds": [
+    "basti.fahrradschlauch.v1"
+   ]
+  },
+  {
+   "id": "absatz.basti.brombeerausrede.antwort.v1",
+   "text": "Fufu richtet sich auf den Busch aus. Der Mensch versteht: „Wir müssen die Brombeer-Angelegenheit dringend klären.“ Sunny schaut freundlich. Morpheus behält seinen Gegenstand. Ihr lasst beiden Platz.",
+   "speaker": "narrator",
+   "lineIds": [
+    "basti.brombeerausrede.antwort.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.tor.tuersteher.v1",
+   "text": "„Khrrr… Ihr dürft passieren.“ Das Tor schwingt auf. Der Weg führt zur monumentalen Eiche. Fufu denkt: „Für einen Türsteher ziemlich gesprächig.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "duell.roechelieu.passieren.v1",
+    "fufu.tor.tuersteher.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.mila.formular.v1",
+   "text": "Mila tritt beiseite. Karim: „Das war jetzt aber sehr formal.“ Fufu denkt: „Immerhin gab es kein Formular.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.mila.formular.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.bellen.abteilung.v1",
+   "text": "Fufu bleibt still. Ihr Blick sagt: „Für die akustische Abteilung ist Tessa zuständig.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.bellen.abteilung.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.roechelieu.beschwerde.v1",
+   "text": "Fufu mustert Röchelieu still. Ihr Gedanke ist eindeutig: „Tessa. Der Herr wünscht eine akustische Beschwerde.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.roechelieu.beschwerde.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.duell.beschnueffeln.v1",
+   "text": "Fufu: „Erst beschnüffeln wir einander. Beide. Dann zerlegen wir fremde Egos.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.duell.beschnueffeln.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.duell.einschaetzung.v1",
+   "text": "Fufu denkt: „Das war meine abschließende Einschätzung. Tessa übernimmt den hörbaren Teil.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.duell.einschaetzung.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.spielstand.geladen.v1",
+   "text": "Fufu denkt: „Wir waren nie weg. Die Welt hat nur kurz aufgehört, uns zu laden.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.spielstand.geladen.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.wasserzeichen.verwaltungsakt.v1",
+   "text": "Eine rätselhafte Wasseruhr: links eine Schneeflocke, rechts eine Kurbel. Fufu: „Endlich ein Verwaltungsakt mit zwei Ausgängen.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.wasserzeichen.verwaltungsakt.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.tempel.rotefaden.v1",
+   "text": "Ein ruhiger Ort nach erstaunlich vielen Worten. Tessa: „Ist der Knochen hier?“ Fufu denkt: „Sie hat einen unzerstörbaren roten Faden.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.tempel.rotefaden.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.eiche.klingelschilder.v1",
+   "text": "Die Eiche hat mehr Zimmer als mancher Altbau. Fufu denkt: „Und niemand hat Klingelschilder angebracht.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.eiche.klingelschilder.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.bruecke.abkuerzung.v1",
+   "text": "Die Wasseruhr lässt den Teich wie einen Vorhang zurückweichen. Ein altertümlicher Weg wird sichtbar: von Süden nach Norden. Fufu denkt: „Eine Abkürzung mit erstaunlich viel Vorgeschichte.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.bruecke.abkuerzung.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.cache.besitz.v1",
+   "text": "Ihr schreibt den Zettel ab: „Drei Wellen. Ein Gedanke. Ein leerer Platz für die Sonne.“ Der Cache bleibt vollständig dort. Fufu denkt: „Besitz ist überschätzt. Lesekompetenz nicht.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.cache.besitz.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.waschbaer.reihenfolge.v1",
+   "text": "Die Beobachtungen sind notiert. Fufu betrachtet Baum, Waschbär und Tessa in dieser Reihenfolge. „Die Reihenfolge ist hier offenbar das eigentliche Problem.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.waschbaer.reihenfolge.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.tempel.zusammenarbeit.v1",
+   "text": "Tessa findet die Spur. Fufu sieht die passende Nische. „Zusammenarbeit“, denkt Fufu, „ist, wenn beide recht haben und niemand eine Sitzung einberuft.“ Ein Knochen schimmert.",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.tempel.zusammenarbeit.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.morpheus.klugersieg.v1",
+   "text": "Morpheus hält seinen Gegenstand fest. Ihr bleibt auf Abstand und geht einen Bogen. Kein Duell, kein Griff ins Maul. Fufu denkt: „Ein kluger Sieg hat manchmal keinen Gegner.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.morpheus.klugersieg.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.frieda.nachmittag.v1",
+   "text": "Fufu erlaubt sich mit Frieda eine kleine Spielpause am Weg. Zwei Schritte vor, einer zur Seite. Tessa bleibt derweil bei ihrer Angelegenheit mit dem Baum. Fufu denkt: „Es gibt mehr als eine Art, einen Nachmittag zu gestalten.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.frieda.nachmittag.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.wasseruhr.geloest.v1",
+   "text": "Der Weg zur Insel ist bereits frei. Fufu denkt: „Ein gelöstes Problem muss man nicht zur Sicherheit noch einmal verdrehen.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.wasseruhr.geloest.v1"
+   ]
+  },
+  {
+   "id": "absatz.fufu.wasseruhr.wenigerinhalt.v1",
+   "text": "Die Kurbel dreht die Wasseruhr. Der Teich tritt zur Seite und gibt einen altertümlichen Weg frei. Fufu denkt: „Ausnahmsweise ist weniger Inhalt die Lösung.“",
+   "speaker": "narrator",
+   "lineIds": [
+    "fufu.wasseruhr.wenigerinhalt.v1"
+   ]
+  }
+ ]
 }

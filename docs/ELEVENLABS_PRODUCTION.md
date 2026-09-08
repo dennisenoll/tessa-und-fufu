@@ -1,6 +1,8 @@
 # ElevenLabs: Stimmen und Klang der Karlsaue
 
-Stand: 08.09.2026. Produktionsvorbereitung und Laufzeitschnittstelle sind implementiert. **Noch keine neuen Sprachaufnahmen oder ElevenLabs-Geräusche erzeugt.** Das Spiel bleibt vollständig mit sichtbaren Texten bedienbar. Der leere Aufnahmekatalog ist kein behaupteter Vertonungsabschluss.
+Stand: 08.09.2026. **112 von Claude gelieferte ElevenLabs-Sprachclips und fünf bestehende Tessa-Bellschnitte sind in der Testfassung integriert.** Alle importierten Dateien wurden bytegenau verglichen und vollständig dekodiert. Die fünf Beller sind keine ElevenLabs-Neuproduktion. Die Hörabnahme durch Dennis bleibt offen und erfolgt im Spiel; eine separate Stimmenauswahl entfällt. Maßgeblich ist [AUDIO_TESTFASSUNG.md](AUDIO_TESTFASSUNG.md).
+
+Die folgenden Abschnitte dokumentieren den ursprünglichen Umfang und die vorbereitete Schnittstelle. Zugangshinweise und noch offene Produktionsschritte darin gehören zur Vorbereitung vor Claudes Lieferung; sie sind kein neuer Generierungsauftrag.
 
 ## Verbindlicher Umfang: erster Durchgang
 
@@ -16,7 +18,7 @@ Bei der Zugangsprüfung boten die Codex-Werkzeuge Higgsfield `generate_audio` mi
 
 Higgsfields Sprachwerkzeug erzeugt laut eigener Beschreibung **keine Musik oder Soundeffekte**. In den verfügbaren direkten Tools ist kein separater ElevenLabs-Server vorhanden. Geprüft wurden außerdem nur passende Umgebungsvariablennamen, der installierte CLI-Befehl und die Servernamen bekannter Konfigurationsdateien: kein ElevenLabs-CLI-Befehl und keine passende API-Umgebungsvariable in diesem Prozess; Claudes globale Servernamen sind `firecrawl`, `exa`, `higgsfield`, `sistrix`. Daraus folgt keine Aussage über andere, ununtersuchte Anmeldungen. Schlüsselwerte wurden nicht gelesen oder ausgegeben.
 
-Der vorbereitete [Claude-Code-Auftrag](CLAUDE_AUDIO_PROMPT.md) nutzt Dennis' gewünschten Ausweichweg und wurde **noch nicht gesendet**. Er sieht Medien in einem separaten Produktionsordner vor, ohne Git-Branches, Engine oder App gemeinsam zu bearbeiten. Die Extraktion ist auf die vier Bereiche beschränkt; aus Rückruf-, Lern- und Titeltexten gehören nur tatsächlich enthaltene Fufu-Gedanken dazu. Es sind weiterhin keine Aufnahmen entstanden.
+Der [historische Claude-Code-Auftrag](CLAUDE_AUDIO_PROMPT.md) führte zu Claudes Lieferung im getrennten Produktionsordner. Die Laufzeitdateien sind jetzt integriert; die ursprüngliche Extraktion und die offene Hörabnahme sind im [Integrationsbericht](AUDIO_TESTFASSUNG.md) eingeordnet.
 
 ## Rollen und Hörproben
 
@@ -38,7 +40,7 @@ Tessa, Fufu, Sunny, Morpheus, Röchelieu, Karlsaue und Siebenbergen werden im Pi
 
 Der endgültige Katalog wird aus dem aktuellen Quellstand abgeleitet und deckt ausschließlich die vier Bereiche des ersten Durchgangs vollständig ab. Bei Duellen zählen sämtliche erreichbaren Konter und Ergebnisse, bei Schildkröten beide Wetterwege und Wiederbesuche. Fufus Gedanken im gesamten Quellbaum suchen, einschließlich eingebetteter Zitate. Bei Basti nur eigene Aussagen übernehmen. Keine weiteren Sprecher oder Erzählpassagen durch gemeinsame Absätze versehentlich einschließen.
 
-Commit und Dateihashes dokumentieren; dynamische Varianten und echte Sprecherwechsel inhaltlich prüfen. Ausgeschlossene Inhalte gehören separat in einen knappen Ausblick auf Durchgang 2 und zählen nicht als fehlende Pflichtaufnahmen. Noch immer liegen 0 neue Aufnahmen vor. Die 16 Rollenprofile und 24 SFX-Briefs sind ein vorbereiteter Vorrat.
+Commit und Dateihashes dokumentieren; dynamische Varianten und echte Sprecherwechsel inhaltlich prüfen. Ausgeschlossene Inhalte gehören separat in einen knappen Ausblick auf Durchgang 2 und zählen nicht als fehlende Pflichtaufnahmen. Zur damaligen Vorbereitung lagen noch keine Aufnahmen vor; die Lieferung umfasst inzwischen 112 Sprachclips. Die 16 Rollenprofile und 24 SFX-Briefs sind ein vorbereiteter Vorrat.
 
 Die IDs bleiben stabil, zum Beispiel `titel.fufu.gedanke.v1`. Ändert sich der hörbare Text, erhält er eine neue Revision. Identischer Text derselben Figur kann eine Aufnahme wiederverwenden; gleicher Text unterschiedlicher Figuren benötigt eigene Clips. Dynamische Texte müssen in ihre erreichbaren Varianten aufgelöst werden, ohne Variablenklammern vorzulesen.
 

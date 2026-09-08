@@ -9,6 +9,7 @@ import { WorldSceneId } from './types';
 import { getRecallPhase, getRecallTarget, completeRecallReturn, completeRecallRelapse, chooseRecallAction } from './world/raccoonRecall';
 import { DOG_WALK_SPEED, getDogAnchorReason, getEntryRun } from './world/dogMovement';
 import { speech } from './speech';
+import { SpeechToggle } from './components/SpeechToggle';
 import { VerbBar } from './components/VerbBar';
 import { Inventory } from './components/Inventory';
 import { DialogBox } from './components/DialogBox';
@@ -17,6 +18,8 @@ import { Toast } from './components/Toast';
 import { EndCredits } from './components/EndCredits';
 import { Portraits } from './components/Portraits';
 import { TitleScreen } from './components/TitleScreen';
+import { ListenButton } from './components/ListenButton';
+import { HEAR, spoken } from './speech/cues';
 import { loadGame, saveGame } from './savegame';
 import {
   actionSentence,
@@ -82,7 +85,6 @@ export function App() {
   const [mapOpen, setMapOpen] = useState(false);
   const [bridgeOpen, setBridgeOpen] = useState(false);
   const [showHotspots, setShowHotspots] = useState(false);
-  const [speechEnabled, setSpeechEnabled] = useState(true);
   const [titleOpen, setTitleOpen] = useState(true);
   const titleOpenRef = useRef(titleOpen);
   titleOpenRef.current = titleOpen;
@@ -106,6 +108,7 @@ export function App() {
   const actionBusy = useRef(false);
   const entryRunRef = useRef<{ dog: DogId; promise: Promise<void> } | null>(null);
   const recallRunRef = useRef<{ dog: DogId; promise: Promise<void> } | null>(null);
+  const pendingSpeechPrefix = useRef<{ text: string; ids: readonly string[] } | null>(null);
   const recallPhase = getRecallPhase(state);
   const worldScene = state.world.scene;
   const worldLocation = WORLD_LOCATIONS[worldScene];
@@ -232,7 +235,12 @@ export function App() {
   }, [worldScene, titleOpen, recallPhase]);
 
   useEffect(() => {
-    if (!titleOpen && state.narration && state.audioStarted) speech.playText(state.narration, state.narrationSpeaker ?? 'narrator');
+    if (titleOpen || state.duel || mapOpen || bridgeOpen || !state.narration || !state.audioStarted) return;
+    const prefix = pendingSpeechPrefix.current;
+    pendingSpeechPrefix.current = null;
+    if (prefix?.text === state.narration) {
+      speech.playSequence(`excuse:${state.narration}`, spoken([...prefix.ids, ...speech.getLineIds(state.narration, state.narrationSpeaker ?? 'narrator')]));
+    } else speech.playText(state.narration, state.narrationSpeaker ?? 'narrator');
   }, [state.narration, state.narrationSpeaker, state.audioStarted, titleOpen]);
 
   const startAudioIfNeeded = () => {
@@ -269,6 +277,8 @@ export function App() {
   }, [state.pending, state.selectedVerb, hoverTarget]);
 
   const executeAction = async (action: PendingAction) => {
+    speech.stop();
+    pendingSpeechPrefix.current = null;
     const ticket = ++actionEpoch.current;
     actionBusy.current = true;
     const actingDog = stateRef.current.activeDog;
@@ -477,6 +487,7 @@ export function App() {
   };
 
   const handleDuelAnswer = (idx: number) => {
+    speech.stop();
     const current = stateRef.current;
     if (!current.duel || current.duel.finished) return;
     const { newDuel, correct } = answerDuel(current, idx);
@@ -499,6 +510,7 @@ export function App() {
   };
 
   const handleDuelClose = () => {
+    speech.stop();
     const current = stateRef.current;
     const bossWon = current.duel?.opponent === 'röchelieu' && current.duel.finished === 'win';
     const next = settleDuel(current);
@@ -512,6 +524,7 @@ export function App() {
   };
 
   const handleDuelRetry = () => {
+    speech.stop();
     setState((s) => {
       if (!s.duel) return s;
       return { ...s, duel: buildDuel(s.duel.opponent) };
@@ -698,6 +711,8 @@ export function App() {
     let typed = '';
     const handler = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !stateRef.current.duel && !stateRef.current.passantDialogOpen) {
+        speech.stop();
+        pendingSpeechPrefix.current = null;
         actionEpoch.current++;
         actionBusy.current = false;
         stopPlayerWalks();
@@ -856,11 +871,13 @@ export function App() {
   };
 
   const enterGame = () => {
+    speech.stop();
     titleOpenRef.current = false;
     setTitleOpen(false);
     startAudioIfNeeded();
   };
   const commitWorld = (next: GameState) => {
+    pendingSpeechPrefix.current = null;
     actionEpoch.current++;
     actionBusy.current = false;
     if (next.world.scene !== stateRef.current.world.scene || next.gameEnded !== stateRef.current.gameEnded) {
@@ -882,7 +899,11 @@ export function App() {
       commitWorld({ ...current, narration: 'Tessa läuft noch zum Stamm. Dennis wartet am Weg; erst danach beobachtet er ihre Blickrichtung.', narrationSpeaker: 'narrator' });
       return;
     }
-    commitWorld(chooseWorldDialog(current, choiceId));
+    const next = chooseWorldDialog(current, choiceId);
+    commitWorld(next);
+    if (choiceId === 'basti-berries' && current.activeDog === 'fufu' && next.world.flags.bastiEvaded && next !== current && next.narration) {
+      pendingSpeechPrefix.current = { text: next.narration, ids: HEAR.berryExcuse };
+    }
   };
   if (titleOpen) return <TitleScreen onContinue={savedGame ? enterGame : undefined} onStart={() => {
     const fresh = createInitialState();
@@ -897,9 +918,9 @@ export function App() {
         <div className="place-title"><span>Karlsaue · Kassel</span><strong>{worldLocation.title}</strong></div>
         <div className="adventure-tools">
           <span className="world-weather-label">{({ klar: 'Spaziergang im Grünen', daemmerung: 'Die Dämmerung kommt', frost: 'Fufus frostige Idee', abgelassen: 'Ein überraschend trockener Teich' })[state.world.weather]}</span>
-          <button onClick={() => { actionEpoch.current++; actionBusy.current = false; stopPlayerWalks(); setMapOpen(true); }} disabled={!!state.duel || state.passantDialogOpen || state.gameEnded} className="map-tool"><MiniMap state={state} /><span>Karte & Notizen</span></button>
+          <button onClick={() => { speech.stop(); actionEpoch.current++; actionBusy.current = false; stopPlayerWalks(); setMapOpen(true); }} disabled={!!state.duel || state.passantDialogOpen || state.gameEnded} className="map-tool"><MiniMap state={state} /><span>Karte & Notizen</span></button>
           <button onClick={() => setShowHotspots(!showHotspots)} aria-pressed={showHotspots}>Spuren {showHotspots ? 'aus' : 'zeigen'}</button>
-          {speech.getStatus().availableLines > 0 && <button onClick={() => { speech.setEnabled(!speechEnabled); setSpeechEnabled(!speechEnabled); }}>Stimmen {speechEnabled ? 'an' : 'aus'}</button>}
+          {speech.getStatus().availableLines > 0 && <SpeechToggle />}
         </div>
       </header>
       {import.meta.env.DEV && new URLSearchParams(location.search).has('debug') && (
@@ -946,7 +967,7 @@ export function App() {
       </div>}
       <nav className="world-paths" aria-label="Wege durch die Karlsaue">
         {worldExits.map(exit => <button key={exit.id} disabled={!!state.duel || state.passantDialogOpen || state.gameEnded} className={exit.locked ? 'locked-path' : ''} title={exit.reason ?? exit.label} onClick={() => handleTravel(exit.target)}>{exit.locked ? '◇' : '→'} {exit.label}</button>)}
-        {worldScene === 'bruecke' && !state.world.flags.bridgeCompleted && <button className="cross-bridge-button" onClick={() => setBridgeOpen(true)}>Über die Brücke springen →</button>}
+        {worldScene === 'bruecke' && !state.world.flags.bridgeCompleted && <button className="cross-bridge-button" onClick={() => { speech.stop(); setBridgeOpen(true); }}>Über die Brücke springen →</button>}
       </nav>
       <div className="action-line-wrap">
         <div className="action-line">{actionLine}</div>
@@ -978,15 +999,18 @@ export function App() {
       </div>
       {worldChoices.length > 0 && !mapOpen && !bridgeOpen && <section className="world-conversation" aria-label="Gespräch" role="dialog" aria-modal="false">
         <p className="conversation-caption">{state.world.dialog === 'waschbaer-quiz' ? getRaccoonQuestion(state)?.question ?? 'Hundeerziehung 101 · geschafft' : state.world.dialog === 'raccoon-recall' ? 'Tessa zurückholen · erst schauen, dann rufen' : state.world.dialog === 'basti' ? 'Basti: „Wo ich dich gerade treffe …“' : 'Ein paar wohlgewählte Worte'}</p>
+        {state.world.dialog === 'basti' && <ListenButton label="Bastis Begrüßung anhören" ids={HEAR.bastiHeading} />}
         {state.narration !== (state.world.dialog === 'waschbaer-quiz' ? getRaccoonQuestion(state)?.question : null) && <p className="conversation-line">{state.narration}</p>}
         <div>{worldChoices.map(choice => <button key={choice.id} onClick={() => handleWorldChoice(choice.id)}>{choice.label}</button>)}</div>
         {state.world.dialog === 'waschbaer-quiz' && <DogLearningNotes />}
       </section>}
-      {mapOpen && <WorldMap state={state} onClose={() => setMapOpen(false)} onTravel={handleTravel} />}
-      {bridgeOpen && <BridgeCrossing weather={state.world.weather} onLeave={() => setBridgeOpen(false)} onComplete={() => { setBridgeOpen(false); commitWorld(completeBridge(stateRef.current)); }} />}
+      {mapOpen && <WorldMap state={state} onClose={() => { speech.stop(); setMapOpen(false); }} onTravel={handleTravel} />}
+      {bridgeOpen && <BridgeCrossing weather={state.world.weather} onLeave={() => { speech.stop(); setBridgeOpen(false); }} onComplete={() => { setBridgeOpen(false); commitWorld(completeBridge(stateRef.current)); }} />}
       {state.duel && (
         <BellDuel
           duel={state.duel}
+          openingNarration={state.narration ?? undefined}
+          openingSpeaker={state.narrationSpeaker ?? 'narrator'}
           activeDog={state.activeDog}
           onAnswer={handleDuelAnswer}
           onClose={handleDuelClose}

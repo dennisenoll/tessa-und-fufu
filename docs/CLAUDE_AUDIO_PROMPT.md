@@ -1,6 +1,6 @@
 # Auftrag für Claude Code: ElevenLabs – erster Durchgang
 
-Stand: 08.09.2026, nach Dennis’ Eingrenzung. Vollständiger Übergabeprompt, vorbereitet und noch nicht gesendet. Dieser Umfang ersetzt den früheren Auftrag zur umfassenden Vertonung.
+Historischer Produktionsauftrag vom 08.09.2026. Claude hat 112 Sprachclips und fünf Schnitte des vorhandenen Tessa-Bellers geliefert; diese sind jetzt integriert. Nicht erneut produzieren. Dennis hat die separate Stimmenauswahl durch eine Hörabnahme direkt im Spiel ersetzt. Aktueller Stand: [Audio-Testfassung](AUDIO_TESTFASSUNG.md). Der folgende Auftrag bleibt als Herkunftsnachweis erhalten.
 
 ---
 

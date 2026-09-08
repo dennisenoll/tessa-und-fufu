@@ -1,10 +1,10 @@
 # Prüfbericht · Karlsaue-Erweiterung · 8. September 2026
 
-**Geprüfter spielbarer Zwischenstand.** Neue Ortsfotos, Lerninhalte, Duellregie und Dennis’ Rückruf sind eingebunden, im angegebenen Umfang im Browser bedient und neu gebaut. Automatische Tests und Paketprüfung sind abgeschlossen; bei der Szenenprüfung blieben keine offenen Appfehler. Tatsächliche ElevenLabs-Produktion und persönliche Ortsabnahme durch Dennis stehen noch aus. Der Bericht trennt aktuelle Szenenprüfungen von den vollständigen früheren Enddurchläufen bei `9e1ac31` und nennt die nicht geprüften Geräte- und Bedienfälle.
+**Geprüfter spielbarer Zwischenstand.** Neue Ortsfotos, Lerninhalte, Duellregie und Dennis’ Rückruf sind eingebunden, im angegebenen Umfang im Browser bedient und neu gebaut. Automatische Tests und Paketprüfung sind abgeschlossen; bei der Szenenprüfung blieben keine offenen Appfehler. Die nachträgliche Audiointegration ist separat in [AUDIO_TESTFASSUNG.md](AUDIO_TESTFASSUNG.md) geprüft. Persönliche Hör- und Ortsabnahme durch Dennis bleiben offen. Der Bericht trennt aktuelle Szenenprüfungen von den vollständigen früheren Enddurchläufen bei `9e1ac31` und nennt die nicht geprüften Geräte- und Bedienfälle.
 
 Arbeitskopie: `F:\CLAUDE CODE F\FUN\DOG PEE POINT CLICK - Codex Karlsaue`, Branch `codex/karlsaue-expansion`.
 
-## Aktueller Quellstand: bereits belegte Prüfungen
+## Vor der Audiointegration: bereits belegte Prüfungen
 
 | Prüfung | Ergebnis | Aussage und Grenze |
 |---|---:|---|
@@ -123,4 +123,4 @@ Ein Entwicklungsserver-Abbruch beim Windows-Bau wurde auf die Überwachung einer
 
 Die früher gemessenen **36.692.142 Bytes HTML** und **118.830.224 Bytes EXE** gehören zum vorherigen Stand bei `9e1ac31`. Maßgeblich für den neuen Bau sind die weiter oben dokumentierten Größen und SHA-256-Werte vom 8. September 2026, 09:26:53 Uhr MESZ. Die beschriebenen Szenenprüfungen sind abgeschlossen. Persönliche Ortsabnahme, vollständiger Offline-Enddurchlauf, physisches Touchgerät und tatsächlicher Start-/Spieltest im EXE-Fenster bleiben offen. Ein vollständiger neuer Wetterweg bis zum Ende wird nicht behauptet.
 
-ElevenLabs bleibt bei **0 neuen Aufnahmen**, 16 Rollenprofilen und 24 bestehenden Geräusch-Briefs. [Produktionsstand](ELEVENLABS_PRODUCTION.md) und [Claude-Code-Auftrag](CLAUDE_AUDIO_PROMPT.md) verlangen die erneute Extraktion der neuen Rückruf-, Lern-, Bell- und Titeltexte aus dem aktuellen Code. Der Auftrag ist vorbereitet und noch nicht gesendet; eine Hörabnahme ist folglich noch nicht abgeschlossen.
+Dieser Absatz beschrieb den Stand vor Claudes Lieferung (0 Aufnahmen). Die inzwischen integrierten 112 Clips, fünf vorhandenen Bellschnitte und alle neuen technischen Prüfungen sind in [AUDIO_TESTFASSUNG.md](AUDIO_TESTFASSUNG.md) dokumentiert. Die persönliche Hörabnahme bleibt offen.

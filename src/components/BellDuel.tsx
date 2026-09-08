@@ -5,8 +5,12 @@ import { worldArt } from '../world/art';
 import { getDuelDelivery, getDuelInterlude } from '../world/duelPresentation';
 import roechelieuImage from '../assets/npc-roechelieu.png';
 import './BellDuel.css';
+import { duelReply, duelStart } from '../speech/cues';
+import { SpeechToggle } from './SpeechToggle';
 
 interface Props {
+  openingNarration?: string;
+  openingSpeaker?: string;
   duel: BellDuelState;
   activeDog: DogId;
   onAnswer: (idx: number) => void;
@@ -40,8 +44,9 @@ function LegacyMops() {
   return <canvas ref={ref} aria-hidden="true" className="duel-body-art" />;
 }
 
-export function BellDuel({ duel, activeDog, onAnswer, onClose, onRetry }: Props) {
+export function BellDuel({ duel, activeDog, openingNarration, openingSpeaker, onAnswer, onClose, onRetry }: Props) {
   const [reply, setReply] = useState<number | null>(null);
+  const barkOffset = useRef(0);
   const frameRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -60,7 +65,7 @@ export function BellDuel({ duel, activeDog, onAnswer, onClose, onRetry }: Props)
     return () => { window.removeEventListener('keydown', key, true); previous?.focus(); speech.stop(); };
   }, []);
   useEffect(() => { frameRef.current?.querySelector<HTMLButtonElement>('button')?.focus(); }, [reply, duel]);
-  useEffect(() => setReply(null), [duel]);
+  useEffect(() => { setReply(null); if (duel.roundsPlayed === 0) barkOffset.current = 0; }, [duel]);
   const pair = duel.pairs[duel.currentIndex];
   const isBoss = duel.opponent === 'röchelieu';
   const speaker = activeDog === 'tessa' ? 'Tessa' : 'Fufu';
@@ -69,8 +74,8 @@ export function BellDuel({ duel, activeDog, onAnswer, onClose, onRetry }: Props)
   const outcome = reply === null ? null : reply === duel.correctIndex ? 'win' : reply === duel.drawIndex ? 'draw' : 'lose';
   const result = duel.finished ?? 'playing';
   useEffect(() => {
-    if (!duel.finished && pair) speech.playText(pair.provocation, duel.opponent === 'normal' ? 'mila' : isBoss ? 'roechelieu' : 'dackel');
-  }, [duel.currentIndex, duel.finished, duel.opponent, pair, isBoss]);
+    speech.playSequence(`duel:${duel.opponent}:${duel.roundsPlayed}:${duel.finished ?? 'opening'}`, duelStart(duel, (text, voice) => speech.getLineIds(text, voice), openingNarration, openingSpeaker));
+  }, [duel]);
   const closingDirection = duel.finished === 'win'
     ? `${opponent} weicht zurück und wendet sich ab. Tessa setzt einen letzten kurzen Beller und dreht sich gelassen weg. Fufu sieht schweigend zu.`
     : duel.finished === 'lose'
@@ -95,6 +100,7 @@ export function BellDuel({ duel, activeDog, onAnswer, onClose, onRetry }: Props)
             </div>
           </div>
         </header>
+        <SpeechToggle />
 
         <div className={`duel-stage duel-stage-${duel.opponent}`} data-result={result} data-outcome={outcome ?? 'waiting'}
           role="img" aria-label={duel.finished ? closingDirection : `Tessa und ${opponent} stehen sich mit Abstand gegenüber. Fufu beobachtet schweigend.${chosen ? ` ${speaker}: ${chosen.stance}. ${chosen.bark}. ${chosen.position}.` : ''}`}>
@@ -124,7 +130,12 @@ export function BellDuel({ duel, activeDog, onAnswer, onClose, onRetry }: Props)
           {reply === null ? <div className="duel-options">
             {duel.options.map((opt, i) => {
               const act = getDuelDelivery(pair, opt, activeDog);
-              return <button key={opt} className="duel-option" onClick={() => { setReply(i); speech.playText(opt, activeDog); }}>
+              return <button key={opt} className="duel-option" onClick={() => {
+                setReply(i);
+                const steps = duelReply(duel, i, activeDog, (text, voice) => speech.getLineIds(text, voice), barkOffset.current);
+                barkOffset.current += steps.filter(step => step.kind === 'effect').length;
+                speech.playSequence(`reply:${duel.opponent}:${duel.roundsPlayed}:${opt}`, steps);
+              }}>
                 <span className="duel-pose">{act.stance} · {act.bark} · {act.position}</span><span className="duel-counter">{opt}</span>
               </button>;
             })}

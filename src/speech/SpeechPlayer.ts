@@ -1,4 +1,6 @@
-import type { SpeechAudio, SpeechLine, SpeechPlayerOptions, SpeechStatus, SpeechUtterance, SpeechVisibility } from './types';
+import type { PlaybackStep, SpeechAudio, SpeechLine, SpeechPlayerOptions, SpeechStatus, SpeechUtterance, SpeechVisibility } from './types';
+
+type PlaybackItem = Pick<SpeechLine, 'id' | 'file' | 'text' | 'speaker'> & { effect?: boolean; gapAfterMs?: number };
 
 const exactText = (text: string) => text.normalize('NFC').replace(/\s+/gu, ' ').trim();
 const speakerKey = (speaker: string) => speaker.normalize('NFC').trim().toLocaleLowerCase('de');
@@ -10,8 +12,11 @@ export class SpeechPlayer {
   private readonly utteranceIndex = new Map<string, SpeechUtterance[]>();
   private readonly listeners = new Set<(status: SpeechStatus) => void>();
   private readonly visibility: SpeechVisibility | null;
-  private current: { line: SpeechLine; audio: SpeechAudio; ticket: number } | null = null;
-  private queue: SpeechLine[] = [];
+  private current: { line: PlaybackItem; audio: SpeechAudio; ticket: number } | null = null;
+  private queue: PlaybackItem[] = [];
+  private gapTimer: ReturnType<typeof setTimeout> | null = null;
+  private gapPending = false;
+  private gapMs = 0;
   private ticket = 0;
   private playAttempt = 0;
   private scene: string | null = null;
@@ -48,6 +53,37 @@ export class SpeechPlayer {
     this.listeners.add(listener);
     listener(this.getStatus());
     return () => { this.listeners.delete(listener); };
+  }
+
+  /** Resolve without changing playback, including intentional partial narration. */
+  getLineIds(text: string | null | undefined, speaker?: string | null): string[] {
+    if (!text?.trim()) return [];
+    const utterances = (this.utteranceIndex.get(exactText(text)) ?? []).filter(item =>
+      !speaker || (item.speaker && speakerKey(item.speaker) === speakerKey(speaker)));
+    if (utterances.length) return utterances.length === 1 ? [...utterances[0].lineIds] : [];
+    const lines = (this.textIndex.get(exactText(text)) ?? []).filter(line => !speaker || speakerKey(line.speaker) === speakerKey(speaker));
+    return lines.length === 1 ? [lines[0].id] : [];
+  }
+
+  /** One cancellable owner for barking and speech; repeat clicks do not restart it. */
+  playSequence(key: string, steps: readonly PlaybackStep[]): boolean {
+    if (!this.status.enabled || this.disposed) return false;
+    const sequenceId = `sequence:${key}`;
+    if (this.utteranceId === sequenceId && (this.current || this.gapPending)) return true;
+    const items: PlaybackItem[] = [];
+    for (const step of steps) {
+      if (step.kind === 'line') {
+        const line = this.lines.get(step.id);
+        if (line) items.push(line);
+      } else if (this.options.resolveEffectUrl?.(step.file)) {
+        items.push({ id: `effect:${step.file}`, file: step.file, text: '', speaker: 'tessa', effect: true, gapAfterMs: Math.max(0, step.gapAfterMs ?? 0) });
+      }
+    }
+    if (!items.length) return this.unavailable();
+    this.clearPlayback();
+    this.utteranceId = sequenceId;
+    this.queue = items.slice(1);
+    return this.begin(items[0]);
   }
 
   /** Returns whether a local clip was accepted, not whether the browser has played it yet. */
@@ -87,8 +123,8 @@ export class SpeechPlayer {
   queueLine(id: string): boolean {
     const line = this.lines.get(id);
     if (!line || this.disposed || !this.status.enabled) return false;
-    if (!this.current) return this.begin(line);
-    if (this.current.line.id === id || this.queue.some(item => item.id === id)) return true;
+    if (!this.current && !this.gapPending) return this.begin(line);
+    if (this.current?.line.id === id || this.queue.some(item => item.id === id)) return true;
     this.queue.push(line);
     return true;
   }
@@ -130,9 +166,9 @@ export class SpeechPlayer {
     return false;
   }
 
-  private begin(line: SpeechLine): boolean {
+  private begin(line: PlaybackItem): boolean {
     if (this.disposed || !this.status.enabled) return false;
-    const url = this.options.resolveUrl(line.file);
+    const url = line.effect ? this.options.resolveEffectUrl?.(line.file) : this.options.resolveUrl(line.file);
     if (!url) return this.unavailable(line.text, line.speaker);
     let audio: SpeechAudio;
     try {
@@ -182,7 +218,19 @@ export class SpeechPlayer {
 
   private finish(ticket: number, error: boolean): void {
     if (!this.current || this.current.ticket !== ticket) return;
+    const gap = error ? 0 : this.current.line.gapAfterMs ?? 0;
     this.releaseCurrent();
+    if (gap > 0 && this.queue.length) {
+      this.gapPending = true;
+      this.gapMs = gap;
+      this.update({ state: this.visibility?.hidden ? 'paused' : 'playing', lineId: null, text: null, speaker: null });
+      this.scheduleGap();
+      return;
+    }
+    this.advance(error);
+  }
+
+  private advance(error = false): void {
     const next = this.queue.shift();
     if (next) this.begin(next);
     else {
@@ -191,7 +239,25 @@ export class SpeechPlayer {
     }
   }
 
+  private scheduleGap(): void {
+    if (this.gapTimer !== null) clearTimeout(this.gapTimer);
+    this.gapTimer = null;
+    if (!this.gapPending || this.visibility?.hidden) return;
+    const ticket = this.ticket;
+    this.gapTimer = setTimeout(() => {
+      this.gapTimer = null;
+      if (ticket !== this.ticket || !this.gapPending) return;
+      this.gapPending = false;
+      this.advance();
+    }, this.gapMs);
+  }
+
   private onVisibilityChange = (): void => {
+    if (this.gapPending) {
+      this.scheduleGap();
+      this.update({ state: this.visibility?.hidden ? 'paused' : 'playing' });
+      return;
+    }
     if (!this.current) return;
     if (this.visibility?.hidden) {
       ++this.playAttempt;
@@ -222,6 +288,9 @@ export class SpeechPlayer {
     ++this.ticket;
     this.queue = [];
     this.utteranceId = null;
+    if (this.gapTimer !== null) clearTimeout(this.gapTimer);
+    this.gapTimer = null;
+    this.gapPending = false;
     this.releaseCurrent();
   }
 

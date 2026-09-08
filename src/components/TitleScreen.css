@@ -4,6 +4,11 @@
   isolation: isolate;
 }
 
+.title-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 410px; }
+.title-audio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 100%; }
+.title-actions .listen-button, .title-actions .new-adventure { margin: 0; }
+.title-actions > button { max-width: 100%; }
+
 .title-screen--fufu-plan .title-scene {
   position: absolute;
   top: 50%;

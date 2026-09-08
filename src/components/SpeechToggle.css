@@ -1,0 +1,4 @@
+.speech-toggle { min-height: 44px; padding: 8px 12px; border: 1px solid #8e9976; border-radius: 7px; background: #143a34; color: #f2dfae; font: 14px/1.35 Georgia, serif; cursor: pointer; }
+.speech-toggle:hover { background: #24534a; }
+.speech-toggle:focus-visible { outline: 3px solid #ffe09b; outline-offset: 3px; }
+.speech-toggle[aria-pressed="false"] { color: #c5c5ad; background: #253c36; }

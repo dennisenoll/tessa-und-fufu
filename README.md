@@ -2,7 +2,7 @@
 
 Ein deutsches SCUMM-Point-and-Click-Abenteuer mit zwei Hunden, zehn Verben, sieben Orten der Karlsaue und erstaunlich viel Gesprächsbedarf. Die Erweiterung vom 8. September 2026 führt vom gelben Tor über Eiche, Schildkröten und Brombeeren zur Brücke und Schwaneninsel. Der Kirschgarten/Baumkreis ist ein optionaler Seitenpfad. **Der Knochen wartet erst am Inseltempel.**
 
-Dies ist ein **geprüfter spielbarer Zwischenstand** mit Dennis’ neuen Ortsfotos und seiner bestätigten Rückruf-Regie. Kirschgarten-/Brombeerbilder, neun Lernfragen, „Hundeerziehung 101“ und Rückruf sind eingebunden; die geänderten Szenen wurden im Browser bedient und neu gebaut. Die tatsächliche ElevenLabs-Produktion und Dennis’ persönliche Ortsabnahme bleiben offen. Siehe [Arbeitsstand](STATUS.md), [Erfolgscheckliste](PLAN.md) und [Prüfbericht](docs/QA.md).
+Dies ist eine **Testfassung zur Hörabnahme**: 112 vorhandene ElevenLabs-Sprachclips und fünf aus Tessas bestehendem Geräusch geschnittene Einzelbeller sind integriert. Bell-Duelle, Schildkröten, Fufus Gedanken und Basti bilden den vereinbarten Umfang. Dennis beurteilt Stimmen, Aussprache und Pointen direkt im Spiel. Technische Integration und Hörabnahme sind getrennt in [AUDIO_TESTFASSUNG.md](docs/AUDIO_TESTFASSUNG.md) dokumentiert. Die persönliche Ortsabnahme bleibt ebenfalls offen.
 
 ## Starten
 
@@ -11,10 +11,10 @@ Für den aktuellen Quellstand: `npm install`, danach `npm run dev` und die angez
 Nach einem neuen Build stehen diese Ausgabeziele zur Verfügung:
 
 - `dist/`: reguläre Browserausgabe.
-- `dist-single/index.html`: eine HTML-Datei mit eingebetteten Bildern und vorhandener Musik.
+- `dist-single/index.html`: eine HTML-Datei mit eingebetteten Bildern, Stimmen, Geräuschen und Musik.
 - `release/TessaUndFufu-Portable.exe`: portable Windows-Ausgabe.
 
-Die überarbeiteten Ausgaben wurden am **8. September 2026** neu gebaut: **3.501 automatische Prüfungen**, Typprüfung und **14 Paketprüfungen** bestanden. Die Paketprüfung um 09:26:53 Uhr MESZ bestätigt die lokal eingebetteten Medien einschließlich der beiden Ersatzkulissen. Tor, neue Duelle, Rückruf, neun Lernfragen und Brombeerbegegnung wurden im Browser geprüft. Die vollständigen Wetterwege bis zum Ende gehören zum gesondert dokumentierten früheren Stand bei `9e1ac31`; sie wurden nach dieser Überarbeitung nicht nochmals vollständig gespielt. Das Windows-Fenster selbst wurde bisher nicht durchgespielt. Einzelheiten stehen im [Prüfbericht](docs/QA.md).
+Die Audio-Testfassung wurde am **8. September 2026** neu gebaut: **5.962 automatische Prüfungen**, Typprüfung und **16 Paketprüfungen** bestanden. Sämtliche 112 Sprachclips und fünf Beller sind lokal eingebettet, auch in der portablen EXE. Aktuelle Dateigrößen, Prüfsummen und Bediennachweise stehen in [Audio-Testfassung](docs/AUDIO_TESTFASSUNG.md); frühere Prüfungen der Welt, Rückrufszene und vollständigen Wetterwege bleiben in [QA.md](docs/QA.md) dokumentiert. Das Windows-Fenster selbst wurde bisher nicht durchgespielt.
 
 ## Steuerung
 
@@ -33,7 +33,7 @@ Der Fortschritt wird automatisch lokal gespeichert. „Spaziergang fortsetzen“
 
 Alte Spielstände werden übernommen: Noch offene Tor-Prüfungen bleiben erhalten. Wer das alte Spiel bereits beendet hatte, setzt mit offenem Tor an der Eiche fort. Der alte Knochen wird entfernt, damit die neue Geschichte nicht vorzeitig endet. Speicherung gilt jeweils für Browser und Herkunft der Datei/Seite; bei gesperrtem Speicher bleibt das Spiel bedienbar und meldet den fehlenden Speicherzugriff.
 
-Der **vorhandene lokale Soundtrack** begleitet Orte, Duelle und Finale. Das ist keine neue ElevenLabs-Musikproduktion. Für ElevenLabs sind Sprachspieler, 16 Rollenprofile und 24 Geräusch-Briefs vorbereitet; der Aufnahmekatalog enthält derzeit **0 echte neue Sprachaufnahmen**. Sämtliche Texte sind sichtbar spielbar. Im ersten Durchgang werden ausschließlich Bell-Duelle samt zugehörigen Hundelauten, Schildkröten, Fufus Gedanken und Basti vertont. Übrige Stimmen, Geräusche, Atmosphären und neue Musik sind jetzt ausgeschlossen und erst in einem zweiten Schritt optional. Maßgeblich sind der [Claude-Code-Auftrag](docs/CLAUDE_AUDIO_PROMPT.md) und der dokumentierte [Produktionsablauf](docs/ELEVENLABS_PRODUCTION.md).
+Der vorhandene lokale Soundtrack bleibt erhalten. Die Stimmen lassen sich auf dem Titel, in der Werkzeugleiste und im Duell ein- und ausschalten. „Fufus Gedanken anhören“ spielt beide Titelgedanken; Lernkarten und Bastis Gespräch haben eigene Hörknöpfe. Gewählte Duellantworten folgen auf Tessas Beller, dann Rundenrückmeldung und gegebenenfalls Fufu. Weiterklicken, Schließen, Szenenwechsel und Stummschalten verwerfen die laufende Folge. Untertitel und Bedienung warten nie auf Audio. Keine neue Medienproduktion und kein Durchgang 2.
 
 <details><summary>Spoiler: kompakter Lösungsweg der aktuellen Fassung</summary>
 

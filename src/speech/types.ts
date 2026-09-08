@@ -61,7 +61,11 @@ export interface SpeechPlayerOptions {
   lines: readonly SpeechLine[];
   utterances?: readonly SpeechUtterance[];
   resolveUrl(file: string): string | null;
+  resolveEffectUrl?: (file: string) => string | null;
   createAudio?: () => SpeechAudio;
   visibility?: SpeechVisibility | null;
   loadTimeoutMs?: number;
 }
+
+/** Effects have separate provenance and never masquerade as ElevenLabs speech. */
+export type PlaybackStep = { kind: 'line'; id: string } | { kind: 'effect'; file: string; gapAfterMs?: number };

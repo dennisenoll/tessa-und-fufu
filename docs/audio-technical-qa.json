@@ -1,0 +1,2199 @@
+{
+  "version": 1,
+  "hearingApproval": "pending",
+  "automaticChecks": 5962,
+  "browserScope": "See AUDIO_TESTFASSUNG.md; normal UI routes, no injected state",
+  "sourceFileSha256": {
+    "src/App.tsx": "3946c2d253a19f995b7db6ef55edbb5932728f3ede8254c53c1a37c57e9ba345",
+    "src/assets.ts": "20e490e0f070ebc9a5df920974446119b5eae0fea6fa4c0bb29518f398439d1b",
+    "src/audio.ts": "3bcc124e5c64154885577de0d3429f2188cb245e73f165fecc075352e2d9f193",
+    "src/engine.ts": "140cbfc3bb8d0ec6790912ae3260844e804779b8287794dc80adcf0451412032",
+    "src/gameData.ts": "85286e136ea9f6bd2ce99dae5043705594e972f21a326b8cb542f3e1ecee38bc",
+    "src/main.tsx": "5f80a87f8d812cdb84fbf1a306682cad929d59a5208eef0c0830a8b73e6223cf",
+    "src/musicSelector.ts": "00208d78944268a3ca88440ac58b6c59bec99cfe6b43c05e9b37df1aa874471f",
+    "src/savegame.ts": "731690ff254cd3ac9755a4ff48e6429087e29a1ef15f7c227df90bbff81ae0b2",
+    "src/styles.css": "a033fa5207f9b936fa2e51c7ead6d36495085db4dc9a0e30f6938f02df731d8a",
+    "src/types.ts": "8adb179a6c9b3700616f5f97f139ee832424e124004e069cbb45f7abeaaef6dd",
+    "src/vite-env.d.ts": "23cc4816b23b9dcbf3db464020803adc3a2eb74b80db9cde0f253e71efb18629",
+    "src/walkbox.ts": "f6fb5b401147d6e0ca553350fb193f1348a45ef8b666bea061f82e8e6ce852f7",
+    "src/components/BellDuel.css": "39c9caccbb3321896dfb033551a215ab339caef1a147b37ed2e391ecdef0b2a2",
+    "src/components/BellDuel.tsx": "fd81ac803be533b443e1c4f2f27a131cc5ce351c43e18babd0f48dacd5030465",
+    "src/components/BridgeCrossing.tsx": "e7971a4b67a8fa098f70a84ead38e849b18548c265c24a7782ed4a217b894878",
+    "src/components/DialogBox.tsx": "69e2a069d54513497413cb467cf5026098480a6f9f27ae374ed2aa3fbee6fe13",
+    "src/components/DogLearningNotes.css": "15c2280b53dd29c778e53a76b85406b9b27bb620e01c5ccd89750b65a04eec11",
+    "src/components/DogLearningNotes.tsx": "bb511370c1b52f71c42390da494d1467fa00917b0455d3122e34b2ce94df80ae",
+    "src/components/EndCredits.tsx": "dce4f9e4d180d5be30302b44d8080f2d23aa3d13e49cf8b94320f817411fcfbd",
+    "src/components/Gate.tsx": "b0c830a3c7e58823de9b5b4ddba212fac4af5675347fb8772da138a5e4874c0e",
+    "src/components/HeroSprite.tsx": "7f4f9ffcc28cd454ab3f94e22c67cc7d97ee320450a73e8a5b2e4a9b1146b8b0",
+    "src/components/Inventory.tsx": "808492672147305d9297cdbf478ebe6df8854f81723c26f71093ec801ce25e20",
+    "src/components/ListenButton.css": "a1cdaadf6bee34a4afcf4481b55b87d2a086a8f6e92c60e7b5083401fd68e0c3",
+    "src/components/ListenButton.tsx": "289157e05aeff3cd490c2e90a9e0aed1d934a60b42d9ced9c3a4e4752c677e6e",
+    "src/components/NarratorLine.tsx": "e44ac376b953a6f2d3652201197481ce65059a80636096d5d70d3b024f15dd35",
+    "src/components/Portraits.tsx": "bc28b709368306e3b05df53fa207ad7fbe5c9964e4598f066dfd3fe5b240f0ee",
+    "src/components/RaccoonRecall.css": "7f7c6c233f4c5ffe3f34a8ceec27b75059cf733f001f9770da62e8d6915b66a5",
+    "src/components/Scene.tsx": "576599ae799c1a35f9788d094e98b19c9571888b357f60b735d633f152012a82",
+    "src/components/SpeechToggle.css": "c195cec6bcd34724e3c84ac65444bc571aac02afb7eda5ce4d55d7ccaa8b0cbd",
+    "src/components/SpeechToggle.tsx": "45d648fe36f57b7193c0a6183f797880fe69ceedf1a6631083493de204f44fcf",
+    "src/components/TitleScreen.css": "94afc70573265d20585b7b5018db99b2aaeebb60a4749767c3f1b88bfc156d9a",
+    "src/components/TitleScreen.tsx": "66211fbb21840ad30dc955d1d8fe1e64170328448f5510542423a57a1bbd05e5",
+    "src/components/Toast.tsx": "3681c60fca964095abede9efba3cbcff1bb2e7c6d389d8eac333ddef5300a12b",
+    "src/components/VerbBar.tsx": "939842a5e4d529616420715ce3fa0336920a4c35074595964637b905de912b72",
+    "src/components/WorldMap.tsx": "f7387bb9eaecd1b48e764f85923e9af21af508222519e9a5d6514a2b076ec0de",
+    "src/components/WorldProp.tsx": "33d7dbe980464f6421171c7d0df970e504e07f02e409481ad5b1e481f6280d00",
+    "src/components/WorldScene.tsx": "819ff548fa2fc06bc77c965365eaaa38c38ceb26bd00795680f82996e13d5c72",
+    "src/hooks/useWalk.ts": "bd840f12f63efd888865dea8b0b18b3210a2a33edea0c2d90caf0ae370558f1a",
+    "src/scene/AssetManifest.ts": "96f3fe37ba236cccdc52646d7bc3fa4cd4f5923c8a8cf7593bbc9ef248dfe199",
+    "src/scene/AssetStatusOverlay.tsx": "22f59c19016c16315577aa48090cb7453f6c7344226cb40df3609987a0aaa6d3",
+    "src/scene/editor.css": "0d7290e8d03ff4ad61755fef925e8c34205eb2e0cc46d68eb3001304bbd76aec",
+    "src/scene/HotspotEditor.tsx": "1cbd51ce6776ba10bab6a90891a5aed2c4eec929ae060e5aa1f798b4f4cb7624",
+    "src/scene/sceneHelpers.ts": "e10ebd3cce618eeac50b9ab7971b66de1987fd31109c26d6aa8b2651a0350039",
+    "src/speech/casting.json": "c493cfff4c7673dd0e251ffe2023361680ba49a4e7010a9ba71d9af97b928429",
+    "src/speech/cues.ts": "84ce3812bde96dab209a466bd4fd2b16ae17d0178cdac967413d8b3b8cc8886c",
+    "src/speech/index.ts": "170f2f31f25639614e6eee1438a11d6cb0e6e4cf66545b617468e13b546d4539",
+    "src/speech/manifest.json": "4807902e10f887676e0fa9cba4ce3e47fa17c52b8c0a1492769970055d89f387",
+    "src/speech/sfx-briefs.json": "a1fb3d38645403134b5e521abcc26bd938e8091a5bfdab632c071bc5027aaf21",
+    "src/speech/SpeechPlayer.ts": "6eb28b129af0d7ef00b70ad2a1b5fb247b583605baef6dddbdc323abb5dc992e",
+    "src/speech/types.ts": "5197850e5fdb014f6c852fce56e87cf074b8bfc27517df8b2421ceb4dc9c2247",
+    "src/sprite/dog-sprite.css": "ccc77c4388c3c04508efac0e88f045f9da426382107597de1a0e6b8953de5740",
+    "src/sprite/dogAssetResolver.ts": "d0cb099239f661fbf12027c17f9fa12e270ebb05ca46b7b0b9ca14de4967a7f5",
+    "src/sprite/FufuSprite.tsx": "532e193a904d0c37798610bf20de86594c48b0eb3b32a81366b88cbab7804d0e",
+    "src/sprite/ItemIcon.tsx": "a6f0419c36827aad6521a948072ba0ef2ed7a81799e16bf1b96be3827fcb540d",
+    "src/sprite/NPCSprite.tsx": "984f057b5bbdd3d2337181f685b65f1a521fc64ccb1bd97d37acf0d4ce3f03fd",
+    "src/sprite/TessaSprite.tsx": "764b0d70e1a16e87ee0e5f3ac264bd71a0e49b0ef34b2e4ce7cd6055a2b71cef",
+    "src/world/art.ts": "40587095f61f2aa64568911c7801464eb341d3d8b0775e7e15f385ad5aa4555f",
+    "src/world/bridgePhysics.ts": "357ebaa01fd80a8925778f27d548da486f5b66131b35041ef0c833fcdb501fe7",
+    "src/world/dogLearning.ts": "eb20d5605f58dceba323a9d7299af9aa1f8349433a3619ce6d7471e48e2f3695",
+    "src/world/dogMovement.ts": "bcc73c77b3d2fd857fa7d06c8c00c3a75ff7064fefaf7191d74813cee67f3f92",
+    "src/world/duelPresentation.ts": "f984cf13ca0a5e79eaa870ad56fe1bf0a1f1b8f5878937a30f06df928fb8dbbc",
+    "src/world/duels.ts": "6f58a5b3518bd8517c2daa2f5c7eda9fee26a7d548d0b07fdf84b36c81ca7b3a",
+    "src/world/raccoonRecall.ts": "367543ff0e1e13cd755b73ce44a56fbdf33365b2304c5d4682caf01625708464",
+    "src/world/world.ts": "052782addc27acf309e7b15d539204fe254a766a10fc7cd6c0e38b826a3f88a4",
+    "src/levels/parkplatz/assets.ts": "5b761c6df42ef41cfaef380edfac8a0062e216d3a13fcc0daec282bd007e8f15",
+    "src/levels/parkplatz/events.ts": "5e44cd4734bf5ca6572cbb70d425559131240473b98ec823ef3172fde42e7055",
+    "src/levels/parkplatz/hotspots.ts": "79196ca48b95c46217575063317aa60fb46a6b041b589dcc2dee95b05f7289fc",
+    "src/levels/parkplatz/level.ts": "cb9ad7678c9b9191c682bad85bcd7cddaf00f03b4895c28d57e08d4b07be8483",
+    "src/levels/parkplatz/quest.ts": "83cd30cd57864f5867981e6c8078c850d419e2e75acb502eb8f432fd8b16bf16",
+    "src/assets/world/helper-technical-audit.json": "5b8aabb72f40fb243bf70a73b393a972f183a0c1c850f3caddef46c521444266",
+    "src/assets/world/manifest.json": "0a9db42ac9b90abf3e29307fde40860f8ccd08ce40564c3ba74c4d677c771782",
+    "src/assets/world/motion-manifest.json": "16c19d3dfacf959dec0fa39a6f359fbdf69841ced42e4433ecd45aebb484d5f3",
+    "src/assets/world/motion-technical-audit.json": "0b148c5688dc31a984e88a744755a4aad5cc731ce1f4ce08e82517a6f0c0d46f",
+    "src/assets/world/photo-refinement-manifest.json": "c424f1979043aff9c646c14ee45929db934330d16fb2d063e15ef6150c23c7e5",
+    "src/assets/world/technical-audit.json": "797e4c2721b40c5eda7f07b22c23102090c3c83acb5d4d421b57c0412106b28e"
+  },
+  "deliveryDecode": {
+    "checkedAt": "2026-09-08T15:03:47.805Z",
+    "manifestUnchanged": true,
+    "clips": [
+      {
+        "id": "bark.tessa.single-1.mp3",
+        "kind": "bark",
+        "sha256": "5eb4cd9258c0a7e21c04276b7efe81d00526fd949737d19a18f7ac11feadcad7",
+        "sameBytesAsDelivery": true,
+        "durationMs": 240,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "bark.tessa.single-2.mp3",
+        "kind": "bark",
+        "sha256": "6505cc9ed42ef3af36689ee683808248010b97aa5ff737910d3c3dfd158694e0",
+        "sameBytesAsDelivery": true,
+        "durationMs": 245,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "bark.tessa.single-3.mp3",
+        "kind": "bark",
+        "sha256": "af714a59870ec6e27d2dff6963cad15fdc1cc6734056453ca7331fe85400edb1",
+        "sameBytesAsDelivery": true,
+        "durationMs": 240,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "bark.tessa.single-4.mp3",
+        "kind": "bark",
+        "sha256": "97a700f3dfe421b30058cf594ae3b2b867c959fb7e276c64c8297e49ba15fef9",
+        "sameBytesAsDelivery": true,
+        "durationMs": 250,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "bark.tessa.single-5.mp3",
+        "kind": "bark",
+        "sha256": "2248e8673d5909eb9752b8c188bf844100b2834c542646360174675b98e46171",
+        "sameBytesAsDelivery": true,
+        "durationMs": 260,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "basti.ansprechen.v1",
+        "kind": "speech",
+        "sha256": "0bf864854a8627de4439a83ae1dbb3c024c6f65962c87e15fa8a1fd86ad8d346",
+        "sameBytesAsDelivery": true,
+        "durationMs": 6320,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "basti.begruessung.brombeeren.v1",
+        "kind": "speech",
+        "sha256": "a9ca385f82524c8028def9b6fc8e9fc36078372a2d36cb3ae5a9ce2b05ef2626",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2160,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "basti.betrachten.v1",
+        "kind": "speech",
+        "sha256": "f5266babfef9507f48d15754b4370650ecb7b3c01b5ea608245d89ad08a6a59e",
+        "sameBytesAsDelivery": true,
+        "durationMs": 1440,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "basti.brombeerausrede.antwort.v1",
+        "kind": "speech",
+        "sha256": "abda2eefe57d98404ae8bc626ce7595927d6f8d0ecafe90f064c446834b79a64",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3360,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "basti.fahrradschlauch.v1",
+        "kind": "speech",
+        "sha256": "176a80388fd5c12725f74eb944d9d3f21b7d73de0adae9a4037feeceb5fcbcab",
+        "sameBytesAsDelivery": true,
+        "durationMs": 6160,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "basti.gespraechsueberschrift.v1",
+        "kind": "speech",
+        "sha256": "6cac13c6d5c9f100e1b3c912b3464277ccc8eba0a82aea0c92d5c11fc8b8b5d5",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2320,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r1.absurd.v1",
+        "kind": "speech",
+        "sha256": "21ac6622d727e33fa8d7d1606035b374a4a961e2c5406b879e6ff326be646803",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2800,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r1.correct.v1",
+        "kind": "speech",
+        "sha256": "45563bd6caebb2bf1bc9d52c0cece89ef47774e9d9c924c0c27e802e3420800e",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3280,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r1.neutral.v1",
+        "kind": "speech",
+        "sha256": "ab929573830776d4d471816eec4585219026d935642466dd6a4832099d7102b5",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3360,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r1.provokation.v1",
+        "kind": "speech",
+        "sha256": "a25aa5eba2a7e8fb1909699f051460eda2c5209fe0d35e73cd532ac888cf35fe",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3920,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r1.weak.v1",
+        "kind": "speech",
+        "sha256": "57fc822a6c39d9a91d2c3f9a6edbff3c52645e480651316b7fe4fe4c5747829d",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2640,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r2.absurd.v1",
+        "kind": "speech",
+        "sha256": "35587ac61ac64d3cd6e066dc4f446a1f428e9e068bfddc697b076192a82d798c",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2240,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r2.correct.v1",
+        "kind": "speech",
+        "sha256": "133e1631e2154b1d3a6e69b826a5ec3b5d889bd03ee9eb02e333bdc20a06c60d",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3040,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r2.neutral.v1",
+        "kind": "speech",
+        "sha256": "94edf17c4537bee39b560cd0b9849bee52b21a422fda2ed40a7c02d9f35b79ff",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2880,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r2.provokation.v1",
+        "kind": "speech",
+        "sha256": "837ab399720af84124fc4e56609cd1858389fdd810ffb91f8784cf4bdce16ecf",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4080,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r2.weak.v1",
+        "kind": "speech",
+        "sha256": "6f4182b00ba42dbb84c47d2185d91b873de26e0425bcc11ed3930360c8d50bb4",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2960,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r3.absurd.v1",
+        "kind": "speech",
+        "sha256": "e29b4f967f0c2273f2a538cccc258ddb8d4c6d35f84b47f0a10cc6995bfec847",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2800,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r3.correct.v1",
+        "kind": "speech",
+        "sha256": "bfdef26d470ffc1b22f6ee02b7d19d8bea3b36d83c4c2febead22f2ab2cd5491",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3040,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r3.interlude.fufu.v1",
+        "kind": "speech",
+        "sha256": "195d846da4b052b1bc7dc4cdf890e1ecee8f730937c63586bfab8937bcaf41e2",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3920,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r3.neutral.v1",
+        "kind": "speech",
+        "sha256": "c746e508fb350cb7cdc12aaeb3f45834167fdabe46b0df0e15274236353d6eca",
+        "sameBytesAsDelivery": true,
+        "durationMs": 1840,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r3.provokation.v1",
+        "kind": "speech",
+        "sha256": "a9cccbefca5d04d2af68ae518a1e6cbe607736ed95a8111075b8d4bd493625a6",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3280,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.dackel.r3.weak.v1",
+        "kind": "speech",
+        "sha256": "3e02ac5207dd4d6ed4edd0fafbd1924d5fd80e33d444a7629f7bbe6097556901",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2880,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.ergebnis.gleichstand.v1",
+        "kind": "speech",
+        "sha256": "1a65e29309b928c2fa73b824b3a3b8e06e9e940634c62d0556368ba440daf371",
+        "sameBytesAsDelivery": true,
+        "durationMs": 6160,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.ergebnis.niederlage.v1",
+        "kind": "speech",
+        "sha256": "2b6e61f6890eb9ac3a55d3a3cff6ed45279d347dfc5ceb052ac9a8a5c88e638d",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4080,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.ergebnis.sieg.haltung.v1",
+        "kind": "speech",
+        "sha256": "23a1add466b8b4d50f8ebad41318562183bfc3a65ee545773dfcc7e69f132a46",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2960,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.ergebnis.sieg.recht.v1",
+        "kind": "speech",
+        "sha256": "5f9c44948afb8683a23d058be2a0168c4de2ed9c336f3c83f9ba7e7a9fe1abea",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2640,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.ergebnis.sieg.witz.v1",
+        "kind": "speech",
+        "sha256": "b907ffa041bcff2eb044d10edb10b50821ee08ef09d3467a9e3977ff78ffc73a",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3040,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.ergebnis.sieg.wuerde.v1",
+        "kind": "speech",
+        "sha256": "f0b0e2490164d3e228339426d7666a2304f3c9f35a0756018c8bbf68229cc454",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2880,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.eroeffnung.dackel.gesperrt.v1",
+        "kind": "speech",
+        "sha256": "5e5867e4972498122d85ef77798ccea491e4a0cb1845bee4164ee36770eedeb5",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3920,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.eroeffnung.mila.gesperrt.v1",
+        "kind": "speech",
+        "sha256": "efa91264582f0519faea6fe4c58ad40e5ea22617d2bce586213755f8f484e4b4",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2880,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.eroeffnung.roechelieu.ansprechen.v1",
+        "kind": "speech",
+        "sha256": "c2c005c3c33f2390d144eddfec163a890cc2d9f04b935b9e846b9a4a6d9bc770",
+        "sameBytesAsDelivery": true,
+        "durationMs": 7280,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.eroeffnung.roechelieu.banal.v1",
+        "kind": "speech",
+        "sha256": "7f7c5079711a4ffc51d9deb468b2a43c20840dce7a443b7a792de2afcf2c9e73",
+        "sameBytesAsDelivery": true,
+        "durationMs": 1920,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r1.absurd.v1",
+        "kind": "speech",
+        "sha256": "801ef7f85a26077c759daf0638fdb6ecf81a4ae2c6e56ce424e5dfb5ad8f73a9",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3840,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r1.correct.v1",
+        "kind": "speech",
+        "sha256": "c56be4e7cf83a0f8bdd595e76211edf67c6772184ce678d8aaf1a25c8a1369d6",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4320,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r1.neutral.v1",
+        "kind": "speech",
+        "sha256": "821a337fe1e8b4975e2ad9926595c7cfc9f62c6552b9c9c215b45f1d06619930",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2320,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r1.provokation.v1",
+        "kind": "speech",
+        "sha256": "6477db02338dd9ac32f02e46c00e07827e7f887d50624abc88d457359d06ee38",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4560,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r1.weak.v1",
+        "kind": "speech",
+        "sha256": "8e6183b92b375ce5cdc10fd026c1f8ac71e96202023f6ec5f826f8659c2314f8",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4320,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r2.absurd.v1",
+        "kind": "speech",
+        "sha256": "3845402432e5de47c07f96b04c14fc39bb4c9455d24550aee1e6c890e53e60cf",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4960,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r2.correct.v1",
+        "kind": "speech",
+        "sha256": "b8483a900a1883f7479d53b9b036ae674ade18c8fa5bd9b24e311bb428cf14cf",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4000,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r2.interlude.fufu.v1",
+        "kind": "speech",
+        "sha256": "33dbe56fea03c03a685214b5770ed659c89dd4528deac219633ec0450cec8903",
+        "sameBytesAsDelivery": true,
+        "durationMs": 1840,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r2.neutral.v1",
+        "kind": "speech",
+        "sha256": "fd6dd48001cea1f32bfdff03eda57c09eaf6ffaf5c190df3be3df43492a371af",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2640,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r2.provokation.v1",
+        "kind": "speech",
+        "sha256": "dc6702e296c9730606b017f9dd1c0bed55928096b22108535f894bd9e8113d64",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3600,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r2.weak.v1",
+        "kind": "speech",
+        "sha256": "5a6f6bf64fd2bae8b0e72c9cd29d87c0407e5129280ab5987e85a7d1702e741f",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3680,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r3.absurd.v1",
+        "kind": "speech",
+        "sha256": "cc1942253fe81a8ac7d6ea022d975660ee4a1c725883d65c96aab9b7494507dc",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3840,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r3.correct.v1",
+        "kind": "speech",
+        "sha256": "11a905c8301b50d53bb3146242470a90f848a1522afd93c756f917f10e2988f2",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4160,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r3.neutral.v1",
+        "kind": "speech",
+        "sha256": "04b46cec797514eb4e0253ee26113367f1ecaf67da3aaa1a6375f4f00c10d91e",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2560,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r3.provokation.v1",
+        "kind": "speech",
+        "sha256": "71b4a4ccf2068c07eef1cc0ba6da6513b84d7c7ad2f5f074dd6bdce77d0779b4",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3840,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.mila.r3.weak.v1",
+        "kind": "speech",
+        "sha256": "bf41db7a98828ea509b404330fd291fb9a9df2c3a50cf50c50e2d48012e1e561",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2560,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.passieren.v1",
+        "kind": "speech",
+        "sha256": "aed81787b479797feca19de52c0b1864ee7e5a8c3183895243944e6024b66e42",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2800,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r1.absurd.v1",
+        "kind": "speech",
+        "sha256": "ad7ad965e064997ff92287bbae2145069324636132f5c3535595144a87ccc36e",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3280,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r1.correct.v1",
+        "kind": "speech",
+        "sha256": "9b677d01a3c433897a275de684f0f8882f03060c2cf5509052a0158d6cdc3123",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2880,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r1.neutral.v1",
+        "kind": "speech",
+        "sha256": "481b16c5e9f7345c147f3083f5be44d0c0f670a4d5a39b5f5047c67d7e4923c2",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3680,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r1.provokation.v1",
+        "kind": "speech",
+        "sha256": "e55ef66a811c9e616fe58281404085f90da7bfacd7a4e03e0c9db9279edb1909",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4960,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r1.weak.v1",
+        "kind": "speech",
+        "sha256": "09c36d0caf99bdf91bd54906c048bb80be8787f7f1740380b7576f54e7892bd9",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2880,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r2.absurd.v1",
+        "kind": "speech",
+        "sha256": "662a23bff4c20cdb93ac37e33bf6389fdbd51515b8698680eb0bfaa8bc93d219",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3360,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r2.correct.v1",
+        "kind": "speech",
+        "sha256": "a06f1fc985d438f98da74566e59769a74718b9fbc57b3d52a65f08a7f5a16dd4",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2960,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r2.interlude.fufu.v1",
+        "kind": "speech",
+        "sha256": "ae8366f9f1399f259ac05f081b63191bedccea14a35cc8eb562598ec1e74f462",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4960,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r2.neutral.v1",
+        "kind": "speech",
+        "sha256": "6833d802b2f477fd4a908b6339727c788989d7de1c5da7f29622b506a8b54d51",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3120,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r2.provokation.v1",
+        "kind": "speech",
+        "sha256": "89b832762057129cdf090ad391906ae2fbe7e33c991b3108183725993588d7f9",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4720,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r2.weak.v1",
+        "kind": "speech",
+        "sha256": "45883d242b1d73d4f3c175bdc135dd713399c33dd6077299a96e408eebe9d1e6",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3200,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r3.absurd.v1",
+        "kind": "speech",
+        "sha256": "96e9b45d05f46c6b07e425054616f61c625aa516f8de4c5780a043dd7bb76e31",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3280,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r3.correct.v1",
+        "kind": "speech",
+        "sha256": "c3c09120e39a6235c199d658ad040a5a7b22f8e42c0c022f93620b02d452a239",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4480,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r3.neutral.v1",
+        "kind": "speech",
+        "sha256": "f7c51ade237f9f2992f8d57985d9240f6f49d8f40854bb478add48715bf7bf1f",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3200,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r3.provokation.v1",
+        "kind": "speech",
+        "sha256": "3599d68bb0a6da75dd28cfa1cf615d787709334ee0185c1be1ffad7b35118438",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4480,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.r3.weak.v1",
+        "kind": "speech",
+        "sha256": "f32b8aaf5ede0099ddce4d1e18ef51eb587a3b951787a88a38bbae20ce4ddc38",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2720,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.roechelieu.sieg.v1",
+        "kind": "speech",
+        "sha256": "5b8d8340b32cba296ed5c5ba253d3aa5d6487ff0884b552d6356ddb5088a1ae0",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4720,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.runde.gleichstand.v1",
+        "kind": "speech",
+        "sha256": "78754edf1ebbfbd996f4e84b0528df902cc1f52cf85f7a5995d4dd7e9cac8bc5",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4720,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.runde.treffer.v1",
+        "kind": "speech",
+        "sha256": "e87b7f33d01a1145807bca981cb1004231c7d75de6aafc5e83df52013012df62",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4000,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "duell.runde.verloren.v1",
+        "kind": "speech",
+        "sha256": "261c9bef3a259ba5b3268131ce0b0f544ac856b698f95b8ff933e34b5972ee27",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3360,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.basti.ausrede.v1",
+        "kind": "speech",
+        "sha256": "ef9966aee99cd62a17379d5b651ba768237eb71f832fc5d339bc22d640a189d6",
+        "sameBytesAsDelivery": true,
+        "durationMs": 1600,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.bellen.abteilung.v1",
+        "kind": "speech",
+        "sha256": "3d7e08707e06075c6553314b403287c7943e5db66033a5f4bd2c50b6034be061",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2720,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.bruecke.abkuerzung.v1",
+        "kind": "speech",
+        "sha256": "ea81380e79be38a42841fa9404c20dda0d7a5049e881a03ce8926e6bab503fb4",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3040,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.cache.besitz.v1",
+        "kind": "speech",
+        "sha256": "4a0b6b00973b47010822a003bf0e6e8f932a3e21a32ab0106d64f176f2277f34",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3600,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.duell.beschnueffeln.v1",
+        "kind": "speech",
+        "sha256": "6e2eecdb0764d839991e4460fc1e274fa4102fb74090026908162602b3b037de",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4720,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.duell.einschaetzung.v1",
+        "kind": "speech",
+        "sha256": "1ac20c8155199cb220b7d9b2a415167b273c30c63ef05c55a88cfee739e9efcb",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3920,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.eiche.klingelschilder.v1",
+        "kind": "speech",
+        "sha256": "56a40cf3d301f5b150963b8ae6956a6ccf055015b6315f85fbc0602b64adea99",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2320,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.flausch.wiese.v1",
+        "kind": "speech",
+        "sha256": "ba11b9bdafab0c80b0ce63b650c1e8af6227aa6e8d1d4df91bcbd23f7f42395e",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3040,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.frieda.nachmittag.v1",
+        "kind": "speech",
+        "sha256": "ddb1c466e8e22d13ab3e5b971fd7a87405d2d49bb91c49ee4ebb6be920f7faa8",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3120,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.lernnotizen.motto.v1",
+        "kind": "speech",
+        "sha256": "ddae0ca2f7da3d133231376886c08d7d086066806a2565ddfd8ef7453b20d67e",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3280,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.mila.formular.v1",
+        "kind": "speech",
+        "sha256": "0d98d3b044a5a9a4ddc55f25e682476a9b40dec08b208a100b061a501d57e6cb",
+        "sameBytesAsDelivery": true,
+        "durationMs": 1840,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.morpheus.klugersieg.v1",
+        "kind": "speech",
+        "sha256": "a84f2ed12b68631c43d098d2d86835e03b72721851aad42ffcc901979cd05f5b",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2720,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.roechelieu.beschwerde.v1",
+        "kind": "speech",
+        "sha256": "f521e97dc8c961783036b389a7f8b90add1a2a544a9853871e7508cdd43bc3a2",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2880,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.schildkroeten.gespraechsfolge.v1",
+        "kind": "speech",
+        "sha256": "41ccb4951f5f0609025e3b8fb1a17a0bf90b3cc22d62837748912ce8044a97b4",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2320,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.spielstand.geladen.v1",
+        "kind": "speech",
+        "sha256": "0a783fe93cde10e55f0810c2aca88bd343f062f084c519302372f35273d4d606",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4080,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.tempel.rotefaden.v1",
+        "kind": "speech",
+        "sha256": "9410915c34689f4324284f668f79c018629b496e0d7914dfca693c586004a35a",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2640,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.tempel.zusammenarbeit.v1",
+        "kind": "speech",
+        "sha256": "2682c80423b811e6a42df23ea437f924f0514a02d74b4ffbaaa487e75e8d9e6e",
+        "sameBytesAsDelivery": true,
+        "durationMs": 4400,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.titel.plan.v1",
+        "kind": "speech",
+        "sha256": "d5147e148e4dd554ed413db9ea3c4711d67975611e5744716c420710ad278a3b",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2800,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.titel.vorgehen.v1",
+        "kind": "speech",
+        "sha256": "e40aac3ec1b5ef1d455f118c1414408ff743edb29a1fbbc7b704c9882a6ad91d",
+        "sameBytesAsDelivery": true,
+        "durationMs": 1200,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.tor.tuersteher.v1",
+        "kind": "speech",
+        "sha256": "f09a8e21141408c78d0d4f1bd45fda6d2647d59e6782cb5aab2cffaa36044a08",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2640,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.waschbaer.reihenfolge.v1",
+        "kind": "speech",
+        "sha256": "bec53144bb49bfd569d73cedb16d50792a4cedfa214603045b9fc46e4d669301",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3120,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.wasseruhr.geloest.v1",
+        "kind": "speech",
+        "sha256": "523ff168267a92ae5e24d6e5f9056125706c917b90c6b65be4f83afe278e9b28",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3520,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.wasseruhr.wenigerinhalt.v1",
+        "kind": "speech",
+        "sha256": "720f69047e8c2f66df56e764e21d6d7ecc11d877ebc89ac6366799073062cbc2",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2640,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "fufu.wasserzeichen.verwaltungsakt.v1",
+        "kind": "speech",
+        "sha256": "6ad524026ac0b6a57d4b40b43236aa3cc4ffe13e6d83df8ac13be0a85b1ef70b",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2880,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.beeren.angenommen.v1",
+        "kind": "speech",
+        "sha256": "4546e3cc59c962457378ca89ec8509e1352cee90ab4beade0e03413fd1a3765c",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2880,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.beeren.leerepfote.v1",
+        "kind": "speech",
+        "sha256": "879a462009b392e046fe326403d5a4c24bb9dd4878b9c297ea3bfba049b62ff9",
+        "sameBytesAsDelivery": true,
+        "durationMs": 8160,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.beeren.ohnenotiz.v1",
+        "kind": "speech",
+        "sha256": "0ec3601131fc1351ad136b87f7033c387ebc5a5c607811f1a64b2b8d9661b9d5",
+        "sameBytesAsDelivery": true,
+        "durationMs": 6400,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.betrachten.erstmals.v1",
+        "kind": "speech",
+        "sha256": "ad9a971ebe4ee39c8aa1f196f11944ba567da73257299458c8d28f4114b18d12",
+        "sameBytesAsDelivery": true,
+        "durationMs": 5760,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.betrachten.wiederbesuch.v1",
+        "kind": "speech",
+        "sha256": "6e717572df5ec936d71f56af89591edfe24ecc23c8132a55fc00102021676c6c",
+        "sameBytesAsDelivery": true,
+        "durationMs": 5680,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.bonus.kurbelda.v1",
+        "kind": "speech",
+        "sha256": "361f38038adab13197194c7c21126458cc7aff122dac1db957383e7bea978e04",
+        "sameBytesAsDelivery": true,
+        "durationMs": 5600,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.bonus.stamm.v1",
+        "kind": "speech",
+        "sha256": "656c1fd75af66852a11fbd9b0710be8355622a1c3624dc6cb0f2f50e07063f22",
+        "sameBytesAsDelivery": true,
+        "durationMs": 9600,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.bonus.wegbekannt.v1",
+        "kind": "speech",
+        "sha256": "fb947b9d4d83722c735a97fba65cc3bf2decee22c21264f1381e896ff063c98e",
+        "sameBytesAsDelivery": true,
+        "durationMs": 10880,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.erstkontakt.eilig.v1",
+        "kind": "speech",
+        "sha256": "e67801b6b2df70db9bf68e9ca33d86754ed16ad8b621364b179d420d2433a8a9",
+        "sameBytesAsDelivery": true,
+        "durationMs": 1520,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.erstkontakt.ziel.v1",
+        "kind": "speech",
+        "sha256": "be20d3ce16144f9f6ec982f4aeac6b8c0c4b1d13fad228ee9e29d0cd77f0b761",
+        "sameBytesAsDelivery": true,
+        "durationMs": 1680,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.frost.brueckenanfang.v1",
+        "kind": "speech",
+        "sha256": "b0314630c0910ec06014b0e7ad29293aaf5e6f70e06647f81f544c2a79a4a30d",
+        "sameBytesAsDelivery": true,
+        "durationMs": 2320,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.frost.tragfaehig.v1",
+        "kind": "speech",
+        "sha256": "12623a73f2e80822f4293020d4c45c9b34c1b70b858d9b84e1ea47115755c87e",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3120,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.insel.brombeerhinweis.v1",
+        "kind": "speech",
+        "sha256": "c7b3e8f0882b1350c85a09c8d8059712e9a2fb25ebe10d7293906065fc9401f0",
+        "sameBytesAsDelivery": true,
+        "durationMs": 7680,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.insel.erstfrage.v1",
+        "kind": "speech",
+        "sha256": "7182da1602f1ce97f451e7c0669a4b1ec141a2ba2ab8f97807971b0d6c29276d",
+        "sameBytesAsDelivery": true,
+        "durationMs": 3920,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.insel.nachbeeren.v1",
+        "kind": "speech",
+        "sha256": "e54811d037dfbfbebf4bac1180e9524bcca0043d57d455f7feb57303d0426252",
+        "sameBytesAsDelivery": true,
+        "durationMs": 12560,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.insel.rueckblick.v1",
+        "kind": "speech",
+        "sha256": "de8ccdfea743d984331b5f98e81f202e662fdc961ef37b2c73fdfe1601dc49a3",
+        "sameBytesAsDelivery": true,
+        "durationMs": 6720,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.insel.wegoffen.v1",
+        "kind": "speech",
+        "sha256": "d8dec312fdd5a62a5aee88dbab18e9d22d9a8f3d0519242f897ac3550c843c25",
+        "sameBytesAsDelivery": true,
+        "durationMs": 10000,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.wasseruhr.mitkurbel.v1",
+        "kind": "speech",
+        "sha256": "8100026292cb68ef468a81507562e43751d916f586ea1e5afd1378b177b2448a",
+        "sameBytesAsDelivery": true,
+        "durationMs": 8800,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      },
+      {
+        "id": "schildkroete.wasseruhr.ohnekurbel.v1",
+        "kind": "speech",
+        "sha256": "368a13fa21d263bb74f7b4610a8f06721949abf9ad9e40fd32f0f1b7673a3020",
+        "sameBytesAsDelivery": true,
+        "durationMs": 9040,
+        "format": {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        },
+        "fullyDecoded": true,
+        "durationMatches": true,
+        "passed": true
+      }
+    ],
+    "hearingApproval": "pending - technical decoding is not listening",
+    "passed": true
+  },
+  "packageAudit": {
+    "checkedAt": "2026-09-08T15:40:01.804Z",
+    "mode": "static-package-audit-no-app-launch",
+    "checks": [
+      {
+        "name": "Portable EXE has a valid PE header",
+        "passed": true,
+        "detail": {
+          "mz": true,
+          "pe": true,
+          "machine": "0x14c",
+          "architecture": "x86",
+          "optionalHeaderMagic": 267
+        }
+      },
+      {
+        "name": "All 112 speech clips and five duel barks are embedded byte-for-byte",
+        "passed": true,
+        "detail": {
+          "speechClips": 112,
+          "duelBarks": 5,
+          "missing": []
+        }
+      },
+      {
+        "name": "Web build ships all 112 speech clips and five barks byte-for-byte",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "All 27 shipped world images are embedded byte-for-byte",
+        "passed": true,
+        "detail": {
+          "count": 27,
+          "missing": []
+        }
+      },
+      {
+        "name": "Supplied raw photo/reference files are not embedded",
+        "passed": true,
+        "detail": {
+          "checkedFiles": 27,
+          "exactByteMatches": []
+        }
+      },
+      {
+        "name": "Single HTML needs no separate script/style/image/media file",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "Single HTML contains its application script and stylesheet",
+        "passed": true
+      },
+      {
+        "name": "No remote asset/provider URL beyond exact documentation hyperlinks",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "No reference-photo or originals-archive path in bundled HTML",
+        "passed": true
+      },
+      {
+        "name": "ASAR embeds the exact current single HTML",
+        "passed": true
+      },
+      {
+        "name": "ASAR excludes source/reference/archive/secret folders",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "Electron loads the packaged local HTML with isolation",
+        "passed": true
+      },
+      {
+        "name": "Portable EXE contains the exact current ASAR payload",
+        "passed": true,
+        "detail": {
+          "bytes": 51508785
+        }
+      },
+      {
+        "name": "Portable EXE contains the exact current single HTML",
+        "passed": true
+      },
+      {
+        "name": "Packaged Electron application is x64",
+        "passed": true
+      },
+      {
+        "name": "Build artifacts stayed unchanged throughout inspection",
+        "passed": true
+      }
+    ],
+    "limitations": [
+      "Static package audit; it does not run Electron or replace browser gameplay, keyboard, sound or visual testing.",
+      "Exact-byte private-photo checks detect supplied originals; source/archive path checks complement them, not a general image-recognition privacy claim.",
+      "Remote literals used solely as reference links, React error-documentation links or XML namespaces are not runtime downloads."
+    ],
+    "html": {
+      "bytes": 46555378,
+      "modifiedUtc": "2026-09-08T15:38:47.407Z",
+      "sha256": "edc945983d858fb089c4bebb2f2b7be20cd5046904729dcfd54f62fb0e30bf6e"
+    },
+    "portableExe": {
+      "bytes": 126077374,
+      "modifiedUtc": "2026-09-08T15:40:01.716Z",
+      "sha256": "42d4fb735326e8660944ba9fea705a9a272b020a22fa4700ad9b69090859671e",
+      "pe": {
+        "mz": true,
+        "pe": true,
+        "machine": "0x14c",
+        "architecture": "x86",
+        "optionalHeaderMagic": 267
+      }
+    },
+    "embedded": {
+      "dataUrls": 203,
+      "distinctPayloads": 196,
+      "mimeCounts": {
+        "image/jpeg": 1,
+        "image/webp": 14,
+        "image/png": 63,
+        "audio/mpeg": 125
+      }
+    },
+    "audioAssets": {
+      "speechClips": 112,
+      "duelBarks": 5,
+      "missing": []
+    },
+    "webAudioMissing": [],
+    "worldAssets": [
+      {
+        "name": "brombeeren.webp",
+        "bytes": 257202,
+        "sha256": "8f4ab4ea3b093ed325dd0ce06381c77eacca989ed0355c7ff8362bf43afb5d4a",
+        "embedded": true
+      },
+      {
+        "name": "bruecke-frost.webp",
+        "bytes": 167156,
+        "sha256": "8d1cfe0226db2f51d9a2bdd7f8c4c229b59a22cc1bd71713b442a6c80894a907",
+        "embedded": true
+      },
+      {
+        "name": "bruecke-trocken.webp",
+        "bytes": 165798,
+        "sha256": "7429e0000665ed8761a9cdecf8400a201384ae40a80cf51efffeb186f89a1099",
+        "embedded": true
+      },
+      {
+        "name": "bruecke.webp",
+        "bytes": 142162,
+        "sha256": "7bcabbc87fe59791e1a48d0cb373ac290f86b5dafa5811db2c76f531a693bf6f",
+        "embedded": true
+      },
+      {
+        "name": "eiche.webp",
+        "bytes": 252370,
+        "sha256": "8a99fcc75ec93eb62423c9de6fcc6be900e3bbee16d40799276899cf4ac00294",
+        "embedded": true
+      },
+      {
+        "name": "ending.webp",
+        "bytes": 258034,
+        "sha256": "19299b2d5457c77773f29f37a35b393e5878cbcfa08b4efd0766e1258b6de166",
+        "embedded": true
+      },
+      {
+        "name": "fufu-idle.png",
+        "bytes": 242075,
+        "sha256": "c4ff25bcd4f33ddf3e7087227efc3e2b015e1083577b7ba9edd7f116b9a2c607",
+        "embedded": true
+      },
+      {
+        "name": "fufu-walk.png",
+        "bytes": 319098,
+        "sha256": "703f494112754a3c609d1d1ac7bad8791b36e6260242c0f14bb6bdb74a2a194a",
+        "embedded": true
+      },
+      {
+        "name": "kirschgarten.webp",
+        "bytes": 455162,
+        "sha256": "459daf15884c0299892cbeb35017ea21c810dde8ac5dbca0fc56498925de4500",
+        "embedded": true
+      },
+      {
+        "name": "npc-basti.png",
+        "bytes": 246539,
+        "sha256": "68ffaa409f9ea8364897338f4b6815fa53d8c369e9bee9b9065b0298f83ed123",
+        "embedded": true
+      },
+      {
+        "name": "npc-frieda.png",
+        "bytes": 247076,
+        "sha256": "eacca26926534ae2bf36f359d8591e941383e04f76d372585fa86c329527771f",
+        "embedded": true
+      },
+      {
+        "name": "npc-helfender-mensch.png",
+        "bytes": 140959,
+        "sha256": "ae2d25be30638e5f115326f4d5b1dfec92ac22650cb42f1ba9a2353a68c162b5",
+        "embedded": true
+      },
+      {
+        "name": "npc-karim.png",
+        "bytes": 118122,
+        "sha256": "c4c20bc5f58fb2bf529222c396046eb33b5bb885dfbf1f789ba55474a87bf725",
+        "embedded": true
+      },
+      {
+        "name": "npc-mila.png",
+        "bytes": 245976,
+        "sha256": "4932250b5e8563b376acb7c319c26250a574c227509617854c7d8248f20b99c8",
+        "embedded": true
+      },
+      {
+        "name": "npc-morpheus.png",
+        "bytes": 287282,
+        "sha256": "490b47fef16aff004fef97daf5f9fa701592abd1596c3093c27d4513603045fc",
+        "embedded": true
+      },
+      {
+        "name": "npc-schildkroeten.png",
+        "bytes": 251427,
+        "sha256": "ec4c2b5fb1092ad4d9c61388333c3da76309ce848a8e62dcda853e5a43f076b3",
+        "embedded": true
+      },
+      {
+        "name": "npc-seniorin.png",
+        "bytes": 256842,
+        "sha256": "0c111660fb2f8a2649ecb92608d13b9e835e2ee8a14324afb0d150f78824b2ce",
+        "embedded": true
+      },
+      {
+        "name": "npc-sunny.png",
+        "bytes": 145158,
+        "sha256": "c06d6ec53045121846d2c1d4e1e2bf70e48b71194003abc68776d102f6dc9708",
+        "embedded": true
+      },
+      {
+        "name": "npc-waschbaer.png",
+        "bytes": 287545,
+        "sha256": "0b95205f912dfc3e5decc0c9378dc1dc364578cbfa843dc030c705ce2c9e33db",
+        "embedded": true
+      },
+      {
+        "name": "portrait-fufu.png",
+        "bytes": 255060,
+        "sha256": "5196de1cf9c2e3f3d5a4ca500268d70b0877cda373849a0162edbe5878c5544c",
+        "embedded": true
+      },
+      {
+        "name": "portrait-tessa.png",
+        "bytes": 411770,
+        "sha256": "4410aee8fd5b38ae999bf9929e489103bf922f12c3153f8ca8b8e747f044bccf",
+        "embedded": true
+      },
+      {
+        "name": "schildkroeten.webp",
+        "bytes": 276562,
+        "sha256": "e38decd7f6f7e333be9d7771237be1d66c0dbc9d8a67d393817df529f22fc85d",
+        "embedded": true
+      },
+      {
+        "name": "schwaneninsel.webp",
+        "bytes": 324544,
+        "sha256": "9dc869888cc44fa0480f366fdd407e2b74fc1778ffdd394099f7a2d14ac9d17d",
+        "embedded": true
+      },
+      {
+        "name": "tessa-bark-up.png",
+        "bytes": 242346,
+        "sha256": "a49bf06b31931e7fc757e249abfb1d10dd06ad20f4efbb787bb0c3f52ed59678",
+        "embedded": true
+      },
+      {
+        "name": "tessa-idle.png",
+        "bytes": 281767,
+        "sha256": "6da777154c7e442016ae0edf8312f5aed563088ccd3026cb7e9b7663eab99ad0",
+        "embedded": true
+      },
+      {
+        "name": "tessa-walk.png",
+        "bytes": 312163,
+        "sha256": "d9f14ddf7150a3e94878316529c8a885078841082cf8359bbd8f9f091145da4e",
+        "embedded": true
+      },
+      {
+        "name": "title.webp",
+        "bytes": 328518,
+        "sha256": "53ee4cbaa158a6869ab19d136fd84dc0f660aa192a6b7e01494008747c9d79ea",
+        "embedded": true
+      }
+    ],
+    "privateReferenceCheck": {
+      "checkedFiles": 27,
+      "exactByteMatches": []
+    },
+    "remoteLiterals": [
+      "https://reactjs.org/docs/error-decoder.html?invariant=",
+      "http://www.w3.org/1999/xlink",
+      "http://www.w3.org/XML/1998/namespace",
+      "http://www.w3.org/2000/svg",
+      "http://www.w3.org/1998/Math/MathML",
+      "http://www.w3.org/1999/xhtml",
+      "https://openstax.org/books/psychology-2e/pages/6-2-classical-conditioning",
+      "https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning",
+      "https://avsab.org/resources/position-statements/"
+    ],
+    "referenceLinks": [
+      "https://openstax.org/books/psychology-2e/pages/6-2-classical-conditioning",
+      "https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning",
+      "https://avsab.org/resources/position-statements/"
+    ],
+    "asar": {
+      "bytes": 51508785,
+      "modifiedUtc": "2026-09-08T15:38:50.697Z",
+      "entries": 93,
+      "packagedHtmlSha256": "edc945983d858fb089c4bebb2f2b7be20cd5046904729dcfd54f62fb0e30bf6e",
+      "topLevel": [
+        "node_modules",
+        "dist-single",
+        "electron",
+        "package.json"
+      ]
+    },
+    "portablePayload": {
+      "bytes": 51508785,
+      "sha256": "8ad70336f0d8cd35e2169db864d16faca380e5ea8d47538736586e99b0843cde",
+      "unpackedAsarSha256": "8ad70336f0d8cd35e2169db864d16faca380e5ea8d47538736586e99b0843cde",
+      "containsCurrentHtmlBytes": true
+    },
+    "electronPe": {
+      "mz": true,
+      "pe": true,
+      "machine": "0x8664",
+      "architecture": "x64",
+      "optionalHeaderMagic": 523
+    },
+    "buildMetadata": {
+      "branch": "codex/karlsaue-expansion",
+      "head": "25aa0c631c408cfd6ec3932024dfd7c676609fbe",
+      "workingTreeDirty": true,
+      "electronVersion": "41.7.1",
+      "viteVersion": "5.4.21",
+      "asarVersion": "3.4.1"
+    },
+    "passed": true
+  }
+}

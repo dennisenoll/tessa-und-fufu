@@ -1,6 +1,6 @@
 # Karlsaue-Erweiterung · Arbeitsstand 8. September 2026
 
-**Geprüfter spielbarer Zwischenstand.** Dennis’ neue Ortsfotos, bestätigte Brombeer-Kamerarichtung und konkrete Rückruf-Regie sind zusammen mit Lerninhalten und neuer Duellregie eingebunden. Die geänderten Szenen wurden im Browser geprüft; automatische Tests, neue Builds und Paketprüfung sind abgeschlossen. Tatsächliche ElevenLabs-Produktion und Dennis’ persönliche Ortsabnahme bleiben offen, deshalb ist der Gesamtauftrag noch nicht vollständig erfüllt. Frühere Enddurchläufe bei `9e1ac31` bleiben getrennt dokumentiert.
+**Testfassung zur Hörabnahme.** 112 von Claude gelieferte ElevenLabs-Sprachclips und fünf Schnitte des vorhandenen Tessa-Bellers sind eingebunden. Die vereinbarten vier Bereiche bleiben maßgeblich; keine Neuproduktion und kein Durchgang 2. Der aktuelle Integrations- und Paketnachweis steht in [AUDIO_TESTFASSUNG.md](docs/AUDIO_TESTFASSUNG.md). Dennis beurteilt Stimmen, Aussprache und Pointen im Spiel. Seine persönliche Hör- und Ortsabnahme bleiben offen.
 
 ## Arbeitsort und Zusammenarbeit
 
@@ -8,7 +8,7 @@
 - Eigene Arbeitskopie: `F:\CLAUDE CODE F\FUN\DOG PEE POINT CLICK - Codex Karlsaue`.
 - Ausgangsbasis: `a400dbd`; vorheriger geprüfter Zwischenstand dokumentiert bei `9e1ac31`.
 - Änderungen entstehen in dieser Arbeitskopie. `main` und Groks `karlsaue-impulse` sind keine Änderungsziele; Beiträge von Claude Code oder Grok werden vor einer Übernahme verglichen.
-- Der [Audio-Auftrag](docs/CLAUDE_AUDIO_PROMPT.md) sieht einen getrennten Lieferordner vor. Er ist vorbereitet, wurde aber noch nicht an Claude Code gesendet.
+- Der [Audio-Auftrag](docs/CLAUDE_AUDIO_PROMPT.md) sieht einen getrennten Lieferordner vor. Claude hat dort geliefert; Laufzeitdateien und Manifest sind übernommen. Rohdateien, Master und Hörproben verbleiben im Produktionsordner.
 
 ## Bestehender Spielumfang
 
@@ -27,7 +27,7 @@ Der Schildkröten-Erstbesuch kommt vor den Brombeeren. Mit Beeren und Eichen-Not
 - **Neun Lernfragen und „Hundeerziehung 101“.** Weltlogik, Quiz und Lernkarten sind verbunden. Die Karten sind im Quiz und nach dem Kirschgartenbesuch über die Weltkarte erreichbar; Lesen beantwortet keine Frage. Der fachliche Definitionsabgleich steht in [DOG_LEARNING_SOURCES.md](docs/DOG_LEARNING_SOURCES.md).
 - **Rückruf nach Dennis’ Regie.** Tessa schaut zuerst zurück; dann folgt das vorher eingeübte **„Zuuuuuu mir“**. Nach ihrer Ankunft gibt Dennis ein Leckerli. Geht er ohne Belohnung weiter, läuft sie zurück zum Stamm; ein weiterer Versuch bleibt möglich. Ablauf, Fehlversuch, erneuter Erfolg und gespeicherter Abschluss wurden im Browser geprüft. Das Quiz löst den Rückruf nicht automatisch; `retrievalPending` bezeichnet den offenen Spielvorgang, keine fehlende Auskunft von Dennis.
 
-## Abgeschlossene Prüfungen dieses Zwischenstands
+## Bereits abgeschlossene Prüfung vor der Audiointegration
 
 **3.501 automatische Prüfungen bestanden:** 1.131 Welt, 80 Brückenphysik, 1.984 Duellpräsentation, 139 Rückrufmodul, 39 Rückrufintegration, 37 Gehflächen, 36 Musik und 55 Audio. Typprüfung, Web-Build und Windows-Build einschließlich Einzel-HTML waren erfolgreich. Die anschließende **Paketprüfung am 8. September 2026 um 09:26:53 Uhr MESZ bestand 14/14 Checks**; 27 Weltgrafiken und 27 private Referenzdateien wurden geprüft.
 
@@ -53,12 +53,12 @@ Diese Ergebnisse bleiben nachvollziehbare frühere Belege. Sie sind **keine absc
 - Einzel-HTML: `F:\CLAUDE CODE F\FUN\DOG PEE POINT CLICK - Codex Karlsaue\dist-single\index.html`.
 - Windows: `F:\CLAUDE CODE F\FUN\DOG PEE POINT CLICK - Codex Karlsaue\release\TessaUndFufu-Portable.exe`.
 
-Die neu geprüfte HTML-Datei umfasst **36.984.463 Bytes**, die neue EXE **119.129.366 Bytes**. Bau und Paketprüfung vom 8. September 2026 um 09:26:53 Uhr MESZ sind samt SHA-256-Werten in [QA.md](docs/QA.md) festgehalten. Alle Spielmedien sind lokal; drei bewusst verlinkte Fachquellen sind keine Laufzeit-Abhängigkeiten. Das tatsächliche Spielen im EXE-Fenster wurde bisher nicht geprüft.
+Die aktuellen Dateigrößen, SHA-256-Werte und Paketnachweise der Audio-Testfassung stehen in [AUDIO_TESTFASSUNG.md](docs/AUDIO_TESTFASSUNG.md). Alle Spielmedien sind lokal; drei bewusst verlinkte Fachquellen sind keine Laufzeit-Abhängigkeiten. Die Windows-Datei wurde gebaut und ihr eingebetteter Inhalt geprüft; das tatsächliche Spielen im EXE-Fenster wurde nicht geprüft.
 
 ## Persönliche Abnahme und externe Produktion
 
 - Dennis’ persönliche Einschätzung der dargestellten Orte. Fotovergleich, Bildprüfung und Szenenbedienung durch Codex sind abgeschlossen; sie ersetzen seine Ortskenntnis nicht.
 - Vollständigen mobilen Durchlauf auf einem echten Gerät sowie Start und Spielbetrieb im Windows-EXE-Fenster prüfen.
-- ElevenLabs-Durchgang 1 produzieren, integrieren und hören: ausschließlich Bell-Duelle samt zugehörigen Hundelauten, Schildkröten, sämtliche Gedanken Fufus und Bastis Aussagen. Übrige Stimmen, Geräusche, Atmosphären und neue Musik sind im ersten Durchgang ausgeschlossen; ein zweiter Schritt ist optional und braucht einen neuen Auftrag. Bestand weiterhin **0 neue Aufnahmen**; 16 Rollenprofile und 24 SFX-Briefs sind ein Vorrat. Der eingegrenzte Übergabeprompt ist vorbereitet und noch nicht gesendet.
+- Persönliche Hörabnahme der 112 integrierten Clips durch Dennis. Die fünf Beller stammen aus dem vorhandenen Tessa-Geräusch. Umfang: Bell-Duelle, Schildkröten, Fufus direkte Gedanken und Basti; übrige Vertonung bleibt ausgeschlossen. Rückmeldungen mit Figur, Szene und sichtbarem Satz werden auf konkrete Clip-IDs abgebildet.
 
 Die Brücke folgt Dennis’ bestätigter Richtung **Süden → Norden, aus Richtung Siebenbergen zur Schwaneninsel**. Ihre Bauform bleibt eine Spielrekonstruktion ohne Foto der ehemaligen Anlage. Quellen, Lernbeispiele und fiktionale Elemente sind in [WORLD_SOURCES.md](docs/WORLD_SOURCES.md) getrennt beschrieben.

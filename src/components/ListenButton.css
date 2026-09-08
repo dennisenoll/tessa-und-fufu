@@ -1,0 +1,4 @@
+.listen-button { min-height: 44px; max-width: 100%; padding: 9px 14px; margin: 5px 0; border: 1px solid #a89059; border-radius: 7px; background: #173d37; color: #fff0c9; font: inherit; line-height: 1.35; white-space: normal; cursor: pointer; }
+.listen-button:hover:not(:disabled) { background: #24534a; }
+.listen-button:focus-visible { outline: 3px solid #ffe09b; outline-offset: 3px; }
+.listen-button:disabled { opacity: .55; cursor: default; }

@@ -53,6 +53,14 @@ try {
     embeddedCount++;
   }
   report.embedded = { dataUrls: embeddedCount, distinctPayloads: dataHashes.size, mimeCounts };
+  const speechManifest = JSON.parse(readFileSync(join(root, 'src/speech/manifest.json'), 'utf8'));
+  const spokenAssets = speechManifest.lines.map(line => ({ id: line.id, hash: sha256(readFileSync(join(root, 'src/speech/generated', line.file))) }));
+  const barkAssets = filesBelow(join(root, 'src/speech/effects/duels')).filter(file => file.endsWith('.mp3')).map(file => ({ file: relative(root, file), hash: sha256(readFileSync(file)) }));
+  report.audioAssets = { speechClips: spokenAssets.length, duelBarks: barkAssets.length, missing: [...spokenAssets, ...barkAssets].filter(asset => !dataHashes.has(asset.hash)) };
+  check('All 112 speech clips and five duel barks are embedded byte-for-byte', spokenAssets.length === 112 && barkAssets.length === 5 && report.audioAssets.missing.length === 0, report.audioAssets);
+  const webHashes = new Set(filesBelow(join(root, 'dist/assets')).map(file => sha256(readFileSync(file))));
+  report.webAudioMissing = [...spokenAssets, ...barkAssets].filter(asset => !webHashes.has(asset.hash));
+  check('Web build ships all 112 speech clips and five barks byte-for-byte', report.webAudioMissing.length === 0, report.webAudioMissing);
   const worldDir = join(root, 'src/assets/world');
   report.worldAssets = readdirSync(worldDir).filter(name => /\.(png|webp)$/i.test(name)).map(name => {
     const bytes = readFileSync(join(worldDir, name));
@@ -96,7 +104,7 @@ try {
   const packagedHtml = asar.extractFile(asarPath, 'dist-single/index.html');
   report.asar = { ...initial[asarPath], entries: archiveFiles.length, packagedHtmlSha256: sha256(packagedHtml), topLevel: [...new Set(archiveFiles.map(path => path.replace(/^[/\\]/, '').split(/[/\\]/)[0]))] };
   check('ASAR embeds the exact current single HTML', packagedHtml.equals(htmlBytes));
-  const unwanted = archiveFiles.filter(path => /originals|iCloud|new_asset_photo|[/\\]src[/\\]|[/\\]\.env|[/\\]\.git|[/\\]\.claude/i.test(path));
+  const unwanted = archiveFiles.filter(path => /originals|iCloud|new_asset_photo|[/\\](?:src|raw|masters|auditions)[/\\]|[/\\]\.env|[/\\]\.git|[/\\]\.claude/i.test(path));
   check('ASAR excludes source/reference/archive/secret folders', unwanted.length === 0, unwanted);
   const packagedMain = asar.extractFile(asarPath, 'electron/main.cjs').toString('utf8');
   check('Electron loads the packaged local HTML with isolation', packagedMain.includes('win.loadFile(') && packagedMain.includes("'dist-single', 'index.html'") && packagedMain.includes('contextIsolation: true') && packagedMain.includes('nodeIntegration: false') && packagedMain.includes('sandbox: true'));
