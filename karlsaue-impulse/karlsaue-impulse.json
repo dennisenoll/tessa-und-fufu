@@ -1,0 +1,452 @@
+{
+  "packId": "karlsaue-impulse",
+  "version": "2.0.0",
+  "language": ["de", "en"],
+  "charter": {
+    "roleOfThisFile": "impulse pack for another generative mind. seed, not spec.",
+    "inventFreely": true,
+    "doNotTreatAsGameDesign": true,
+    "hardFactsMustHold": true,
+    "contradictionsAreFuel": true,
+    "addressedTo": "ChatGPT 6 Astra or any later authoring system",
+    "from": "impulse-giver: historical and mythological matter only",
+    "license": {
+      "de": "Du darfst Form, Genre, Mechanik, Ton frei wählen. Du darfst nichts erfinden, das ein hartes Faktum ins Gegenteil kehrt. Du musst keine Quest, keine Fähigkeit, keine Kamera aus diesem Paket übernehmen — es gibt keine.",
+      "en": "Choose form, genre, mechanic, tone. Do not invert a hard fact. You need not inherit any quest, ability, or camera — none are specified."
+    }
+  },
+  "setting": {
+    "name": { "de": "Karlsaue", "en": "Karlsaue" },
+    "where": "Kassel, Hessen",
+    "areaHa": 150,
+    "elevationM": 140,
+    "axis": {
+      "de": "Eine Sichtachse vom Orangerieschloss südwärts über Wiese und Wasser bis zur Schwaneninsel. Der Fürst sollte das Ziel sehen, ohne es betreten zu müssen.",
+      "en": "A sightline from the Orangery south across lawn and water to Swan Island. The prince was meant to see the goal without walking onto it."
+    }
+  },
+  "openQuestions": [
+    {
+      "id": "the-bridge-that-was",
+      "weight": "highest",
+      "status": "open-and-real",
+      "hard": true,
+      "title": { "de": "Die Brücke, die war", "en": "The bridge that was" },
+      "fact": {
+        "de": "Es gab einmal eine dokumentierte Brücke zur Schwaneninsel. Ihre Überreste sind vor Ort noch sichtbar. Ein Auftraggeber hat sie selbst gesehen. Das ist für dieses Paket vorrangig vor jedem Parkprospekt.",
+        "en": "There once was a documented bridge to Swan Island. Its remains are still visible on site. A living witness has seen them. For this pack that outranks any brochure."
+      },
+      "adjacentFacts": [
+        {
+          "id": "island-now-sanctuary",
+          "hard": true,
+          "de": "Heute ist die Insel Oase für Wasservögel. Betreten ist der Öffentlichkeit nicht erlaubt. Gärtner und Schwäne schon.",
+          "en": "Today the island is a waterfowl refuge. The public may not land. Gardeners and swans may."
+        },
+        {
+          "id": "aueteich-view-bridge",
+          "hard": true,
+          "de": "Am Aueteich steht eine Uferbrücke, von der man den Tempel sieht. Sie setzt nicht auf der Insel auf.",
+          "en": "A shore bridge at the Aue pond frames the temple. It does not land on the island."
+        },
+        {
+          "id": "siebenbergen-other-crossing",
+          "hard": true,
+          "de": "Weiter südlich: Blumeninsel Siebenbergen. Seilfähre, 28. August 1942 von einer Bombe getroffen (leer), Fußgängerbrücke 1955. Das ist ein zweiter Übergang — nicht dieselbe Brücke.",
+          "en": "Farther south: flower island Siebenbergen. Cable ferry, hit by a bomb 28 Aug 1942 (empty), footbridge 1955. A second crossing — not the same bridge."
+        }
+      ],
+      "printedSilence": {
+        "de": "Stadt- und Parktexte beschreiben die Schwaneninsel als Blickziel, nicht als Weg. Sie katalogisieren die verschwundene Inselbrücke kaum. Das Schweigen der Broschüre ist kein Beweis der Abwesenheit.",
+        "en": "City copy treats Swan Island as a view, not a path. It barely catalogs the vanished island bridge. Brochure silence is not proof of absence."
+      },
+      "invitation": {
+        "de": "Die Verbindung ist weg. Die Reste sind da. Was eine Brücke war, darf Erinnerung, Pfahlreihe, Winterweg, Geist, Schuld, Werkzeug, Traum sein. Erfinde den Übergang. Lösche ihn nicht.",
+        "en": "The crossing is gone. The remains are there. Invent the crossing. Do not erase it."
+      }
+    },
+    {
+      "id": "temple-name",
+      "status": "folk-vs-record",
+      "title": { "de": "Apollotempel, der keiner ist", "en": "Apollo temple that isn't" },
+      "fact": {
+        "de": "Kuppeltempel 1835 von Julius Eugen Ruhl für Kurfürst Friedrich Wilhelm I. Volksmund: Apollotempel. Der echte Apollotempel stand im Bergpark. Schwäne aber sind Vögel Apolls. Die goldene Kugel ist Jupiter im Planetenweg (ab 1996).",
+        "en": "Domed temple 1835 by Ruhl. Folk name: Apollo. The real Apollo temple stood in the mountain park. Swans are Apollo's birds. The gold sphere is Jupiter on the planetary trail (from 1996)."
+      },
+      "invitation": {
+        "de": "Ein Bau, der falsch benannt richtig ist. Lichtgott und Wettergott auf einem Dach.",
+        "en": "A building wrongly named and rightly so. Light-god and weather-god on one roof."
+      }
+    },
+    {
+      "id": "papin-machine",
+      "status": "contested-object",
+      "title": { "de": "Die Kunst das Wasser zu heben", "en": "The art of raising water" },
+      "fact": {
+        "de": "Denis Papin, 1696–1707 in Kassel. 19. Juni 1706: Wärmekraftmaschine im Ottoneum. Dampfpumpe für eine hohe Fontäne scheitert an Bleirohren. Im Astronomisch-Physikalischen Kabinett der Orangerie steht ein Zylinder; die Zuweisung zur Pumpe von 1707 ist umstritten. 1691/92: Tauchboot auf der Fulda.",
+        "en": "Papin in Kassel 1696–1707. Heat engine shown 19 June 1706. Steam pump for a high jet fails on lead pipes. A cylinder in the Orangery cabinet is of contested attribution. Diving boat on the Fulda 1691/92."
+      },
+      "invitation": {
+        "de": "Wissenschaft, die Wunder spielen soll und an Dichtungen scheitert.",
+        "en": "Science asked to perform miracles, failing at the seals."
+      }
+    }
+  ],
+  "layersOfTime": [
+    {
+      "id": "swamp",
+      "from": null,
+      "to": 1567,
+      "name": { "de": "Binnendelta", "en": "River delta" },
+      "matter": {
+        "de": "Sumpf zwischen Großer und Kleiner Fulda. Die Eiche keimt schon. Kein Park.",
+        "en": "Swamp between the Fulda arms. The oak is already germinating. No park."
+      }
+    },
+    {
+      "id": "renaissance",
+      "from": 1568,
+      "to": 1679,
+      "name": { "de": "Moritzaue", "en": "Moritz floodplain" },
+      "matter": {
+        "de": "Wilhelm IV. trockenlegt die Nordspitze. Erste belegte deutsche Orangerie. Nach Krieg und Feuer ein wilder Bestand aus Tanne und Linde.",
+        "en": "William IV drains the northern tip. First documented German orangery. After war and fire: a wild stand of fir and lime."
+      }
+    },
+    {
+      "id": "baroque",
+      "from": 1680,
+      "to": 1784,
+      "name": { "de": "Karlsaue", "en": "Karlsaue" },
+      "matter": {
+        "de": "Landgraf Karl. Fächerachsen, Kanäle, Großes Bassin, Schwaneninsel, Siebenbergen aus Aushub. Wasser soll gehorchen. Marmorbad 1722–28: Schaubad ohne Ablauf, ohne Wasser.",
+        "en": "Landgrave Charles. Fan axes, canals, Great Basin, Swan Island, Siebenbergen from spoil. Water is to obey. Marble Bath 1722–28: a show bath with no drain and no water."
+      }
+    },
+    {
+      "id": "landscape",
+      "from": 1785,
+      "to": 1942,
+      "name": { "de": "Landschaft", "en": "Landscape" },
+      "matter": {
+        "de": "Englische Überformung, barockes Skelett bleibt. Tempel 1835. Fähre nach Siebenbergen. Ufer des Bassins mit Weide, Erle, Pappel verwischt.",
+        "en": "English overlay, baroque skeleton kept. Temple 1835. Ferry to Siebenbergen. Basin shores blurred with willow, alder, poplar."
+      }
+    },
+    {
+      "id": "ruin",
+      "from": 1943,
+      "to": 1954,
+      "name": { "de": "Trümmer", "en": "Ruin" },
+      "matter": {
+        "de": "22. Oktober 1943: über 600 Bombentrichter. Orangerie und Marmorbad ausbrennen. Die Fähre nach Siebenbergen war schon am 28. August 1942 getroffen.",
+        "en": "22 Oct 1943: 600+ craters. Orangery and Marble Bath gutted. The Siebenbergen ferry had already been hit on 28 Aug 1942."
+      }
+    },
+    {
+      "id": "present",
+      "from": 1955,
+      "to": null,
+      "name": { "de": "Staatspark", "en": "State park" },
+      "matter": {
+        "de": "Bundesgartenschau, Brücke nach Siebenbergen, Rosenhang auf Schutt. Planetenweg. Insel für Vögel. Brückenreste im oder am Wasser: vom Prospekt nicht erzählt.",
+        "en": "Garden show, Siebenbergen footbridge, rose slope on rubble. Planetary trail. Island for birds. Bridge remains in or by the water: not in the prospectus."
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "orangerie",
+      "hard": true,
+      "name": { "de": "Orangerie", "en": "Orangery" },
+      "built": { "from": 1701, "to": 1711, "by": "Johann Konrad Giesler" },
+      "note": {
+        "de": "Sommerresidenz und Pflanzenhaus. Heute Astronomisch-Physikalisches Kabinett. Im Planetenweg: die Sonne.",
+        "en": "Summer residence and plant house. Now the astronomical-physical cabinet. On the planetary trail: the Sun."
+      }
+    },
+    {
+      "id": "marmorbad",
+      "hard": true,
+      "name": { "de": "Marmorbad", "en": "Marble Bath" },
+      "built": { "from": 1722, "to": 1728, "by": "Pierre-Étienne Monnot" },
+      "note": {
+        "de": "Acht Reliefs: vier Elemente, vier Jahreszeiten. Ovidische Metamorphosen in Marmor. Statuen: unter anderem Arethusa, Leda. Becken ohne Ablauf. Nie zum Baden gedacht. Gerücht, Jérôme Bonaparte habe darin in Rotwein gebadet: falsch.",
+        "en": "Eight reliefs: four elements, four seasons. Ovid in marble. Statues include Arethusa, Leda. Basin with no drain. Never for bathing. Rumour of Jérôme in red wine: false."
+      }
+    },
+    {
+      "id": "schwaneninsel",
+      "hard": true,
+      "name": { "de": "Schwaneninsel", "en": "Swan Island" },
+      "shape": "octofoil",
+      "made": "~1710, im Großen Bassin gelassen",
+      "note": {
+        "de": "Blickziel der Achse. Name wörtlich. Tempel, goldene Kugel. Öffentlich nicht betretbar. Brücke: war da, Reste sichtbar, Weg fort.",
+        "en": "End of the axis. Name is literal. Temple, gold sphere. Not publicly enterable. Bridge: was there, remains visible, path gone."
+      },
+      "image": "images/schwaneninsel.jpg"
+    },
+    {
+      "id": "siebenbergen",
+      "hard": true,
+      "name": { "de": "Blumeninsel Siebenbergen", "en": "Flower Island Siebenbergen" },
+      "areaHa": 2.5,
+      "heightM": 16,
+      "made": "Aushub des Großen Bassins, um 1710; ~500 Soldaten um 1730",
+      "nameOrigin": [
+        "siebter künstlicher Hügel im Park",
+        "Insel aus sieben Aussichtshügeln, später geglättet (Beschreibung 1728)"
+      ],
+      "note": {
+        "de": "Botanisches Kabinett unter Wilhelm Hentze. Pfauen. Ringwasser von der Fulda gespeist. Der gut belegte Übergang (Fähre / Brücke 1955) ist nicht die Inselbrücke der Schwäne.",
+        "en": "Botanical cabinet under Hentze. Peacocks. Ring water from the Fulda. The well-documented crossing (ferry / 1955 bridge) is not the swans' bridge."
+      },
+      "image": "images/siebenbergen.jpg"
+    },
+    {
+      "id": "oak-glade",
+      "hard": true,
+      "name": { "de": "Monumentale Stieleiche", "en": "Monumental pedunculate oak" },
+      "species": "Quercus robur",
+      "wgs84": { "lat": 51.302039, "lon": 9.491572 },
+      "metrics": { "girthM": 8.08, "heightM": 31.5, "crownM": 23, "ageYearsApprox": 425 },
+      "note": {
+        "de": "Keimte Mitte des 16. Jahrhunderts, vor dem Park. Hohler Stamm, Schwefelporling, Juchtenkäfer, verzurrt, umzäunt seit 2018. Größte Eiche Hessens nach Masse. Hat Krieg, Blitz, Napoleon, Bomben überstanden.",
+        "en": "Germinated mid-16th century, before the park. Hollow, sulfur polypore, hermit beetle, cabled, fenced since 2018. Most massive oak in Hesse. Survived war, lightning, Napoleon, bombs."
+      }
+    },
+    {
+      "id": "bergpark",
+      "hard": true,
+      "offMap": true,
+      "name": { "de": "Bergpark Wilhelmshöhe", "en": "Wilhelmshöhe" },
+      "note": {
+        "de": "Vertikales Gegenstück. Herkules. Wasserkünste ohne Pumpe ab 1714. Karl wollte ein Element beherrschen: Wasser, bergauf und im Flachen.",
+        "en": "Vertical counterpart. Hercules. Water arts without pumps from 1714. Charles meant to master one element: water, uphill and on the flat."
+      }
+    }
+  ],
+  "figures": [
+    { "id": "karl", "hard": true, "name": "Landgraf Karl", "lived": [1654, 1730], "reignFrom": 1670, "matter": "Namensgeber. Barockes Wasserprogramm. Herr über ein Element — auf dem Papier." },
+    { "id": "papin", "hard": true, "name": "Denis Papin", "lived": [1647, 1712], "inKassel": [1696, 1707], "matter": "Dampf, Vakuum, Boot unter Wasser, Fontäne, die nicht steigt." },
+    { "id": "monnot", "hard": true, "name": "Pierre-Étienne Monnot", "lived": [1657, 1733], "matter": "Marmor, in dem Wasser nur als Geschichte vorkommt." },
+    { "id": "hentze", "hard": true, "name": "Wilhelm Hentze", "lived": [1793, 1874], "matter": "Landschaft, Botanik, Siebenbergen als Kabinett." },
+    { "id": "ruhl", "hard": true, "name": "Julius Eugen Ruhl", "lived": [1796, 1871], "matter": "Der Tempel auf der Insel, 1835." },
+    { "id": "arethusa", "hard": false, "kind": "myth", "name": "Arethusa", "matter": "Nymphe. Wird Wolke, dann Quelle, versickert, durchquert das Meer unterirdisch, tritt als Süßwasser wieder aus. Ovid, Met. 5." },
+    { "id": "alpheios", "hard": false, "kind": "myth", "name": "Alpheios", "matter": "Flussgott, der nachsetzt. Wasser, das anderes Wasser jagt." },
+    { "id": "diana", "hard": false, "kind": "myth", "name": "Diana", "matter": "Gibt Arethusa die Verwandlung." },
+    { "id": "apollo", "hard": false, "kind": "myth", "name": "Apollon", "matter": "Schwäne, Licht, Seuche und Heilung. Volksname des Tempels." },
+    { "id": "jupiter", "hard": false, "kind": "myth", "name": "Jupiter", "matter": "Kugel auf dem Dach. Regen, Donner. Als Schwan bei Leda." },
+    { "id": "herkules", "hard": false, "kind": "myth", "name": "Herkules", "matter": "Oben am Berg. Flusswender. Gegenbild zur flachen Aue." }
+  ],
+  "mythicMatter": [
+    {
+      "id": "arethusa",
+      "source": "Ovid, Metamorphosen 5.573ff; Marmorbad",
+      "body": {
+        "de": "Arethusa flieht. Diana macht sie zur Wolke, dann zur Quelle. Sie verschwindet im Boden, reist unter dem Meer, kommt auf Ortygia als Süßwasser wieder.",
+        "en": "Arethusa flees. Diana makes her a cloud, then a spring. She vanishes into earth, travels under the sea, returns as fresh water on Ortygia."
+      },
+      "rawImage": {
+        "de": "Wasser, das aufhört, Wasser zu sein, und trotzdem ankommt.",
+        "en": "Water that stops being water and still arrives."
+      }
+    },
+    {
+      "id": "four-elements",
+      "source": "Kuppel des Marmorbads",
+      "body": {
+        "de": "Acht Reliefs: Wasser/Frühling, Feuer/Sommer, Luft/Herbststurm, Erde/Winter — und ihre Paare.",
+        "en": "Eight reliefs: water/spring, fire/summer, air/autumn storm, earth/winter — and their pairs."
+      },
+      "rawImage": {
+        "de": "Ein Fürst, der glaubt, ein Element zu besitzen, besitzt saisonale Verwandlungen.",
+        "en": "A prince who thinks he owns an element owns seasonal metamorphoses."
+      }
+    },
+    {
+      "id": "leda-swan",
+      "source": "Marmorbad / Zeus",
+      "body": {
+        "de": "Gott als Schwan. Insel der Schwäne. Kugel des Jupiter. Dieselbe Geschichte in drei Materialien.",
+        "en": "God as swan. Island of swans. Sphere of Jupiter. The same story in three materials."
+      }
+    },
+    {
+      "id": "apollo-swans",
+      "body": {
+        "de": "Schwäne ziehen den Wagen Apolls, stehen an seiner Geburt, tragen Seelen. Eine Insel, die man nicht betritt, weil sie heilig oder weil sie nass ist — beides gilt.",
+        "en": "Swans draw Apollo's chariot, attend his birth, carry souls. An island unentered because it is sacred or because it is wet — both are true."
+      }
+    },
+    {
+      "id": "ovid-water-cycle",
+      "source": "Reliefs im Marmorbad",
+      "scenes": [
+        "Europa über dem Meer",
+        "Kallisto am Bad",
+        "Andromeda und das Seeungeheuer",
+        "Galatea über dem Meer",
+        "Narziss am Spiegel",
+        "Aktaion und das Nymphenbad",
+        "Latona, der man den Trunk verweigert",
+        "Ariadne, verlassen auf der Insel"
+      ],
+      "rawImage": {
+        "de": "Fast jede Tafel ist eine Geschichte vom Wasser, das jemanden ausliefert oder rettet.",
+        "en": "Almost every panel is a story of water delivering or stranding someone."
+      }
+    }
+  ],
+  "philosophyAsMatter": [
+    {
+      "id": "dominion",
+      "de": "Karl wollte ein Element beherrschen. Flach: Kanäle, Bassin, Inseln, Achsen. Steil: Bergpark, Kaskaden ohne Pumpe. Beides ist Theater der Naturbeherrschung.",
+      "en": "Charles wanted to master an element. Flat: canals, basin, islands, axes. Steep: mountain park, cascades without pumps. Both are theatre of dominion."
+    },
+    {
+      "id": "absence",
+      "de": "Das Schaubad hat kein Wasser. Das Wasser des Parks ist überall sonst. Abwesenheit kann die dichteste Form von Anwesenheit sein.",
+      "en": "The show bath has no water. The park's water is everywhere else. Absence can be the densest form of presence."
+    },
+    {
+      "id": "hidden-engine",
+      "de": "Die Technik soll unsichtbar bleiben, damit das Wunder dem Fürsten gehört. Papins Maschine macht die Technik sichtbar, indem sie scheitert.",
+      "en": "Engineering should stay hidden so the miracle belongs to the prince. Papin's machine makes engineering visible by failing."
+    }
+  ],
+  "tensions": [
+    {
+      "id": "bridge-gone-bridge-there",
+      "poles": ["Überreste vor Ort", "öffentliche Texte, die den Weg verschweigen"],
+      "seed": {
+        "de": "Etwas, das dokumentiert war, ist physisch noch da und sprachlich gelöscht.",
+        "en": "Something documented is physically still there and verbally deleted."
+      }
+    },
+    {
+      "id": "look-do-not-land",
+      "poles": ["Achse, die auf die Insel zielt", "Insel, die man nicht betritt"],
+      "seed": {
+        "de": "Ein Ziel, das nur als Blick existiert — außer für den, der die Reste der Brücke findet.",
+        "en": "A goal that exists as a gaze — except for whoever finds the remains of the bridge."
+      }
+    },
+    {
+      "id": "two-islands",
+      "poles": ["Schwaneninsel: heilig, gesperrt, Brücke verloren", "Siebenbergen: Blumen, Pfauen, Brücke vorhanden"],
+      "seed": {
+        "de": "Zwei künstliche Inseln. Eine darf man. Eine durfte man.",
+        "en": "Two made islands. One you may. One you might have."
+      }
+    },
+    {
+      "id": "commanded-water",
+      "poles": ["Park als Gehorsam des Wassers", "Marmorbad als Wasser, das nie kommt"],
+      "seed": {
+        "de": "Herrschaft, die im Großen gelingt und im Intimen leer bleibt.",
+        "en": "Dominion that succeeds at park scale and stays empty in the intimate room."
+      }
+    },
+    {
+      "id": "oak-before-prince",
+      "poles": ["Fürst, der den Boden erfindet", "Baum, der den Boden schon kannte"],
+      "seed": {
+        "de": "Die älteste Stimme im Park ist kein Mensch.",
+        "en": "The oldest voice in the park is not a person."
+      }
+    },
+    {
+      "id": "weather-on-a-roof",
+      "poles": ["goldene Kugel = Planet Jupiter", "Jupiter = Wettergott"],
+      "seed": {
+        "de": "Ein Messpunkt, der auch ein Thron ist.",
+        "en": "A survey marker that is also a throne."
+      }
+    }
+  ],
+  "seeds": [
+    {
+      "id": "s1",
+      "de": "Pfähle im Wasser bei Niedrigstand. Kein Schild. Keine Erklärung. Nur Richtung Insel.",
+      "en": "Posts in the water at low level. No sign. No caption. Only a direction: island."
+    },
+    {
+      "id": "s2",
+      "de": "Ein Tempel, den man nicht betritt, trägt das Wetter auf dem Dach.",
+      "en": "A temple you do not enter wears the weather on its roof."
+    },
+    {
+      "id": "s3",
+      "de": "Ein Bad, das nie nass war, erzählt in Stein, wie Wasser Menschen verwandelt.",
+      "en": "A bath that was never wet tells in stone how water changes people."
+    },
+    {
+      "id": "s4",
+      "de": "Eine Nymphe, die Wolke wird, um einem Fluss zu entkommen. Ein Park, der Flüsse in Gehorsam zwingt.",
+      "en": "A nymph who becomes cloud to escape a river. A park that forces rivers to obey."
+    },
+    {
+      "id": "s5",
+      "de": "Ein Franzose hebt Wasser mit Feuer. Das Blei gibt nach. Der Fürst braucht trotzdem sein Wunder.",
+      "en": "A Frenchman lifts water with fire. The lead yields. The prince still needs his miracle."
+    },
+    {
+      "id": "s6",
+      "de": "425 Jahre Holz. Hohler Kern. Ein Käfer, der dem Baum nicht schadet. Bomben, die den Park umpflügen und ihn stehen lassen.",
+      "en": "425 years of wood. Hollow core. A beetle that does not harm the host. Bombs that plough the park and leave the tree."
+    },
+    {
+      "id": "s7",
+      "de": "Sieben Hügel, später geglättet. Der Name bleibt. Was geglättet wurde, kann wieder aufstehen.",
+      "en": "Seven hills, later smoothed. The name remains. What was smoothed can rise again."
+    },
+    {
+      "id": "s8",
+      "de": "Schwäne als Wächter, als Götterkleid, als gewöhnliche Vögel mit unsittlichem Charakter.",
+      "en": "Swans as wardens, as a god's disguise, as ordinary birds of poor manners."
+    },
+    {
+      "id": "s9",
+      "de": "Winter: Eis trägt, wo die Brücke fehlte. Sommer: dieselbe Strecke ist Verbot.",
+      "en": "Winter: ice bears where the bridge is missing. Summer: the same distance is forbidden."
+    },
+    {
+      "id": "s10",
+      "de": "Die Sonne ist ein Gebäude. Jupiter ist eine Kugel auf einem Dach, das man nicht erreichen soll.",
+      "en": "The Sun is a building. Jupiter is a sphere on a roof you are not meant to reach."
+    }
+  ],
+  "datesWorthHaving": [
+    { "year": 1568, "what": "Wilhelm IV. beginnt den Garten. Die Eiche lebt schon." },
+    { "year": 1680, "what": "Karl beginnt den barocken Park." },
+    { "year": 1696, "what": "Papin in Karls Dienst." },
+    { "year": 1706, "what": "19. Juni, Ottoneum: Wärmekraftmaschine. Fontäne scheitert später." },
+    { "year": 1710, "what": "Orangerie, Bassin, Schwaneninsel, Aufschüttung Siebenbergen." },
+    { "year": 1714, "what": "Wasserkünste im Bergpark öffentlich." },
+    { "year": 1728, "what": "Marmorbad fertig. Sieben Hügel am Parkende beschrieben." },
+    { "year": 1835, "what": "Tempel auf der Schwaneninsel." },
+    { "year": 1942, "what": "28. Aug: Bombe trifft die leere Fähre nach Siebenbergen." },
+    { "year": 1943, "what": "22. Okt: Park zerbombt." },
+    { "year": 1955, "what": "Bundesgartenschau. Brücke nach Siebenbergen." },
+    { "year": 1996, "what": "Planetenweg, Jupiterkugel." }
+  ],
+  "images": [
+    {
+      "file": "images/schwaneninsel.jpg",
+      "shows": "Schwaneninsel mit Tempel im Aueteich",
+      "useAs": "Blick, Stimmung, Maß des Unerreichbaren — kein verbindlicher Art-Style"
+    },
+    {
+      "file": "images/siebenbergen.jpg",
+      "shows": "die andere Insel, die andere Brücke",
+      "useAs": "Gegenbild: betretbar, botanisch, nachkriegsverbunden"
+    }
+  ],
+  "explicitlyNotInThisPack": [
+    "Questbäume, Ability-IDs, Win/Fail, Player-Start, Kollision, Unlock-Listen",
+    "Öffnungszeiten, Tickets, WCs, Parkplätze",
+    "documenta-Werke, Stadtbrücken außerhalb der Aue, Festivals"
+  ]
+}
